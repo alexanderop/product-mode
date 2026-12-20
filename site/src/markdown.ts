@@ -42,6 +42,7 @@ function roadmap() {
 
 const home = [
   'Describe a product decision in ordinary language. Start chooses the relevant playbooks. Continue in the same conversation.',
+  '[Watch five minutes in T3 Code](./media/product-mode.mp4) · [Read the transcript and copy the prompts](./guides/tour/)',
   prompt('start', opening),
   'Editing the weekly template fills all three Fridays. A date-specific action changes May 7 alone.',
   '[Install the plugin](./install/) · [From idea to ticket](./roadmap/) · [Follow the review](./first-review/) · [Browse playbooks](./choose/)',

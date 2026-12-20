@@ -1,0 +1,110 @@
+---
+const chapters = [
+  [0, 'One Friday, one shift'], [24, 'Install the plugin'], [56, 'Start a review'],
+  [83, 'Find the risk'], [114, 'Compare two fixes'], [146, 'Ask for a prototype'],
+  [172, 'Try the interaction'], [206, 'Stress the design'], [236, 'Draft the ticket'],
+  [266, 'Update the decision'],
+] as const
+const movie = './media/product-mode.mp4'
+---
+<a data-tour class="preview" href={movie} aria-haspopup="dialog">
+  <img src="./media/planner.webp" width="1428" height="783" alt="" fetchpriority="high" />
+  <span class="bar">
+    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="24" fill="currentColor"/>
+      <path d="M19 14.5v19L34 24Z" fill="#0c2821"/>
+    </svg>
+    <span>Watch Product Mode in T3 Code</span>
+    <span class="duration">5:00</span>
+  </span>
+</a>
+<dialog id="tour" aria-labelledby="tour-title">
+  <header>
+    <strong id="tour-title">Product Mode in T3 Code</strong>
+    <form method="dialog"><button aria-label="Close video">×</button></form>
+  </header>
+  <video controls playsinline preload="none" src={movie} aria-labelledby="tour-title">
+    <track kind="captions" label="English" srclang="en" src="./media/product-mode.vtt" />
+  </video>
+  <footer>
+    <select aria-label="Jump to chapter">
+      {chapters.map(([seconds, title]) =>
+        <option value={seconds}>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')} · {title}</option>
+      )}
+    </select>
+    <a href="./guides/tour/">Transcript and prompts</a>
+  </footer>
+</dialog>
+<script>
+  const trigger = document.querySelector<HTMLAnchorElement>('[data-tour]')!
+  const dialog = document.querySelector<HTMLDialogElement>('#tour')!
+  const video = dialog.querySelector('video')!
+  const picker = dialog.querySelector('select')!
+
+  trigger.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || !dialog.showModal) return
+    event.preventDefault()
+    dialog.showModal()
+    void video.play().catch(() => { /* Keep native controls available if autoplay is blocked. */ })
+  })
+  dialog.addEventListener('close', () => video.pause())
+  picker.addEventListener('change', () => {
+    video.currentTime = Number(picker.value)
+  })
+  video.addEventListener('timeupdate', () => {
+    if (document.activeElement === picker) return
+    const index = Array.from(picker.options).findLastIndex(option => Number(option.value) <= video.currentTime)
+    if (index >= 0) picker.selectedIndex = index
+  })
+</script>
+<style>
+  .preview {
+    display:block;
+    padding:clamp(.85rem,2.4vw,2.1rem) clamp(.85rem,2.4vw,2.1rem) 0;
+    background:
+      radial-gradient(circle, #c0ffea29 1px, transparent 1px) 0 0/14px 14px,
+      radial-gradient(ellipse at 30% 0%, #27796b, transparent 72%),
+      linear-gradient(140deg, #123832, #0b1c21 75%);
+    border:1px solid #489f8a60;
+    border-radius:1.35rem;
+    color:#f0fff9;
+    text-decoration:none;
+    box-shadow:0 20px 50px -30px #002a29a8;
+  }
+  img { display:block; width:100%; height:auto; border-radius:.85rem; box-shadow:0 0 0 1px #ffffff24, 0 10px 24px #020e1360; }
+  .bar, header, footer { display:flex; align-items:center; gap:1rem; }
+  .bar { padding:1.25rem 0; font-size:clamp(.88rem,1.3vw,1.04rem); font-weight:650; line-height:1.35; }
+  .bar span { text-wrap:balance; }
+  svg { flex:none; color:#94f3d0; }
+  .duration { margin-left:auto; background:#071819; padding:.2rem .55rem; border-radius:.4rem; font:500 .85rem var(--__sl-font-mono); }
+  @media(prefers-reduced-motion:no-preference) {
+    svg { transition:transform .2s ease; }
+    .preview:is(:hover,:focus-visible) svg { transform:scale(1.09); }
+  }
+  dialog {
+    margin:auto;
+    padding:0;
+    width:min(72rem,96vw,calc((100dvh - 10rem) * 16 / 9));
+    min-width:min(96vw,24rem);
+    max-width:96vw;
+    max-height:96dvh;
+    color:var(--sl-color-white);
+    background:var(--sl-color-bg-nav);
+    border:1px solid var(--sl-color-hairline);
+    border-radius:1rem;
+    overscroll-behavior:contain;
+  }
+  dialog::backdrop { background:#04090fdb; }
+  header, footer { justify-content:space-between; padding:.5rem 1rem; }
+  footer { flex-wrap:wrap; padding-block:1rem; font-size:.9rem; }
+  video { display:block; width:100%; aspect-ratio:16/9; background:black; }
+  button, select { font:inherit; color:inherit; cursor:pointer; }
+  button { width:2.75rem; height:2.75rem; font-size:1.6rem; border:0; border-radius:.5rem; background:transparent; }
+  button:hover { background:var(--sl-color-gray-6); }
+  select { max-width:100%; padding:.5rem; background:var(--sl-color-bg); border:1px solid var(--sl-color-gray-4); border-radius:.5rem; }
+  footer a { color:var(--sl-color-text-accent); }
+  @media(max-width:30rem) {
+    .bar { gap:.7rem; padding:.85rem 0; }
+    svg { width:2.25rem; height:2.25rem; }
+  }
+</style>

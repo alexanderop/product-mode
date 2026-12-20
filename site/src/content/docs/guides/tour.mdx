@@ -1,0 +1,67 @@
+---
+title: Five minutes in T3 Code
+description: Follow a recorded Product Mode session from the first prompt to a revised ticket. Copy all six messages and try the same decisions.
+---
+import Prompt from '../../../components/Prompt.astro'
+
+[Watch the walkthrough](../../media/product-mode.mp4) · [English captions (VTT)](../../media/product-mode.vtt) · [Install the plugin](../../install/)
+
+This is a recording of Codex running Product Mode in T3 Code with fictional shifts. We cut waiting time and added an AI voice and captions. The timestamps open the video at each step. The six messages below are the ones we sent.
+
+Use the Start command once. Send the remaining messages in the same chat. If your client can't show an interactive preview, [try the browser version](../../examples/friday-shifts.html) or ask for a standalone HTML file.
+
+## One Friday, one shift
+
+[0:00](../../media/product-mode.mp4#t=0) · A manager needs someone to cover one Friday. She adds a shift, hits Save, and accidentally changes every Friday on the calendar. We're going to take that one small complaint, try a fix, and turn it into a ticket a developer can actually use. I'll do the whole review in one conversation, here in T3 Code.
+
+## Install the plugin
+
+[0:24](../../media/product-mode.mp4#t=24) · First, open the Product Mode documentation and choose Install the plugin. Pick the client you use inside T3. I'm using Codex. Copy the commands into a terminal. The first adds the marketplace from GitHub. The second installs Product Mode. The last one lists your plugins. Check the name, then open a fresh conversation with the same client. You can use an empty folder for this example.
+
+## Start a review
+
+[0:56](../../media/product-mode.mp4#t=56) · Here's the only command you need to remember. In Codex, it's a dollar sign, product dash mode, a colon, and start. In Claude Code or GitHub Copilot, use a slash instead of the dollar sign. You can copy the whole example from the guide. After the command, just describe the problem in your own words. I'll give it a date, the action I took, and the result I didn't expect.
+
+<Prompt skill="start" ask="I need cover on May 7 only. Adding a shift to the weekly schedule fills every Friday. What could go wrong? Review only." />
+
+## Find the risk
+
+[1:23](../../media/product-mode.mp4#t=83) · I need cover on May seventh only. Adding a shift to the weekly schedule fills every Friday. What could go wrong? Review only. That last bit matters. Right now I want to understand the risk before we design anything. Watch what comes back. The manager is thinking about a single day. The planner is editing a repeating rule. A clearer label might help, but it still leaves her without a way to cover just that Friday.
+
+## Compare two fixes
+
+[1:54](../../media/product-mode.mp4#t=114) · Now I want alternatives. I'll stay in this chat and ask for two ways to fix it. Keep the weekly schedule available. Text only. Notice that I didn't type the command again. The first idea is to start on the date itself, and keep the weekly template somewhere separate. The second is to ask how often the shift should repeat. I'd pick the first one here. Covering one date shouldn't require a manager to think about next week.
+
+> Give me two ways to fix it. Keep the weekly schedule available. Text only. Under 100 words.
+
+## Ask for a prototype
+
+[2:26](../../media/product-mode.mp4#t=146) · Let's try it. I'll ask for a clickable prototype, right here in the conversation. I'll give it three Fridays, and make the middle one a protected day off. I'm also asking for an undo action. These details give me something specific to test. The names and shifts are fictional. Nothing we do in this preview should send a message or change a real schedule.
+
+> Let me try “Cover this date” in a clickable T3 Code prototype here in chat. Show May 7, 14 and 21. Protect May 14 as a day off. Name the date on Save, include Undo, and explain protected dates when tapped. Use fictional shifts. Keep it compact, dark with mint accents. No files.
+
+## Try the interaction
+
+[2:52](../../media/product-mode.mp4#t=172) · Before you click, try to predict the result. I'm going to choose “Cover this date” on May seventh. Look at the date on the save button. Now I'll save the shift. Alex is covering the seventh. May fourteenth is still protected, and Sam's shift on the twenty-first hasn't moved. Let's try undo. We're back where we started. Now watch what happens when I click the protected day. I get an explanation, and the rest of the schedule stays put.
+
+## Stress the design
+
+[3:26](../../media/product-mode.mp4#t=206) · Here's a question I like to ask once the happy path works. What if we had twelve Fridays on a phone? It's easy to keep track of a selection when there are only three dates. With a longer list, the chosen day can scroll away. Ask Product Mode to stress the design and keep the selected date visible. Then repeat the same task and check whether the action still names the correct day.
+
+> Stress the design. Show twelve Fridays at phone width. Keep the selected date and save action visible. Preserve protected leave and undo. Revise the inline prototype here. No files.
+
+## Draft the ticket
+
+[3:56](../../media/product-mode.mp4#t=236) · Now for the handoff. Tell the agent what the team actually agreed to. For this example, a single shift affects one date, protected leave stays locked, and undo restores the previous state. We're still discussing automatic reminders. I'll ask for one short ticket with acceptance criteria and a readiness review. Look for an example a teammate could check, and make sure reminders haven't slipped into the approved scope.
+
+> Team decision: one shift affects one date, protected leave stays locked, and undo restores the previous state. Automatic reminders are still a proposal. Draft one short ticket with acceptance checks. Review it for readiness. Under 150 words, chat only.
+
+## Update the decision
+
+[4:26](../../media/product-mode.mp4#t=266) · There's one gap in our ticket. How long does undo last? Let's say the team agrees on thirty seconds. I'll ask which checks change, and what's still open. Now we've got something specific to test. From here, copy the draft into your tracker, or ask Product Mode to save the decision. To try it yourself, copy the Start prompt from the guide, and replace my example with a problem your customers have.
+
+> Correction from the team: Undo is available for 30 seconds. Which checks change? What's still open? Changes only, under 80 words.
+
+**Where the ticket stands.** For 30 seconds after saving, a manager can use Undo to restore the previous schedule. After that, the new shift stays saved. The team still needs to decide whether Undo survives a refresh during those 30 seconds. Reminders remain a proposal.
+
+[Review your own ticket](../handoff/) or [follow the full roadmap](../../roadmap/).

@@ -1,0 +1,328 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.406
+A manager needs someone to cover one
+Friday.
+
+00:00:03.851 --> 00:00:07.248
+She adds a shift, hits Save, and
+accidentally
+
+00:00:07.248 --> 00:00:10.291
+changes every Friday on the calendar.
+
+00:00:10.507 --> 00:00:13.008
+We're going to take that one small
+complaint,
+
+00:00:13.008 --> 00:00:16.267
+try a fix, and turn it into a ticket a
+developer
+
+00:00:16.267 --> 00:00:19.848
+can actually use. I'll do the whole
+review in
+
+00:00:19.848 --> 00:00:22.960
+one conversation here in T3 Code.
+
+00:00:24.500 --> 00:00:27.440
+First, open the Product Mode
+documentation
+
+00:00:27.440 --> 00:00:30.198
+and choose Install the plugin.
+
+00:00:30.554 --> 00:00:33.617
+Pick the client you use inside T3.
+
+00:00:33.886 --> 00:00:37.755
+I'm using Codex. Copy the commands
+into a terminal.
+
+00:00:38.067 --> 00:00:40.934
+The first adds the marketplace from
+GitHub.
+
+00:00:41.290 --> 00:00:43.700
+The second installs Product Mode.
+
+00:00:44.077 --> 00:00:46.269
+The last one lists your plugins.
+
+00:00:46.734 --> 00:00:49.695
+Check the name, then open a fresh
+conversation
+
+00:00:49.695 --> 00:00:53.136
+with the same client. You can use an
+empty
+
+00:00:53.136 --> 00:00:54.914
+folder for this example.
+
+00:00:56.500 --> 00:00:59.490
+Here's the only command you need to
+remember.
+
+00:00:59.628 --> 00:01:03.085
+In Codex, it's a dollar sign, product
+dash mode,
+
+00:01:03.085 --> 00:01:07.224
+a colon, and start. In Claude Code or
+GitHub Copilot,
+
+00:01:07.224 --> 00:01:09.979
+use a slash instead of the dollar
+sign.
+
+00:01:10.094 --> 00:01:12.849
+You can copy the whole example from
+the guide.
+
+00:01:13.551 --> 00:01:17.411
+After the command, just describe the
+problem in your own words.
+
+00:01:17.479 --> 00:01:19.689
+I'll give it a date, the action I
+took,
+
+00:01:19.689 --> 00:01:21.739
+and the result I didn't expect.
+
+00:01:23.500 --> 00:01:26.465
+I need cover on May 7th only.
+
+00:01:26.839 --> 00:01:30.221
+Adding a shift to the weekly schedule
+fills every Friday.
+
+00:01:30.221 --> 00:01:32.601
+What could go wrong? Review only.
+
+00:01:32.780 --> 00:01:36.010
+That last bit matters. Right now,
+
+00:01:36.010 --> 00:01:39.821
+I want to understand the risk before
+we design anything.
+
+00:01:40.238 --> 00:01:42.992
+Watch what comes back. The manager is
+thinking
+
+00:01:42.992 --> 00:01:47.258
+about a single day. The planner is
+editing a repeating rule.
+
+00:01:47.566 --> 00:01:50.320
+A clearer label might help, but it
+still leaves
+
+00:01:50.320 --> 00:01:52.938
+her without a way to cover just that
+Friday.
+
+00:01:54.500 --> 00:01:56.506
+Now I want alternatives.
+
+00:01:56.823 --> 00:02:00.633
+I'll stay in this chat and ask for two
+ways to fix it.
+
+00:02:00.860 --> 00:02:04.625
+Keep the weekly schedule available,
+text only.
+
+00:02:04.784 --> 00:02:07.376
+Notice that I didn't type the command
+again.
+
+00:02:07.535 --> 00:02:10.399
+The first idea is to start on the date
+itself
+
+00:02:10.399 --> 00:02:13.939
+and keep the weekly template somewhere
+separate.
+
+00:02:14.233 --> 00:02:18.043
+The second is to ask how often the
+shift should repeat.
+
+00:02:18.382 --> 00:02:20.546
+I'd pick the first one here.
+
+00:02:20.841 --> 00:02:23.118
+Covering one date shouldn't require a
+manager
+
+00:02:23.118 --> 00:02:25.012
+to think about next week.
+
+00:02:26.500 --> 00:02:29.640
+Let's try it. I'll ask for a clickable
+prototype
+
+00:02:29.640 --> 00:02:31.536
+right here in the conversation.
+
+00:02:32.261 --> 00:02:34.475
+I'll give it three Fridays and make
+the middle
+
+00:02:34.475 --> 00:02:39.579
+one a protected day off. I'm also
+asking for an undo action.
+
+00:02:39.965 --> 00:02:43.307
+These details give me something
+specific to test.
+
+00:02:43.625 --> 00:02:45.905
+The names and shifts are fictional.
+
+00:02:46.381 --> 00:02:48.573
+Nothing we do in this preview should
+send a
+
+00:02:48.573 --> 00:02:50.808
+message or change a real schedule.
+
+00:02:52.500 --> 00:02:55.500
+Before you click, try to predict the
+result.
+
+00:02:55.850 --> 00:02:59.225
+I'm going to choose “Cover this date”
+on May 7th.
+
+00:02:59.225 --> 00:03:01.625
+Look at the date on the save button.
+
+00:03:01.725 --> 00:03:06.225
+Now I'll save the shift. Alex is
+covering the 7th.
+
+00:03:06.225 --> 00:03:09.525
+May 14th is still protected, and Sam's
+shift
+
+00:03:09.525 --> 00:03:14.000
+on the 21st hasn't moved. Let's try
+undo.
+
+00:03:14.225 --> 00:03:15.975
+We're back where we started.
+
+00:03:16.400 --> 00:03:20.075
+Now watch what happens when I click
+the protected day.
+
+00:03:20.325 --> 00:03:24.975
+I get an explanation, and the rest of
+the schedule stays put.
+
+00:03:26.500 --> 00:03:30.332
+Here's a question I like to ask once
+the happy path works.
+
+00:03:31.129 --> 00:03:34.674
+What if we had 12 Fridays on a phone?
+
+00:03:35.015 --> 00:03:37.366
+It's easy to keep track of a selection
+when
+
+00:03:37.366 --> 00:03:40.820
+there are only three dates. With a
+longer list,
+
+00:03:40.820 --> 00:03:43.045
+the chosen day can scroll away.
+
+00:03:43.482 --> 00:03:46.673
+Ask Product Mode to stress the design
+and keep
+
+00:03:46.673 --> 00:03:48.514
+the selected date visible.
+
+00:03:49.263 --> 00:03:52.022
+Then repeat the same task and check
+whether
+
+00:03:52.022 --> 00:03:55.086
+the action still names the correct
+day.
+
+00:03:56.500 --> 00:03:59.844
+Now for the handoff. Tell the agent
+what the
+
+00:03:59.844 --> 00:04:03.211
+team actually agreed to. For this
+example,
+
+00:04:03.211 --> 00:04:05.539
+a single shift affects one date,
+
+00:04:05.822 --> 00:04:08.616
+protected leave stays locked, and undo
+restores
+
+00:04:08.616 --> 00:04:13.188
+the previous state. We're still
+discussing automatic reminders.
+
+00:04:13.357 --> 00:04:15.372
+I'll ask for one short ticket with
+acceptance
+
+00:04:15.372 --> 00:04:17.861
+criteria and a readiness review.
+
+00:04:18.373 --> 00:04:20.709
+Look for an example a teammate could
+check
+
+00:04:20.709 --> 00:04:24.938
+and make sure reminders haven't
+slipped into the approved scope.
+
+00:04:26.500 --> 00:04:31.100
+There's one gap in our ticket. How
+long does undo last?
+
+00:04:31.600 --> 00:04:34.650
+Let's say the team agrees on 30
+seconds.
+
+00:04:34.875 --> 00:04:38.450
+I'll ask which checks change and
+what's still open.
+
+00:04:39.200 --> 00:04:42.375
+Now we've got something specific to
+test.
+
+00:04:42.925 --> 00:04:46.025
+From here, copy the draft into your
+tracker
+
+00:04:46.025 --> 00:04:49.325
+or ask Product Mode to save the
+decision.
+
+00:04:49.950 --> 00:04:53.300
+To try it yourself, copy the Start
+prompt from
+
+00:04:53.300 --> 00:04:56.200
+the guide and replace my example with
+a
+
+00:04:56.200 --> 00:04:58.450
+problem your customers have.

@@ -1,6 +1,7 @@
 ---
 import { Icon } from '@astrojs/starlight/components'
 import { version } from '../../../plugins/product-mode/plugin.json'
+import Tour from './Tour.astro'
 import GuideTools from './GuideTools.astro'
 import Prompt from './Prompt.astro'
 import RoadmapNav from './RoadmapNav.astro'
@@ -15,21 +16,30 @@ const paths = [
 ---
 <div class="intro">
   <div>
-    <p class="label">Product Mode <span>v{version}</span></p>
-    <h1 id="_top">What should<br/>we build next?</h1>
-    <p class="summary">Start with one command. Describe your product question, try a design and turn the decision into a ticket. Product Mode chooses the playbooks.</p>
-    <Prompt skill="start" ask={opening} />
+    <p class="label">Product discovery &amp; UX <span>v{version}</span></p>
+    <h1 id="_top">From a question<br/><span>to a clear ticket.</span></h1>
+    <p class="summary">Start with one command and describe the problem. Product Mode picks the playbooks to review the flow, test a fix and write acceptance checks.</p>
     <nav aria-label="Get started">
       <a class="install" href="./install/">Install the plugin <Icon name="right-arrow" /></a>
+      <a href="./guides/tour/">Get the prompts</a>
+    </nav>
+    <p class="clients">For Codex, Claude Code and GitHub Copilot CLI</p>
+  </div>
+  <Tour />
+</div>
+<section class="try">
+  <div>
+    <p class="label">Try it without installing</p>
+    <h2>One command to remember</h2>
+    <p>Pick your client and copy the Start prompt. Or try the planner here and see which Fridays change when you add a shift.</p>
+    <Prompt skill="start" ask={opening} />
+    <nav aria-label="Learn the workflow">
+      <a href="./first-review/">Follow the UX review <Icon name="right-arrow" /></a>
       <a href="./playbooks/start/">How Start works</a>
     </nav>
   </div>
-  <div class="stage">
-    <div class="caption"><span>Try the example</span> No install needed</div>
-    <Schedule />
-    <a class="example" href="./first-review/">Follow the UX review <Icon name="right-arrow" /></a>
-  </div>
-</div>
+  <Schedule />
+</section>
 <section class="roadmap-intro">
   <header>
     <h2>From idea to ticket</h2>
@@ -59,27 +69,31 @@ const paths = [
 </section>
 <style>
   .roadmap-intro { margin-bottom:2.6rem; }
-  .intro, .paths { display:grid; gap: 1.25rem; }
+  .intro, .try, .paths { display:grid; gap: 1.25rem; }
   .intro { padding-block: clamp(2rem, 4vw, 3.75rem); gap: 2rem; align-items:center; }
-  .intro > div { min-width: 0; }
+  .intro > div, .try > div { min-width: 0; }
   @media(min-width: 57rem) {
-    .intro { grid-template-columns: .96fr 1.04fr; gap: 6%; }
+    .intro, .try { grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr); gap: 5%; }
     .paths { grid-template-columns: repeat(3, 1fr); }
   }
-  .label,.topic,.caption { display:flex; align-items:center; gap: .7rem; font-size:.83rem; font-weight:600; }
+  .label,.topic { display:flex; align-items:center; gap: .7rem; font-size:.83rem; font-weight:600; }
   .label span,.topic span { font: 500 .78rem var(--__sl-font-mono); color:var(--sl-color-gray-3); }
-  h1 { font-size:clamp(2.5rem,5vw,4.2rem); line-height:1.04; letter-spacing:-.055em; color:var(--sl-color-white); margin:.85rem 0 1.15rem; font-weight:680; }
+  h1 { font-size:clamp(2.1rem,5.25vw,4.45rem); line-height:1.04; letter-spacing:-.047em; color:var(--sl-color-white); margin:.85rem 0 1.15rem; font-weight:740; }
   .summary { font-size:clamp(1rem, 1.45vw, 1.12rem); max-width: 45ch; margin-bottom:1.5rem; }
-  .stage {
-    padding:clamp(1rem,2.5vw,2.25rem);
-    border-radius:1.25rem;
-    border:1px solid var(--sl-color-hairline);
-    background: radial-gradient(circle, color-mix(in srgb,var(--sl-color-accent) 20%,transparent) 1px, transparent 1px) 0 0/16px 16px,
-      linear-gradient(140deg, color-mix(in srgb,var(--sl-color-accent-low) 68%,var(--sl-color-bg)), var(--sl-color-bg-sidebar) 80%);
+  h1 span { color:var(--sl-color-text-accent); }
+  .label { color:var(--sl-color-white); }
+  .label::before { content:""; width:1.6rem; height:.85rem; transform:skewX(-22deg); background:repeating-linear-gradient(90deg,var(--sl-color-accent) 0 4px,transparent 4px 8px); }
+  .clients { font-size:.86rem; margin-top:1rem; }
+  .try { border-block:1px solid var(--sl-color-hairline); padding-block:clamp(2rem,4vw,3.5rem); margin-bottom:3rem; align-items:center; }
+  .try h2 { margin:.6rem 0; font-size:clamp(1.55rem,2.5vw,2rem); line-height:1.2; }
+  .try p { margin-bottom:1.25rem; }
+  .try .label { margin-bottom:0; }
+  .try nav { margin-top:.75rem; }
+  @media(max-width:56.99rem) {
+    .intro, .try { max-width:39rem; margin-inline:auto; }
+    .try { margin-bottom:2rem; }
+    h1 { font-size:clamp(2.07rem,10vw,4rem); }
   }
-  .caption { justify-content:space-between; margin-bottom:1.25rem; font-weight:400; }
-  .caption span { font-weight:650; color:var(--sl-color-white); }
-  .example { display:flex; align-items:center; justify-content:center; gap:.45rem; color:var(--sl-color-text-accent); margin-top:1.5rem; font-size:.94rem; }
   nav, header, .more { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1.5rem; }
   nav { margin-top:1.45rem; font-size:.94rem; }
   a { text-decoration:none; color:var(--sl-color-white); font-weight:610; }
@@ -97,5 +111,5 @@ const paths = [
   .topic svg { margin-left:auto; }
   h3 { margin:.85rem 0 .4rem; font-size:1.15rem; line-height:1.35; letter-spacing:-.025em; font-weight:635; }
   .paths p:last-child { font-size:.94rem; line-height:1.55; color:var(--sl-color-text); font-weight:400; }
-  @media(max-width: 26rem) { .stage { padding:.85rem; } .caption { font-size:.77rem; } }
+  @media(max-width: 26rem) { nav { gap:.35rem 1rem; } }
 </style>

@@ -61,3 +61,11 @@ Use T3 Code’s `html_preview` on `public/examples/friday-shifts.html`. Capture 
 | compact | 390 | May 7 → 12 dates |
 
 Check the descriptions in `src/components/T3Capture.astro` and the repository README. In the prototype guide, switch themes, visit each screenshot tab and open the full-size images. Repeat the same actions in the linked example.
+
+## Refresh the walkthrough
+
+The homepage loads a WebP still from a recorded T3 Code session. The video uses fictional data and Qwen3 speech synthesis. Keep raw recordings and session data outside the repository.
+
+When replacing the clip, update the MP4, WebP and English captions in `public/media/`, the chapter times in `src/components/Tour.astro` and the transcript and prompts in `src/content/docs/guides/tour.mdx`. Export H.264 and AAC with the MP4 metadata at the front for streaming. Check duration and chapters with `ffprobe -hide_banner public/media/product-mode.mp4`.
+
+Test the homepage at phone and desktop widths. Check that the MP4 loads on demand, chapter selection seeks, Escape pauses the video and the poster links directly to the MP4 with JavaScript off.

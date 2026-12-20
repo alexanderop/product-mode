@@ -15,7 +15,7 @@ export default defineConfig({
       components: { Hero: './src/components/Hero.astro', PageTitle: './src/components/GuideTitle.astro' },
       sidebar: [
         { label: 'Start here', items: ['install', 'playbooks/start', 'roadmap', 'first-review', 'playbooks/help', 'choose', 'compare'] },
-        { label: 'Walkthroughs', items: ['guides/investment', 'guides/prototype', 'guides/handoff', 'guides/decision', 'guides/reflection'] },
+        { label: 'Walkthroughs', items: ['guides/tour', 'guides/investment', 'guides/prototype', 'guides/handoff', 'guides/decision', 'guides/reflection'] },
         { label: 'Understand the problem', items: [
           { slug: 'playbooks/strategy', label: 'Choose an audience' },
           { slug: 'playbooks/understand', label: 'Map the current workflow' },
