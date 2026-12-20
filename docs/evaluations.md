@@ -97,6 +97,8 @@ Confirm that the skill loaded and the review distinguishes unassigned time from 
 
 ## Check the installed Codex skill
 
+Run `sh scripts/smoke-codex.sh --combined` for the Start scenario. It explicitly invokes the installed router and checks command output for both UX review and Explore. Inspect the two fixes and their checks too. If the host loaded skills another way, inspect the trace before treating missing command evidence as a routing failure.
+
 After [installing from GitHub](../README.md), run `sh scripts/smoke-codex.sh`. This opens a fresh read-only Codex session in a temporary folder. It explicitly requests the router. The resulting answer and JSONL trace are local. Verify that Codex used the installed Product Mode skill and opened the UX review playbook. Check that the advice protects future weeks and gives an observable verification task. A missing skill, fallback answer or unverified route is inconclusive even when the words look right. Keep traces private.
 
 Run `sh scripts/smoke-codex.sh --context` to check a separate risk. In a fresh repository it puts two fictional notes under a Git-ignored `.product/` folder. The script checks whether both notes appear in Codex command output. Inspect the answer too. It should recommend surfacing the existing damage picker and reject voice recording under the warehouse rule. If a client uses a different read tool or truncates command output, inspect the trace manually before diagnosing a retrieval failure.

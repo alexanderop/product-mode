@@ -11,7 +11,14 @@ Treat “Product Mode” as a request to start. Work out what to do from the per
 - **Follow-up.** Reassess the goal on each related turn. “Now let me try the second one” can move from a comparison to a prototype. Keep accepted decisions, sample data and still-applicable constraints. Honor a changed scope. Follow an explicitly requested playbook directly. Let unrelated tasks proceed normally.
 - **Guidance only.** If the person asks how to use Product Mode, which command to send or how to fix plugin setup, follow [Help](../help/SKILL.md) and stop before reading project context. For an actual request such as “help me review checkout”, continue below. When consulting this table from Help, use it only to identify the relevant playbook.
 
-## Apply the selected playbook
+## Choose by the requested result
+
+Identify each distinct thing the person wants back. Use a single playbook for a single outcome. For a combined request, read and apply the playbook for **each requested outcome** before answering, even if the answer must be short.
+
+- **A risky interaction plus alternative fixes** → read [UX review](../ux-review/SKILL.md) and [Explore](../explore/SKILL.md). Compare different ways to prevent the same failure. A risk in an existing flow is a UX question. Keep it in text unless a prototype was requested.
+- **An investment decision plus a field test** → read [Discovery](../discovery/SKILL.md) and [User research](../user-research/SKILL.md). Test the assumption that could reverse the decision.
+
+Use the failure, finding or decision from the first playbook as input to the second. Give one integrated answer. A request to review only, research only or plan only stops there. An explicit request to save or recall a decision by itself uses product memory directly.
 
 Before answering a product task, **read the linked SKILL.md for each playbook you select** from this plugin, even for a short response. The table only helps you choose. Its summaries cannot substitute for the playbook instructions. Resolve paths from this skill’s directory. If you cannot open a required file, say so and distinguish any general advice from the playbook.
 
@@ -33,10 +40,6 @@ Read [the principles](../../principles.md) and use [product memory](../../memory
 | What did we agree to build? | [Brief](../brief/SKILL.md) | Chosen behavior, boundaries and acceptance examples |
 | Did this work after launch? | [Outcomes](../outcomes/SKILL.md) | A rollout recommendation with guardrail checks |
 | What corrections recur in these past conversations? | [Reflect](../reflect/SKILL.md) | Proposed scoped rules from explicitly authorized history only |
-
-Choose by the requested result, even if the user mentions several topics. “Is this redesign worth $400 a month?” calls for Discovery. “Where will people get stuck in this redesign?” calls for UX review. Do not select a playbook just because its name appears in the evidence.
-
-Use one playbook when it answers the question. A request to save or recall a decision by itself uses product memory directly. For multiple requested results, pass a concrete finding from one playbook to the next and give one integrated answer. If a team requests a critique and alternatives, derive the alternatives from the most consequential failure. If they only want references, stop there. A question about a plan is not authorization to execute it.
 
 Use Explore for new requests to show a mockup, use the prototype tool, or let someone try a flow. Follow its delivery instructions even when prototyping is the last part of a larger request. A review, research question or generic brainstorm alone stays in text.
 

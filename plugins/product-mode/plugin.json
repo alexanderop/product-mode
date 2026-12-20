@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "product-mode",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Start Product Mode and describe your goal. It chooses the playbooks for discovery, business decisions, user research, UX, prototypes and outcomes.",
   "author": {
     "name": "Alexander Opalic"

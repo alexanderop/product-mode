@@ -5,6 +5,9 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/shift-planner.XXXXXXXX")
 mkdir "$work/project"
 cd "$work/project"
 case "${1:-}" in
+  --combined)
+    prompt='$product-mode:start A blank date says “Day off”. Covering just one Friday edits every Friday. What is the main risk? Give me two different ways around it and one check for each. Text only, under 120 words.'
+    ;;
   --context)
     git init -q
     mkdir .product
@@ -14,7 +17,7 @@ case "${1:-}" in
     prompt='$product-mode:start Based on our saved product context, what are we missing? Our last five observations include four operators leaving the count screen to report damage. A vendor showed us voice entry. Give a brief priority recommendation with one useful check. No code or files.'
     ;;
   '') prompt='$product-mode:start Give me a short UX review of our shift planner. An empty Friday says “Day off”. Adding a shift means editing the weekly template. What should we change and why? Review only.' ;;
-  *) echo "Usage: sh scripts/smoke-codex.sh [--context]" >&2; exit 2 ;;
+  *) echo "Usage: sh scripts/smoke-codex.sh [--context|--combined]" >&2; exit 2 ;;
 esac
 echo "Local session trace and answer in $work"
 codex exec --ephemeral --sandbox read-only --skip-git-repo-check --json \
@@ -22,20 +25,22 @@ codex exec --ephemeral --sandbox read-only --skip-git-repo-check --json \
   "$prompt" </dev/null > "$work/session.jsonl"
 test -s "$work/answer.md"
 cat "$work/answer.md"
-if [ "${1:-}" = "--context" ]; then
-  node --input-type=module - "$work/session.jsonl" <<'JS'
+if [ "${1:-}" = "--context" ] || [ "${1:-}" = "--combined" ]; then
+  node --input-type=module - "$work/session.jsonl" "$1" <<'JS'
 import { readFileSync } from 'node:fs'
 const outputs = readFileSync(process.argv[2], 'utf8').trim().split('\n')
   .map(line => JSON.parse(line))
   .filter(e => e.type === 'item.completed' && e.item.type === 'command_execution')
   .map(e => e.item.aggregated_output || '')
-for (const name of ['PRODUCT', 'FEATURES']) {
-  const contents = readFileSync('.product/' + name + '.md', 'utf8').trim()
-  if (!outputs.some(output => output.includes(contents))) {
-    throw new Error('Could not verify ' + name + '.md in command output. Inspect the trace.')
+const evidence = process.argv[3] === '--combined'
+  ? ['ux-review', 'explore'].map(name => 'name: ' + name + '\n')
+  : ['PRODUCT', 'FEATURES'].map(name => readFileSync('.product/' + name + '.md', 'utf8').trim())
+for (const expected of evidence) {
+  if (!outputs.some(output => output.includes(expected))) {
+    throw new Error('Could not verify the expected read in command output. Inspect the trace: ' + expected)
   }
 }
-console.log('\nBoth ignored notes were present in tool output.')
+console.log('\nVerified both expected reads in tool output.')
 JS
 fi
 printf '\nInspect tool calls in session.jsonl and review the answer against docs/evaluations.md.\n'
