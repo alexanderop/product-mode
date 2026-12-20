@@ -2,6 +2,7 @@
 title: Explore
 description: Can I compare two ways to do this?
 ---
+import T3Capture from '../../../components/T3Capture.astro'
 import Prompt from '../../../components/Prompt.astro'
 
 **Can I compare two ways to do this?** Use a text brainstorm to compare workflows. Ask explicitly for an interactive prototype when the decision depends on trying the interaction.
@@ -15,5 +16,13 @@ import Prompt from '../../../components/Prompt.astro'
 One approach selects the new stop first and asks where it belongs. Another starts from the gap between two addresses. Compare how easily a driver can identify the neighbors and reverse an error.
 
 For an interactive version, ask to switch between both designs with identical starting data. Choose [inline T3 Code, a standalone file or text](../../guides/prototype/).
+
+## From a brainstorm to a prototype
+
+A text comparison can leave the interaction unclear. When you need to try it, ask for a prototype. In this T3 Code example, a café manager can start from a date or from the action to add a shift.
+
+<T3Capture state="selected">Before saving, can the manager tell whether this change repeats?</T3Capture>
+
+[Try the example](../../examples/friday-shifts.html) · [See the full walkthrough](../../guides/prototype/)
 
 [Continue with Iterate](../iterate/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/explore/SKILL.md)

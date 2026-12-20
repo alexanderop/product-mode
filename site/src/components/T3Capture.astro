@@ -1,0 +1,55 @@
+---
+import selectedLight from '../assets/t3/selected-light.png'
+import selectedDark from '../assets/t3/selected-dark.png'
+import savedLight from '../assets/t3/saved-light.png'
+import savedDark from '../assets/t3/saved-dark.png'
+import protectedLight from '../assets/t3/protected-light.png'
+import protectedDark from '../assets/t3/protected-dark.png'
+import shortLight from '../assets/t3/short-light.png'
+import shortDark from '../assets/t3/short-dark.png'
+import compactLight from '../assets/t3/compact-light.png'
+import compactDark from '../assets/t3/compact-dark.png'
+
+const captures = {
+  selected: {
+    light: selectedLight, dark: selectedDark,
+    alt: 'Date first with May 7 selected. Save May 7 only leaves the weekly template unchanged.',
+  },
+  saved: {
+    light: savedLight, dark: savedDark,
+    alt: 'May 7 shows a 9 am to 5 pm shift. May 14 is still a day off and May 21 is open. Undo appears beside the confirmation.',
+  },
+  protected: {
+    light: protectedLight, dark: protectedDark,
+    alt: 'Add shift first with May 14 selected. A message explains that the day is protected and offers Go back.',
+  },
+  short: {
+    light: shortLight, dark: shortDark,
+    alt: 'Three Fridays in a vertical list at phone width. May 7 is selected and named on the save button.',
+  },
+  compact: {
+    light: compactLight, dark: compactDark,
+    alt: 'Twelve Fridays in a three-column grid at phone width. May 7 remains selected and the button still says Save May 7 only.',
+  },
+}
+interface Props {
+  state: keyof typeof captures
+}
+const { light, dark, alt } = captures[Astro.props.state]
+---
+<figure class="not-content" style={`max-width:${light.width}px`}>
+  {([light, dark] as const).map((shot, i) => (
+    <a class={i === 0 ? 'dark:sl-hidden' : 'light:sl-hidden'} href={shot.src}
+      aria-label={`View full-size screenshot. ${alt}`}>
+      <img src={shot.src} width={shot.width} height={shot.height} alt={alt} loading="lazy" decoding="async" />
+    </a>
+  ))}
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  figure { margin: 1.25rem auto; }
+  a { cursor: zoom-in; border-radius: .68rem; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--sl-color-hairline); border-radius: inherit; }
+  a:hover img { border-color: var(--sl-color-text-accent); }
+  figcaption { margin-top: .6rem; color: var(--sl-color-gray-2); font-size: .92rem; line-height: 1.5; }
+</style>

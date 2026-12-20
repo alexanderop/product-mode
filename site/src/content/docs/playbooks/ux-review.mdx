@@ -2,6 +2,7 @@
 title: UX review
 description: Where does this flow break down?
 ---
+import T3Capture from '../../../components/T3Capture.astro'
 import Prompt from '../../../components/Prompt.astro'
 
 **Where does this flow break down?** Describe the person, the goal and what happens next. A screenshot helps with layout. A short sequence helps with navigation and recovery.
@@ -15,5 +16,13 @@ import Prompt from '../../../components/Prompt.astro'
 At three stops a courier may see the whole list. At twenty, reordering can move the next stop out of view. Try completing stop twelve, identifying the next address and undoing a mistaken completion.
 
 A risk identified from a description is a prediction. Ask which problems the agent reproduced and which require a real walkthrough. Try the [interactive exercise](../../first-review/).
+
+## Check the recovery path
+
+Here is a T3 Code prototype of a different task. A café manager tries to assign a shift on a protected day. What would they try next?
+
+<T3Capture state="protected">The message explains why May 14 is unavailable. Test whether a manager can return to May 7 without changing protected leave.</T3Capture>
+
+[Try the example](../../examples/friday-shifts.html) · [See the full walkthrough](../../guides/prototype/)
 
 [Continue with Explore](../explore/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/ux-review/SKILL.md)

@@ -2,15 +2,35 @@
 title: Compare prototypes in T3 Code
 description: Request an interactive comparison, choose how it is delivered and iterate on a design without changing the app.
 ---
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import T3Capture from '../../../components/T3Capture.astro'
 import Prompt from '../../../components/Prompt.astro'
 
 Start with a decision someone can resolve by trying the design. In our [planner example](../../first-review/), can a manager tell which week they are editing before they save?
+
+[Try the working example](../../examples/friday-shifts.html) with fictional data, or copy the prompt below to make your own. The screenshots show the interactive part of a T3 Code reply. Your agent may choose a different layout.
 
 ## Compare two options
 
 <Prompt skill="explore" ask="Prototype adding a 9–5 shift on May 7 only. Compare starting from the date with starting from an Add shift button. Let me switch approaches and reset. Show May 14 and 21 too. Include undo and one protected day off. Use fictional data. Show it inline in T3 Code, chat only." />
 
-With both T3 Code HTML tools available, Product Mode uses `html_preview` to check the design and `html_render` to attach it. Interact with the example in the conversation. These tools come from the host. A terminal session may have a different set of tools.
+In T3 Code, you can try the prototype inside the conversation. Select **May 7** in **Date first**. In **Add shift first**, start with **Add shift** and then choose a Friday. Look for the date on the final action in both versions.
+
+<Tabs>
+  <TabItem label="Before saving">
+    <T3Capture state="selected">The button names May 7. Before anyone clicks it, ask which Fridays will change.</T3Capture>
+  </TabItem>
+  <TabItem label="After saving">
+    <T3Capture state="saved">May 21 stays open. Ask the manager to reverse the change without pointing out Undo.</T3Capture>
+  </TabItem>
+  <TabItem label="Protected day">
+    <T3Capture state="protected">Choosing May 14 explains the restriction and gives the manager a way back.</T3Capture>
+  </TabItem>
+</Tabs>
+
+## Choose where it opens
+
+Product Mode uses `html_preview` to check the design and `html_render` to attach it. T3 Code supplies those tools. A terminal session may have a different set of tools.
 
 | Add this to your request | Delivery |
 | --- | --- |
@@ -32,7 +52,14 @@ A successful preview shows the initial state. Ask which clicks, keyboard actions
 
 <Prompt skill="iterate" ask="Keep the date-first design and undo. Add a switch between three and twelve Fridays. Keep the selected date visible on a phone. Revise the inline prototype in this chat only and tell me what you tested." />
 
-Changing just the number of dates makes it easier to explain a failure. See [Stress the Design](../../reference/stress/) for other variations. Once you decide on a flow, [write down what was approved](../decision/).
+Select May 7, then switch to **12 dates**. At a width of 390 pixels the list becomes a grid. The check mark and the save button should still agree on the date.
+
+<div class="date-comparison not-content">
+  <T3Capture state="short">Three dates. Each Friday has room for a full row.</T3Capture>
+  <T3Capture state="compact">Twelve dates. The layout changes while May 7 stays selected.</T3Capture>
+</div>
+
+[Try changing the number of dates](../../examples/friday-shifts.html) before you save. See [Stress the Design](../../reference/stress/) for other variations. Once you decide on a flow, [write down what was approved](../decision/).
 
 ## Set a preference for future sessions
 

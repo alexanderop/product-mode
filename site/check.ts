@@ -66,5 +66,7 @@ for (const [url] of help.matchAll(/https:\/\/[^\s)`]+/g)) {
   for (const target of targets) assert.ok(pages.has(target), 'Help links to a missing guide: ' + target)
 }
 const index = JSON.parse(readFileSync('dist/pagefind/pagefind-entry.json', 'utf8'))
-assert.equal(index.languages.en.page_count, pages.size - 1, 'Expected search to include every page except 404.')
+// Keep checking links in standalone demos and 404.html, but only guides belong in search.
+const guides = html.filter(path => path.endsWith('index.html'))
+assert.equal(index.languages.en.page_count, guides.length, 'Expected search to include every guide.')
 console.log(`Verified ${links.length} internal links and assets, ${skills.length} skill examples and ${index.languages.en.page_count} indexed pages.`)

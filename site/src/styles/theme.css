@@ -30,3 +30,6 @@ h1, h2, h3 { letter-spacing: -.035em; text-wrap: balance; }
 .sl-markdown-content :is(td, th) { font-size: .96rem; }
 .sl-markdown-content .expressive-code { --ec-codeFontSize: .92rem; }
 :root:not([data-has-sidebar]) { --sl-content-width: 71rem; }
+
+.date-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; align-items: start; }
+.date-comparison figure { margin-block: .5rem; }

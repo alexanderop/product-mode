@@ -79,6 +79,13 @@ $product-mode:start Let me try adding one Friday shift without changing
 the weekly schedule. Prototype it here in chat, with an undo action.
 ```
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/src/assets/t3/selected-dark.png">
+  <img width="728" src="site/src/assets/t3/selected-light.png" alt="T3 Code inline prototype with May 7 selected. The save button names the date and the weekly template stays unchanged.">
+</picture>
+
+[Try the Friday shift prototype](https://alexanderop.github.io/product-mode/examples/friday-shifts.html) · [See the T3 Code walkthrough](https://alexanderop.github.io/product-mode/guides/prototype/)
+
 In Claude Code or GitHub Copilot CLI use `/product-mode:start`. Say **“standalone HTML file”** to take the prototype elsewhere or **“text only”** for a storyboard. [Choose a default for your project](docs/guide.md#prototype-delivery-in-t3-code).
 
 ## Start and the twelve playbooks
