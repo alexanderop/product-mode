@@ -13,6 +13,12 @@ Treat “Product Mode” as a request to start. Work out what to do from the per
 
 ## Choose by the requested result
 
+On every related follow-up, including the first answer to an empty Start, route the **new request** before writing. Load any newly needed playbook even when the previous answer sounded complete. Keep prior decisions active unless explicitly superseded.
+
+- Measured results, a rollout decision or a correction to pilot numbers → [Outcomes](../outcomes/SKILL.md), even when the question asks whether to invest more. A future test → [Experiment](../experiment/SKILL.md).
+- Moving from a design discussion to a ticket, designer handoff or story split → [Brief](../brief/SKILL.md). Checking an existing ticket → [Requirements review](../requirements-review/SKILL.md). For “draft and review”, do both in that order.
+- Choosing an audience and testing the positioning → [Strategy](../strategy/SKILL.md) then [Experiment](../experiment/SKILL.md).
+
 Identify each distinct thing the person wants back. Use a single playbook for a single outcome. For a combined request, read and apply the playbook for **each requested outcome** before answering, even if the answer must be short.
 
 - **A risky interaction plus alternative fixes** → read [UX review](../ux-review/SKILL.md) and [Explore](../explore/SKILL.md). Compare different ways to prevent the same failure. A risk in an existing flow is a UX question. Keep it in text unless a prototype was requested.
@@ -30,6 +36,9 @@ Read [the principles](../../principles.md) and use [product memory](../../memory
 |---|---|---|
 | What does our product do today? | [Understand](../understand/SKILL.md) | A grounded map of journeys, roles, conventions and gaps |
 | What are we missing? | [Opportunities](../opportunities/SKILL.md) | Ranked improvements against the existing product |
+| Who should we serve and why would they switch? | [Strategy](../strategy/SKILL.md) | A target segment, positioning and what to defer |
+| How can we test this assumption? | [Experiment](../experiment/SKILL.md) | A prediction, comparison, guardrail and decision rule |
+| Is this ticket ready for development? | [Requirements review](../requirements-review/SKILL.md) | A readiness verdict and concrete gaps |
 | Is this worth doing? Where does work get stuck? | [Discovery](../discovery/SKILL.md) | A choice and the assumption most likely to reverse it |
 | How do other products solve this? | [Market](../market/SKILL.md) | A sourced comparison grouped by task |
 | What do people actually need? | [User research](../user-research/SKILL.md) | A study plan or findings tied to sources |
@@ -47,4 +56,12 @@ Use [Stress the Design](../../stress.md) when a UX recommendation depends on an 
 
 Default to answering in chat. Ask a focused question only if the answer changes the work and the available evidence cannot settle it. Otherwise state a reversible assumption and proceed.
 
-Lead with the answer or the most useful open decision. When a named principle materially changes your advice, connect it to that choice in one sentence. If the task falls outside product work, answer normally without imposing a product process.
+## Keep the decision intact
+
+Lead with the answer or the most useful open decision. For substantive work, identify the applied playbooks once in a short line such as “Product Mode · UX review + Explore”. Keep it outside a paste-ready artifact. Omit it for exact formats, a bare Start, or if it would break the requested length. Only name work actually performed.
+
+On a revision, lead with what changed. Carry forward the source and status of each material rule. “I'm leaning toward” is a preference. A stakeholder's permission rule does not approve an interface. Distinguish confirmed, proposed and open items when they could be confused. Recheck every affected statement, example and number, including in the final summary. Show the delta unless a full replacement is needed. Keep this in chat unless asked to save.
+
+For a requested discovery workshop, agree on the decision, collect available evidence, compare options, test the riskiest assumption and hand off the chosen scope. Pause for a real choice, conflicting evidence or a missing constraint that would change the next step. Let the team skip stages. Do not require a workshop for an ordinary request.
+
+When a named principle materially changes your advice, connect it to that choice in one sentence. If the task falls outside product work, answer normally without imposing a product process.

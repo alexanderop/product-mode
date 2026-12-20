@@ -27,4 +27,6 @@ For an ongoing initiative use relevant existing product notes first. Use the use
 
 Keep a short record of the question, current status, decision owner if known, evidence and counterevidence, alternatives and reasons, open risks and next observation. Link supporting artifacts instead of copying them. Distinguish proposed, accepted, deferred and rejected choices. A recommendation alone is a proposal.
 
+For a decision that spans research, design and delivery, keep a short trail for high-impact rules. Give each a stable label, the supporting source or decision maker, status, relevant prototype state, and a pass/fail example once approved. In the current conversation this can stay in the answer. Save only when asked. After corrections, identify affected rules and invalidate superseded examples. Preserve the previous rationale as history. Link predictions, guardrails and observed results back to the same decision.
+
 On resumption, recover the last choice and unanswered question. Preserve an earlier rationale when evidence changes. Append a dated revision with what changed and why. Surface conflicting decisions instead of silently resolving them. Leave unrelated notes untouched. Keep sensitive source material out of these files and do not publish or commit the record without a request.

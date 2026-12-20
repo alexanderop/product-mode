@@ -46,7 +46,7 @@ const home = [
   'Editing the weekly template fills all three Fridays. A date-specific action changes May 7 alone.',
   '[Install the plugin](./install/) · [From idea to ticket](./roadmap/) · [Follow the review](./first-review/) · [Browse playbooks](./choose/)',
   '[Check a business case](./guides/investment/) · [Trace interview evidence](./playbooks/user-research/) · [Compare prototypes](./guides/prototype/)',
-  '[Compare Product Mode](./compare/)',
+  '[Try a ticket review](./guides/handoff/) · [Compare Product Mode](./compare/)',
 ].join('\n\n')
 
 // Preserve the authored Markdown, replacing the site's limited set of MDX blocks
@@ -59,6 +59,7 @@ export function markdown({ id, data, body }: CollectionEntry<'docs'>) {
     .replace(/<Prompt terminal="([^"]+)" \/>/g, (_, action) => terminal(action))
     .replace('<Walkthrough />', walkthrough)
     .replace('<Roadmap />', roadmap)
+    .replace('<RecipientLab />', 'Interactive exercise — [Try a mock send](./#try-the-decision). An admin selects 342 customers. If another matches, freeze the original 342 or require a fresh selection. Leave the ticket blocked until the team agrees on a rule.')
     .replace('<Prototype />', '[Try both designs](../../examples/friday-shifts.html)')
     .replace('<Schedule />', 'Original changes every Friday. Revised changes only May 7 and keeps May 14 protected.')
     .replace('<DecisionLab scenario="investment" />', 'Sample calculation at 50% adoption — 600 minutes saved × $0.50 per minute = $300 of capacity against a $400 fee.')

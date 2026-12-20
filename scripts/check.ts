@@ -24,8 +24,9 @@ for (const file of ['.agents/plugins/marketplace.json', '.claude-plugin/marketpl
 
 const skills = readdirSync(root + '/skills').sort()
 assert.deepEqual(skills, [
-  'brief', 'discovery', 'explore', 'help', 'iterate', 'market', 'opportunities', 'outcomes',
-  'panel', 'reflect', 'start', 'understand', 'user-research', 'ux-review',
+  'brief', 'discovery', 'experiment', 'explore', 'help', 'iterate', 'market',
+  'opportunities', 'outcomes', 'panel', 'reflect', 'requirements-review', 'start', 'strategy',
+  'understand', 'user-research', 'ux-review',
 ])
 const help = read(root + '/skills/help/SKILL.md')
 assert.match(help, /^disable-model-invocation: true$/m)
@@ -61,8 +62,9 @@ for (const dir of ['docs', root]) {
 }
 const cases = readdirSync('evals').filter(name => name !== 'results').sort()
 assert.deepEqual(cases, [
-  'approval', 'calendar', 'canvas', 'directory', 'dispatch', 'focus', 'handoff', 'interviews',
-  'listings', 'retrospective', 'returns', 'rollout', 'roster', 'route', 'start',
+  'approval', 'calendar', 'canvas', 'directory', 'dispatch', 'focus', 'handoff',
+  'interviews', 'listings', 'positioning', 'provenance', 'readiness', 'retrospective', 'returns',
+  'rollout', 'roster', 'route', 'slicing', 'start', 'validation',
 ])
 for (const name of cases) {
   const dir = join('evals', name)

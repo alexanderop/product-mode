@@ -1,6 +1,6 @@
 ---
 name: discovery
-description: Evaluate a product opportunity, business case, ROI, prioritization or operational bottleneck before investing in a feature.
+description: Evaluate a proposed investment, business case, ROI or operational bottleneck before a pilot. Use Outcomes for measured rollout results.
 ---
 
 # Discovery
@@ -17,7 +17,7 @@ For a process problem, trace each handoff, queue, decision rule and exception. S
 
 For competing opportunities, use the same outcome, period and constraints. Explain which option loses time or funding and what would change the ranking. Avoid made-up scores. For a new market, isolate one reachable segment and a concrete buying event. Distinguish an expression of interest from a commitment.
 
-When economics matter, show units and assumptions. For time savings, multiply eligible events per period by adoption and net time saved per use after checks, corrections and rework. Convert to hours before applying hourly cost. Account for fixed, variable and rollout costs once. Time released has capacity value. Describe the specific mechanism required to realize cash savings. Do not invent missing rates. Solve for a break-even threshold or give a range where helpful.
+When economics matter, show units and assumptions. For time savings, multiply eligible events per period by adoption and net time saved per use after checks, corrections and rework. Convert to hours before applying hourly cost. Account for fixed, variable and rollout costs once. Time released has capacity value. Describe the specific mechanism required to realize cash savings. Do not invent missing rates. Solve for a break-even threshold or give a range where helpful. For fixed terms show the total committed spend, the same-period net benefit and the exit conditions. Recalculate dependent claims when a price or assumption changes. Phrase a recommendation as advice unless the owner has decided.
 
 ## Recommend the next move
 

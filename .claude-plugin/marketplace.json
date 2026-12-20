@@ -10,7 +10,7 @@
     {
       "name": "product-mode",
       "source": "./plugins/product-mode",
-      "description": "Start Product Mode and describe your goal. It chooses the playbooks for discovery, business decisions, user research, UX, prototypes and outcomes."
+      "description": "Start Product Mode with a question. Explore strategy, research, UX and prototypes, review tickets and measure outcomes in one conversation."
     }
   ]
 }

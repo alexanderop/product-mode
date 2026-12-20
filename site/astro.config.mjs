@@ -15,8 +15,9 @@ export default defineConfig({
       components: { Hero: './src/components/Hero.astro', PageTitle: './src/components/GuideTitle.astro' },
       sidebar: [
         { label: 'Start here', items: ['install', 'playbooks/start', 'roadmap', 'first-review', 'playbooks/help', 'choose', 'compare'] },
-        { label: 'Walkthroughs', items: ['guides/investment', 'guides/prototype', 'guides/decision', 'guides/reflection'] },
+        { label: 'Walkthroughs', items: ['guides/investment', 'guides/prototype', 'guides/handoff', 'guides/decision', 'guides/reflection'] },
         { label: 'Understand the problem', items: [
+          { slug: 'playbooks/strategy', label: 'Choose an audience' },
           { slug: 'playbooks/understand', label: 'Map the current workflow' },
           { slug: 'playbooks/opportunities', label: 'Prioritize improvements' },
           { slug: 'playbooks/discovery', label: 'Weigh an investment' },
@@ -26,11 +27,13 @@ export default defineConfig({
         { label: 'Design and test', items: [
           { slug: 'playbooks/ux-review', label: 'Review a user flow' },
           { slug: 'playbooks/explore', label: 'Compare two designs' },
+          { slug: 'playbooks/experiment', label: 'Plan an experiment' },
           { slug: 'playbooks/iterate', label: 'Revise a prototype' },
           { slug: 'playbooks/panel', label: 'Challenge a decision' },
         ] },
         { label: 'Decide and launch', items: [
           { slug: 'playbooks/brief', label: 'Write a product brief' },
+          { slug: 'playbooks/requirements-review', label: 'Check a ticket' },
           { slug: 'playbooks/outcomes', label: 'Evaluate a pilot' },
           { slug: 'playbooks/reflect', label: 'Turn feedback into rules' },
         ] },

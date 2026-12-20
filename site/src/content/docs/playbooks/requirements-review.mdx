@@ -1,0 +1,33 @@
+---
+title: Requirements review
+description: Check a ticket, user story or specification against the agreed rules before development.
+---
+import Prompt from '../../../components/Prompt.astro'
+
+**Is this ready to build?** Paste the draft with the relevant decisions. You can start here even if someone else wrote the ticket.
+
+## Ask Product Mode
+
+<Prompt skill="start" ask="Policy R1 says only admins can email all matching customers. Ticket T4 says any manager can send to everyone. Its only acceptance check is that the button appears. I like the idea of an undo window. Is T4 ready for development? Review only." />
+
+## Read the verdict
+
+| Verdict | Example | What clears it |
+| --- | --- | --- |
+| **Blocked** | T4 grants access that R1 forbids. | Resolve the conflict and check that unauthorized attempts send nothing. |
+| **Needs clarification** | The rule is settled but “show a clear count” has no test. | State where and when the recipient count appears. |
+| **Ready for development** | The agreed scope has observable checks for both roles and the changing audience. | Share the reviewed scope and any nonblocking caveats with the team. |
+
+In this example, **Blocked** takes priority. The team can satisfy the button check while still sending to the wrong people. Undo stays a proposal. A review of the supplied text cannot certify the implementation.
+
+[Try the changing recipient list](../../guides/handoff/) or [copy the complete ticket](../../roadmap/#ticket).
+
+## After the review
+
+Follow up with “The policy owner confirmed R1. Draft a corrected story, leave undo out and check the new version.” [Brief](../brief/) writes the story. Requirements review checks the result against the agreement.
+
+A second pass by the same assistant is a self-review. If you request an independent review, check which reviewers actually participated. Availability depends on your client and permissions.
+
+<p class="shortcut">Optional shortcut · <code>$product-mode:requirements-review</code> in Codex or <code>/product-mode:requirements-review</code> in Claude Code and GitHub Copilot CLI.</p>
+
+[Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/requirements-review/SKILL.md)

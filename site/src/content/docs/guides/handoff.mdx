@@ -1,0 +1,40 @@
+---
+title: From prototype to ticket
+description: Try a simulated send, change the recipient list and see how a policy decision changes the acceptance criteria.
+---
+import Prompt from '../../../components/Prompt.astro'
+import RecipientLab from '../../../components/RecipientLab.astro'
+
+A manager selected 25 customers and emailed 342. The team agreed that the page checkbox covers that page alone. Policy R1 allows only admins to select every match. One question could still block the ticket. **Who receives a reminder if another customer matches after selection?**
+
+## Try the decision
+
+Select all matches as an admin. Add one match before sending. Try both rules, then switch to a manager. The simulator uses fictional counts and sends nothing. Choosing a rule simulates a team decision. Use **Copy draft** to see how that decision changes the acceptance criteria.
+
+<RecipientLab />
+
+A fixed list preserves the original 342. Requiring a fresh selection stops the send until the admin reviews the updated group. Both avoid silently adding a recipient. Only the team can choose which rule to approve.
+
+## Recreate it in your chat
+
+<Prompt skill="start" ask="A manager saw 25 selected but all 342 matching customers were emailed. The page checkbox covers that page alone. Policy R1 allows only admins to select all matches. Prototype the confirmation with a switch between roles. Let me add a match after selection and compare freezing the list with requiring a fresh selection. Use fictional data and simulate every send. Show it inline in T3 Code." />
+
+If your client lacks inline tools, ask for a text walkthrough or a standalone file. [See the prototype options](../prototype/).
+
+## Preserve the evidence
+
+Continue with “I lean toward freezing the list. Draft the handoff, cite the source of each rule and review it.” Look for a distinction between the incident, the policy and the idea.
+
+| Source | What it supports | Status |
+| --- | --- | --- |
+| Incident report | The manager saw 25 and reached 342. | Reported |
+| Policy R1 | Only admins can select all matches. | Confirmed |
+| Prototype discussion | Keep the 342 selected recipients fixed. | Proposed |
+
+A prototype can illustrate the tradeoff. Trying it yourself cannot establish that managers understand it.
+
+## Update the ticket
+
+Follow up with “Decision D2 approved a fixed list. Update only the affected criteria and recheck readiness.” The confirmation must still show 342 when the filter grows to 343. Verify the actual mock recipients as well as the displayed number.
+
+[Compare the full roadmap ticket](../../roadmap/#ticket) · [Review a different ticket](../../playbooks/requirements-review/) · [Save the decision](../decision/)

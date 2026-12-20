@@ -39,6 +39,7 @@ Use Start in all task examples. Keep specialist commands as optional shortcuts a
 - Edit the stages and example ticket in `src/roadmap.ts`. The homepage, [roadmap](https://alexanderop.github.io/product-mode/roadmap/) and Markdown export share this content. Keep stage IDs stable so saved links still work. Check that **Copy ticket** gives you the title, agreed behavior, checklist and exclusions without the surrounding guide.
 - The homepage and first review share the opening prompt in `src/examples.ts`. Check the four steps with the keyboard. In the first step, all three Fridays change. In Try it, only May 7 changes, undo reopens it and May 14 stays protected.
 - The prototype guide embeds the standalone example from `public/examples/`. Test both workflows, the protected date and switching between three and twelve dates at phone width.
+- For the handoff guide, select all 342 as an admin and add a match. Verify the undecided pause, a fixed list of 342 and a fresh selection of 343. Switch to a manager and verify only the page of 25 is available. Check the copied draft, reset and the Markdown fallback.
 - In the business case, check 600, 800 and 1,200 uses. The differences should be −$100, $0 and +$200. In the pilot example, verify that two corrections pass the limit and three pause expansion.
 
 ## Maintain the agent guides

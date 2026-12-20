@@ -35,17 +35,17 @@ export const stages = [
   {
     id: 'validation', label: 'Validation', output: 'Decision record',
     question: 'What needs to change before handoff?',
-    skills: [['iterate', 'Iterate', 'revises the chosen flow using test feedback'], ['panel', 'Panel', 'challenges it from both roles']],
-    ask: 'In our mockup test a manager expected 25, but an admin couldn’t tell whether all 342 were included. Revise option A and challenge it from the manager and admin perspectives. No code.',
-    result: 'Proposed revision — Show the recipient count and scope on the action and at confirmation. Keep the admin action separate. Retest both roles with a mock send.\nOpen decision — If a 343rd customer matches after selection, should the audience change?',
+    skills: [['experiment', 'Experiment', 'defines a test for recipient prediction'], ['iterate', 'Iterate', 'revises the chosen flow using test feedback'], ['panel', 'Panel', 'challenges it from both roles']],
+    ask: 'In our mockup test a manager expected 25, but an admin couldn’t tell whether all 342 were included. Revise option A, challenge it from both roles and plan a test with a stopping rule. No code.',
+    result: 'Proposed revision — Show the recipient count and scope on the action and at confirmation. Keep the admin action separate. Proposed test — Ask both roles to predict who will receive a mock send. Stop and revise on any unexpected recipient.\nOpen decision — If a 343rd customer matches after selection, should the audience change?',
     check: 'The team must decide how to handle a changing audience. A simulated review can suggest a test. It cannot tell you whether people passed it.',
   },
   {
     id: 'ticket', label: 'Ticket', output: 'Acceptance criteria',
     question: 'What can the team build and test?',
-    skills: [['brief', 'Brief', 'turns the team’s decisions into testable acceptance criteria']],
-    ask: 'In a second mock test both roles predicted the correct recipients. The team approved revised option A. Selecting a page covers that page only. Show scope and count on the action and confirmation. Only admins can explicitly select all matches. Freeze the recipient list at selection. Draft one ticket with acceptance criteria and exclusions. Keep it in chat.',
-    result: 'Check both roles, the page selection and what happens if a 343rd customer matches. Copy the draft as Markdown for your tracker.',
+    skills: [['brief', 'Brief', 'turns decisions into acceptance criteria'], ['requirements-review', 'Requirements review', 'checks them against the policy']],
+    ask: 'In a second mock test both roles predicted the correct recipients. The team approved revised option A. Selecting a page covers that page only. Show scope and count on the action and confirmation. Only admins can explicitly select all matches. Freeze the recipient list at selection. Draft one ticket with acceptance criteria and exclusions. Review it against the policy. Keep it in chat.',
+    result: 'Ready for development in this example. The ticket covers both roles, failed unauthorized sends and a 343rd customer joining the filter. Copy the draft as Markdown for your tracker.',
     check: 'Can a teammate verify every rule from the ticket alone? If a requirement is still a proposal, take it back to the decision step.',
   },
 ] as const
@@ -56,7 +56,7 @@ export const ticket = {
   scope: 'The header selects the current page. Only admins can separately select all matches. Show the scope and count on the send action and confirmation. Keep the recipient list fixed from selection through send.',
   criteria: [
     'With 25 rows and 342 matches, a manager or admin selecting the page sees 25 selected on both the action and confirmation. A mock send reaches exactly those 25.',
-    'A non-admin manager cannot select all matches or submit a full-filter send.',
+    'A non-admin manager cannot select all matches. A full-filter submission by that manager is rejected and sends nothing.',
     'An admin explicitly selecting all matches sees 342 and the filter scope before confirming. A mock send reaches exactly those 342.',
     'If another customer matches after the admin selects 342, the confirmation still shows 342. The new customer receives nothing.',
   ],

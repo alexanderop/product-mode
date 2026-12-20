@@ -1,0 +1,145 @@
+<section class="recipient-lab not-content" aria-label="Recipient simulator" hidden>
+  <div class="row">
+    <strong>Reminder preview</strong>
+    <button type="button" class="reset">Reset</button>
+  </div>
+  <fieldset class="roles">
+    <legend>Act as</legend>
+    <label><input type="radio" name="role" value="admin" checked /> Admin</label>
+    <label><input type="radio" name="role" value="manager" /> Manager</label>
+  </fieldset>
+  <div class="audience">
+    <div><small>Selected</small><b data-selected>25</b></div>
+    <span aria-hidden="true">/</span>
+    <div><small>Filter matches</small><b data-total>342</b></div>
+    <button type="button" data-add>Add one match</button>
+  </div>
+  <div class="row">
+    <button type="button" data-page>Select this page</button>
+    <button type="button" data-all>Select all 342 matches</button>
+  </div>
+  <fieldset class="policy">
+    <legend>When the filter changes</legend>
+    <label><input type="radio" name="policy" value="open" checked /> Undecided</label>
+    <label><input type="radio" name="policy" value="freeze" /> Keep original list</label>
+    <label><input type="radio" name="policy" value="review" /> Select again</label>
+  </fieldset>
+  <div class="result" aria-live="polite" aria-atomic="true">
+    <div class="row"><strong data-status></strong><span>Draft ticket</span></div>
+    <p data-rule></p>
+    <p data-action></p>
+  </div>
+  <div class="row">
+    <button type="button" data-send>Simulate send</button>
+    <button type="button" data-copy>Copy draft</button>
+  </div>
+  <small role="status"></small>
+</section>
+<noscript>Enable JavaScript for the mock send or follow the example below.</noscript>
+<script>
+  const lab = document.querySelector<HTMLElement>('.recipient-lab')!
+  const button = (selector: string) => lab.querySelector<HTMLButtonElement>(selector)!
+  const field = (selector: string) => lab.querySelector<HTMLElement>(selector)!
+  const add = button('[data-add]')
+  const all = button('[data-all]')
+  const send = button('[data-send]')
+  const message = field('[role=status]')
+  const rules = {
+    open: 'Open decision — If the filter gains a match, who should receive the send? Resolve this before enabling bulk sends.',
+    freeze: 'D2 · With 342 selected, a new match leaves the confirmation at 342. A mock send reaches exactly the original 342.',
+    review: 'D2 · If 342 matches grow to 343, send nothing until the admin selects again. Selecting all again shows 343 and a mock send reaches exactly those 343.',
+  }
+  let matches = 342
+  let snapshot: number | undefined
+  let sent = false
+  let draft = ''
+  function update() {
+    const admin = lab.querySelector<HTMLInputElement>('[value=admin]')!.checked
+    const policy = lab.querySelector<HTMLInputElement>('[name=policy]:checked')!.value as keyof typeof rules
+    const count = snapshot ?? 25
+    const changed = snapshot !== undefined && count !== matches
+    const blocked = changed && policy !== 'freeze'
+    const verdict = policy === 'open' ? 'Blocked' : 'Ready for development'
+    const scope = snapshot === undefined ? 'on this page' : 'selected from the filter'
+    field('[data-selected]').textContent = String(count)
+    field('[data-total]').textContent = String(matches)
+    all.hidden = !admin
+    all.textContent = 'Select all ' + matches + ' matches'
+    add.disabled = matches > 342
+    add.textContent = matches > 342 ? 'One match added' : 'Add one match'
+    field('[data-status]').textContent = verdict
+    field('[data-rule]').textContent = rules[policy]
+    field('[data-action]').textContent = sent
+      ? 'Mock send complete. ' + count + ' recipients ' + scope + '. No emails sent.'
+      : blocked
+        ? policy === 'open' ? 'Mock send paused. Choose a rule to continue.' : 'Selection out of date. Select this page or all 343 matches again.'
+        : 'Confirm ' + count + ' customers ' + scope + '?' + (admin ? '' : ' Managers cannot select all matches.')
+    send.disabled = blocked || sent
+    send.textContent = sent ? 'Simulated' : 'Simulate send to ' + count
+    message.textContent = ''
+    draft = [
+      '# Send reminders to confirmed recipients',
+      verdict + ' · Fictional example',
+      'A manager saw 25 selected but reached all 342 matches. Show the audience and count before sending.',
+      '## Acceptance criteria',
+      '- [ ] Selecting a page sends to its 25 customers only.',
+      '- [ ] R1 · Only admins may select all matches. Reject a manager’s all-matches request without sending.',
+      '- [ ] R1 · An admin explicitly selecting all 342 matches sees that scope and count before sending.',
+      policy === 'open' ? '\n' + rules.open : '- [ ] ' + rules[policy],
+    ].join('\n')
+  }
+  function select(count?: number) {
+    snapshot = count
+    sent = false
+    update()
+  }
+  lab.addEventListener('change', event => {
+    const input = event.target as HTMLInputElement
+    select(input.name === 'role' ? undefined : snapshot)
+  })
+  all.onclick = () => select(matches)
+  button('[data-page]').onclick = () => select()
+  add.onclick = () => { matches = 343; select(snapshot) }
+  send.onclick = () => { sent = true; update() }
+  button('.reset').onclick = () => {
+    matches = 342
+    for (const input of lab.querySelectorAll('input')) input.checked = input.defaultChecked
+    select()
+  }
+  button('[data-copy]').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(draft)
+      message.textContent = 'Draft copied as Markdown.'
+    } catch {
+      message.textContent = draft
+    }
+  }
+  update()
+  lab.hidden = false
+</script>
+<style>
+  .recipient-lab { padding:clamp(.85rem,3vw,1.45rem); border:1px solid var(--sl-color-hairline); border-radius:1rem; margin-block:1.5rem; background:var(--sl-color-bg-sidebar); font-size:.94rem; }
+  .row, fieldset, label, .audience { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; }
+  .row { justify-content:space-between; }
+  fieldset { border:none; padding:0; margin:.8rem 0; min-width:0; }
+  legend { color:var(--sl-color-gray-2); font-size:.86rem; padding:0; }
+  .roles legend { float:left; line-height:2rem; }
+  .policy { margin-top:1.25rem; }
+  label { cursor:pointer; gap:.42rem; min-height:2rem; }
+  input { margin:0; accent-color:var(--sl-color-text-accent); }
+  button { font:inherit; font-size:.88rem; font-weight:580; background:var(--sl-color-bg); padding:.55rem .8rem; border:1px solid var(--sl-color-gray-5); border-radius:.55rem; color:var(--sl-color-white); cursor:pointer; }
+  button:hover:enabled { border-color:var(--sl-color-text-accent); }
+  button:disabled { opacity:.62; cursor:default; }
+  .reset { color:var(--sl-color-text-accent); border-color:transparent; background:transparent; }
+  .audience { padding-block:1rem; margin-bottom:.65rem; border-top:1px solid var(--sl-color-hairline); }
+  .audience button { margin-left:auto; }
+  small,.result span { font-size:.8rem; color:var(--sl-color-gray-2); }
+  b { display:block; font-size:1.95rem; line-height:1.2; color:var(--sl-color-white); font-variant-numeric:tabular-nums; }
+  .audience span { color:var(--sl-color-gray-3); font-size:1.6rem; }
+  .result { margin:1.1rem 0; padding:1rem; background:var(--sl-color-bg); border:1px solid var(--sl-color-hairline); border-radius:.65rem; }
+  .result p { margin:.6rem 0 0; }
+  [data-action] { font-weight:600; color:var(--sl-color-white); }
+  [data-send] { color:var(--sl-color-black); background:var(--sl-color-text-accent); border-color:transparent; }
+  [role=status]:not(:empty) { display:block; margin-top:.75rem; white-space:pre-wrap; }
+  @media(max-width:31rem) { .audience button { margin-left:0; } }
+</style>

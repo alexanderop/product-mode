@@ -18,3 +18,11 @@ Write only the sections the recipient needs. For a short handoff give the agreem
 - **Boundaries.** List exclusions, unresolved decisions, feasibility checks and how the outcome will be measured. Preserve disagreement rather than filling gaps with a guess.
 
 Check each requirement and each expected result against an explicit decision. Move unsupported details out of the committed scope. Return the brief in chat unless asked for a file. Use [product memory](../../memory.md) when saving or resuming. Stop before implementation.
+
+## Carry a decision into delivery
+
+For a handoff after exploration, lead with changed rules. Trace consequential criteria to a decision, source or test result. Include the chosen prototype state, role, sample and failure or recovery that must survive. A mock interaction demonstrates a proposal. It cannot confer approval. If facts and proposals are mixed, label confirmed, proposed and open items separately. Do not promote “leaning toward” to scope.
+
+When asked to split work, slice by independently useful user outcomes. For each story give the actor, outcome, scope, exclusions, source, observable acceptance example and prerequisites. Keep permission checks and recovery with the action they protect. Test actual rejection of an unauthorized attempt, including when a hidden control is bypassed. Order dependent stories and check that all agreed rules are covered without duplicating or inventing requirements. If a split would ship an unsafe intermediate state, keep the slice together and explain why.
+
+For a requested readiness check, apply [Requirements review](../requirements-review/SKILL.md) to the result. Return drafts in chat. Do not file tickets.

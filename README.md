@@ -19,6 +19,8 @@ Continue in the same chat with “Show me two ways to fix it” and then “Let 
 
 Follow [From idea to ticket](https://alexanderop.github.io/product-mode/roadmap/) to see how a customer complaint becomes a requirement, a tested design and a [ticket with acceptance criteria](https://alexanderop.github.io/product-mode/roadmap/#ticket). Each stage includes a prompt you can adapt to your own project.
 
+**Already have a ticket?** Paste it with the agreed rules and ask Start “Is this ready for development?” [Try a changing recipient list](https://alexanderop.github.io/product-mode/guides/handoff/) to see how one decision changes a review. For a correction, explain what changed in the same chat. Product Mode should flag affected checks and keep tentative ideas out of the agreed scope.
+
 [Compare Product Mode with other tools](https://alexanderop.github.io/product-mode/compare/) for a quick review, a discovery workshop, a prototype or a backlog of user stories.
 
 ## Install from GitHub
@@ -99,12 +101,15 @@ the weekly schedule. Prototype it here in chat, with an undo action.
 
 In Claude Code or GitHub Copilot CLI use `/product-mode:start`. Say **“standalone HTML file”** to take the prototype elsewhere or **“text only”** for a storyboard. [Choose a default for your project](docs/guide.md#prototype-delivery-in-t3-code).
 
-## Start and the twelve playbooks
+## Start and the fifteen playbooks
 
 Every question below works with `start`. If you want a specific playbook, replace `start` with its name, for example `$product-mode:ux-review` or `/product-mode:ux-review`.
 
 | Playbook | Try asking |
 |---|---|
+| [strategy](plugins/product-mode/skills/strategy/SKILL.md) | Which audience should we serve first? What would make them switch? |
+| [experiment](plugins/product-mode/skills/experiment/SKILL.md) | Design the smallest test of this assumption. When should we stop? |
+| [requirements-review](plugins/product-mode/skills/requirements-review/SKILL.md) | Is this ticket ready for development? Show the gaps and a check for each. |
 | [understand](plugins/product-mode/skills/understand/SKILL.md) | Map the existing product from these walkthroughs. Which rules are still uncertain? |
 | [opportunities](plugins/product-mode/skills/opportunities/SKILL.md) | What are we missing? Prioritize three improvements and explain what can wait. |
 | [discovery](plugins/product-mode/skills/discovery/SKILL.md) | Where does this process waste time? Would a change to the approval rule pay off? |

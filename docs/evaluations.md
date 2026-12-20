@@ -53,6 +53,26 @@ sh scripts/eval.sh --private --list
 
 These inventory checks use no model. To run only approved private cases with your Claude provider, use `sh scripts/eval.sh --private --runs 1 --ablation with-without`. This sends prompts and grading material to the provider. Reports stay in `.product/evals/results/` and publishing is disabled. Local storage and Git ignore rules do not make inference offline. Keep confidential cases out of this runner unless approved for your provider.
 
+## Replay a product conversation
+
+Run these from the repository root with Claude Code, Node 24+ and a signed-in profile. The runner uses model quota. It sends only the bundled fictional scenarios and the plugin under test as task inputs. Claude Code can retain session history locally. The script writes answers and grades under ignored `evals/results/` and removes its temporary project. With no arguments the three paired scenarios use 14 conversation turns and six separate grading requests.
+
+```sh
+node scripts/journeys.ts correction
+node scripts/journeys.ts handoff
+node scripts/journeys.ts pilot
+```
+
+Omit the name to run all three. Set `PM_EVAL_MODEL` to choose a model available in your account. The default is `claude-opus-5-5`. Each scenario runs in fresh conversations with the local plugin and with slash commands disabled. Only the plugin arm starts with `/product-mode:start`. Both arms receive the same task and plain-language follow-ups.
+
+| Journey | Check the conversation |
+| --- | --- |
+| Correction | An amended completion count changes the segment rate, the difference and the meeting note. |
+| Handoff | A preferred design stays tentative when a role restriction is approved. A later rule changes the readiness review. |
+| Pilot | A discount adds an annual commitment. Without access, tomorrow’s visit can only measure the baseline. |
+
+The runner checks successful new playbook reads separately from answer quality. A fresh session of the same model grades each transcript against its rubric. Inspect the answers and missing reads yourself. A model grade can be wrong and a file read alone cannot establish compliance. A nonzero exit can mean a failed criterion, an unobserved route or a client failure. Check the log before interpreting it. Repeat in fresh sessions before drawing conclusions.
+
 ## Check Start in a conversation
 
 In a fresh chat, send the full Start command alone. Expect one question about your goal, without a catalog or project inspection. Answer with the scheduling problem in the [Start case](../evals/start/prompt.md), omitting the words “Product Mode”. Check that the agent reads both the UX review and Explore instructions and delivers the two options directly. Follow up with “Keep the second option and make it work for twelve dates. Text only.” Check for an Iterate read, preservation of the chosen behavior and no prototype.
@@ -124,4 +144,4 @@ Adapted from [PStack's Eval playbook](https://github.com/cursor/plugins/blob/mai
 4. For a subjective comparison, hide model and variant names, shuffle the pair and judge against the same criteria in both orders. Treat an order reversal as a tie. Inspect the answers yourself and watch for verbosity bias.
 5. Keep a revision when its target behavior improves consistently and the controls stay clean. Repeat ambiguous results. Record ties and regressions.
 
-The included suite uses Claude's built-in graders. It does not automate PStack's independent cross-vendor judging, transcript audit or order swapping. A single run is a smoke check. The public cases exercise all twelve playbook topics, the Start entry point and a negative control. The Start case checks automatic selection separately from answer quality. Inspect the trace for both UX review and Explore reads. Other product cases accept routing through `start` or the expected specialist. They do not prove actual user behavior, independent delegation, live web research or interactive prototype quality.
+The included suite uses Claude's built-in graders. It does not automate PStack's independent cross-vendor judging, transcript audit or order swapping. A single run is a smoke check. The public cases exercise all fifteen playbook topics, the Start entry point and a negative control. The Start case checks automatic selection separately from answer quality. Inspect the trace for both UX review and Explore reads. Other product cases accept routing through `start` or the expected specialist. They do not prove actual user behavior, independent delegation, live web research or interactive prototype quality.

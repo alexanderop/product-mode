@@ -22,10 +22,16 @@ import Prompt from '../../../components/Prompt.astro'
 >
 > **Open** — Who can request another slot? The manager proposed automatic retries. The team has yet to approve them.
 
+## Split a decision into stories
+
+<Prompt skill="start" ask="R1 says only owners can publish reports. R2 lets subscribers read published reports only. A preview is still an idea. Split the work into user stories, cite each rule and check the stories for readiness. Draft only." />
+
+Check that publishing includes a denied attempt by a non-owner. The reading story needs a published report and an example where a draft stays private. Keep preview outside approved scope. [See how one changed rule affects the ticket](../../guides/handoff/).
+
 ## Check the scope
 
 If nobody has chosen a direction, expect a proposal. Ask to save only after checking that every binding example follows from a decision. See [the decision record](../../guides/decision/).
 
 <p class="shortcut">Optional shortcut · <code>$product-mode:brief</code> in Codex or <code>/product-mode:brief</code> in Claude Code and GitHub Copilot CLI.</p>
 
-[Continue with Outcomes](../outcomes/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/brief/SKILL.md)
+[Check the ticket](../requirements-review/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/brief/SKILL.md)

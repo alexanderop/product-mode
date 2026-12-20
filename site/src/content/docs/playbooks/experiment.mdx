@@ -1,0 +1,29 @@
+---
+title: Experiment
+description: Turn an assumption into a small test with a prediction, a measure and a reason to stop.
+---
+import Prompt from '../../../components/Prompt.astro'
+
+**What would change your decision?** Start with the claim you are least sure about and how much you can learn before committing.
+
+## Ask Product Mode
+
+<Prompt skill="start" ask="Two agencies paid for manual invoice reconciliation. We think they will self-serve if we highlight mismatches. We can make a mockup this week. Design a small test and tell us what would justify a paid pilot. Don’t contact anyone." />
+
+## Separate ability from demand
+
+A mockup can show whether someone finds a mismatch. A buying decision takes a different test.
+
+1. **Try the task.** Give each bookkeeper the same fictional invoice set with one incorrect amount. Ask them to prepare it for close. Record missed errors, time and help needed. Compare against a similar set using their spreadsheet.
+2. **Protect the outcome.** If anyone approves the incorrect total, stop and investigate before testing payment. A faster close with the wrong amount fails the task.
+3. **Check commitment.** If both succeed unaided, ask each buyer to schedule a paid pilot on stated terms. Treat a booking as stronger evidence than verbal interest.
+
+These are proposed rules for deciding the next step with two agencies. They cannot establish a market conversion rate. If the mockup is unavailable, observe the spreadsheet workflow and defer the comparison.
+
+## Bring results back
+
+Follow up with “Both bookkeepers succeeded, but only one buyer committed. What should we investigate before expanding?” [Outcomes](../outcomes/) can compare the evidence with the original prediction. [Save the decision](../../guides/decision/) if you want to resume later.
+
+<p class="shortcut">Optional shortcut · <code>$product-mode:experiment</code> in Codex or <code>/product-mode:experiment</code> in Claude Code and GitHub Copilot CLI.</p>
+
+[Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/experiment/SKILL.md)
