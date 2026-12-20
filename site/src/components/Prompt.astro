@@ -6,18 +6,41 @@ import { terminalCommands, type actions } from '../terminal'
 type Props = { skill: string, ask: string } | { terminal: keyof typeof actions }
 const props = Astro.props
 ---
-<Tabs syncKey="product-mode-client">
-  {clients.map(({ label, prefix, commands }) => (
-    <TabItem label={label}>
-      {'terminal' in props
-        ? <Code code={terminalCommands(props.terminal, commands)} lang="sh" />
-        : <Code code={`${prefix}product-mode:${props.skill} ${props.ask}`} lang="product-mode" />}
-    </TabItem>
-  ))}
-</Tabs>
+{'terminal' in props ? (
+  <Tabs syncKey="product-mode-client">
+    {clients.map(({ label, commands }) => (
+      <TabItem label={label}>
+        <Code code={terminalCommands(props.terminal, commands)} lang="sh" />
+      </TabItem>
+    ))}
+  </Tabs>
+) : (
+  <div data-chat-prompt>
+    <Code code={`$product-mode:${props.skill} ${props.ask}`} lang="product-mode" />
+  </div>
+)}
+
+<script>
+  import { clientTabs, selectedClient, withPrefix } from '../chat'
+
+  function syncPrefix() {
+    const prefix = selectedClient()?.prefix ?? '$'
+    for (const prompt of document.querySelectorAll('[data-chat-prompt]')) {
+      const command = prompt.querySelector('.code > span:first-child')!
+      const copy = prompt.querySelector<HTMLButtonElement>('button[data-code]')
+      command.textContent = withPrefix(command.textContent!, prefix)
+      if (copy) copy.dataset.code = withPrefix(copy.dataset.code!, prefix)
+    }
+  }
+
+  syncPrefix()
+  const tabs = document.querySelector(clientTabs)
+  if (tabs) {
+    new MutationObserver(syncPrefix).observe(tabs, { subtree: true, attributeFilter: ['aria-selected'] })
+  }
+</script>
 
 <style is:global>
-  /* Match the client picker across chat and terminal examples. */
   starlight-tabs[data-sync-key="product-mode-client"] {
     border: 1px solid var(--sl-color-hairline);
     border-radius: .8rem;

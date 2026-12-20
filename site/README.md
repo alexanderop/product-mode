@@ -21,14 +21,14 @@ The build checks links, fragments, asset paths, search coverage and the text of 
 
 ## Change a page
 
-- Edit guides and examples under `src/content/docs/`. Keep prompts usable without private data. Use the Prompt component for all client syntaxes.
+- Edit guides and examples under `src/content/docs/`. Keep prompts usable without private data. Use one Prompt component per example. Only terminal commands need client tabs.
 - For a new skill, add a playbook page, a task in `choose.mdx` and a sidebar entry in `astro.config.mjs`.
 - Edit principles, stress checks and memory in `../plugins/product-mode/`. Edit the evaluation and compatibility guides under `../docs/`. The `sync.ts` script copies those five references and the plugin icon before dev, check and build. Restart dev after changing the originals.
-- When changing the interactive example, try both designs and undo at phone and desktop widths. Only the original should fill later Fridays. Switch client tabs and open a second guide to check that the choice persists. Search the production preview for “supervisor queue” and follow the decision guide link.
+- When changing the interactive example, try both designs and undo at phone and desktop widths. Only the original should fill later Fridays. Switch clients on Install and check that a second guide copies the correct prefix. Search the production preview for “supervisor queue” and follow the decision guide link.
 
 ## Highlight a prompt
 
-Use `<Prompt skill="start" ask="Compare two options. Text only." />` in MDX. The component adds the selected client’s prefix and renders one message. The copy button preserves that message as a single line. Use the `terminal` prop for shell commands.
+Use `<Prompt skill="start" ask="Compare two options. Text only." />` in MDX. Each chat prompt renders once. The command starts with `$` by default and changes to `/` when the reader selects Claude Code or Copilot CLI on Install. The copy button preserves that message as a single line. Use the `terminal` prop for shell commands.
 
 The [Shiki grammar](https://shiki.style/guide/load-lang) and the two color palettes live in [ec.config.mjs](./ec.config.mjs). The first token must contain the entire invocation. Keep new patterns specific so ordinary prose stays easy to read. After editing the grammar, restart Astro and check the installation, business case and prototype examples in both themes. The build compares every highlighted prompt with its copy button.
 
@@ -46,7 +46,7 @@ Use Start in all task examples. Keep specialist commands as optional shortcuts a
 
 [llms.txt](https://alexanderop.github.io/product-mode/llms.txt) indexes the Markdown files at `markdown/<slug>.md`. The homepage uses `markdown/index.md`. The endpoints read the public Astro docs collection. For a new interactive component, add a text equivalent in `src/markdown.ts` so the result remains understandable without JavaScript.
 
-Choose a client and use **Copy for agent** to copy the guide with its chat examples adjusted for that client. The smaller copy button on each prompt still copies just the message. Check the pasted command in an empty editor before sending it to a model.
+Use **Copy for agent** to copy the guide with its chat examples adjusted for the client chosen during installation. The smaller copy button on each prompt still copies just the message. Check the pasted command in an empty editor before sending it to a model.
 
 ## Refresh the T3 Code screenshots
 

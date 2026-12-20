@@ -12,7 +12,7 @@ const url = import.meta.env.BASE_URL + 'markdown/' + path + '.md'
   </button>
 </div>
 <script>
-  import { clients } from '../../../scripts/clients'
+  import { selectedClient, withPrefix } from '../chat'
   for (const tools of document.querySelectorAll('.tools')) {
     const button = tools.querySelector('button')!
     const label = button.querySelector('span')!
@@ -22,10 +22,9 @@ const url = import.meta.env.BASE_URL + 'markdown/' + path + '.md'
       if (!response.ok) throw new Error('Markdown unavailable')
       const text = await response.text()
       if (!text.startsWith('# ')) throw new Error('Invalid Markdown')
-      const tab = document.querySelector('[data-sync-key="product-mode-client"] [aria-selected="true"]')
-      const client = clients.find(c => c.label === tab?.textContent?.trim())
+      const client = document.querySelector('[data-chat-prompt]') ? selectedClient() : undefined
       return client
-        ? 'Selected client: ' + client.label + '\n\n' + text.replace(/^\$product-mode:/gm, client.prefix + 'product-mode:')
+        ? 'Selected client: ' + client.label + '\n\n' + withPrefix(text, client.prefix)
         : text
     }
     button.onclick = async () => {

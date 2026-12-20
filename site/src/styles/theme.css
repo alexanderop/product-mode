@@ -43,7 +43,7 @@ pre[data-language="product-mode"] {
   --ec-codeFontSize: 1rem;
   --ec-codePadInl: clamp(.85rem, 3vw, 1.25rem);
   --ec-codePadBlk: 1.15rem;
-  [data-sync-key] & { border-radius: 0 0 .75rem .75rem; }
+  border-radius: .75rem;
 
   .ec-line .code {
     padding-inline-end: var(--ec-codePadInl);

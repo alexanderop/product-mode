@@ -44,6 +44,7 @@ for (const path of html) {
     if ('childNodes' in node) node.childNodes.forEach(visit)
   }
   visit(parse(readFileSync(join('dist', path), 'utf8')))
+  assert.equal(new Set(prompts.map(prompt => prompt.slice(1))).size, prompts.length, from + ' → render each chat example once')
   assert.deepEqual(prompts, copies, from + ' → highlighted prompts must match the clipboard text')
   if (path.endsWith('index.html')) {
     const target = 'markdown/' + (from.slice(0, -1) || 'index') + '.md'
@@ -52,19 +53,15 @@ for (const path of html) {
     assert.ok(links.some(link => link.from === from && link.url.href === base.href + target), target)
     assert.ok(content.includes('Source: ' + base.href + from + '\n'), target)
     assert.doesNotMatch(content, /^(import |:::)|<\/?[A-Z]|\]\(\./m, target + ' contains unresolved MDX or links')
-    assert.deepEqual(content.match(/^\$product-mode:.+$/gm) ?? [], prompts.filter(p => p.startsWith('$')), target)
+    assert.deepEqual(content.match(/^[$/]product-mode:.+$/gm) ?? [], prompts, target)
     for (const [, href] of content.matchAll(/\]\(([^)]+)\)/g)) {
       const url = new URL(href)
       if (url.origin === base.origin) links.push({ from: target, url })
     }
   }
   if (path.endsWith('index.html') && !from.startsWith('reference/') && from !== 'playbooks/help/') {
-    const commands = prompts.map(prompt => prompt.split(' ')[0])
-    const expected = clients.map(({ prefix }) => prefix + 'product-mode:start')
-    assert.ok(commands.length > 0, from + ' → missing Start example')
-    for (let i = 0; i < commands.length; i += clients.length) {
-      assert.deepEqual(commands.slice(i, i + clients.length), expected, from + ' → teach Start for every client')
-    }
+    assert.ok(prompts.length > 0, from + ' → missing Start example')
+    for (const prompt of prompts) assert.match(prompt, /^\$product-mode:start /, from + ' → teach Start')
   }
   promptCount += prompts.length
 }
@@ -87,7 +84,7 @@ for (const skill of skills) {
   const body = readFileSync(join('dist', path, 'index.html'), 'utf8')
   for (const { label, prefix } of clients) {
     const direct = prefix + 'product-mode:' + skill
-    const shortcut = skill === 'start' || skill === 'help' ? direct + ' ' : '<code>' + direct + '</code>'
+    const shortcut = '>' + direct + '</code>'
     assert.ok(body.includes(label) && body.includes(shortcut), path + ' → ' + label)
   }
   assert.ok(links.some(link => link.from === 'choose/' && link.url.pathname === base.pathname + path), path)
