@@ -1,0 +1,59 @@
+---
+title: Compare Product Mode
+description: Compare product discovery, UX and planning tools by the decision you need to make, from a first report to a ticket.
+---
+import Prompt from '../../components/Prompt.astro'
+
+**Product Mode takes you from a question to a draft ticket in one conversation.** Use [Start](../playbooks/start/) in Codex, Claude Code or GitHub Copilot CLI. You can stop after a quick review, compare interactive designs in T3 Code, or continue in plain language until the team has agreed on the behavior.
+
+Other tools can also choose a method for you. If you need a [guided discovery workshop](#decide-what-to-investigate), a [dedicated accessibility review](#try-a-design) or [a plan for an entire epic](#hand-off-a-ticket), start with the alternatives below.
+
+## Get a second opinion
+
+With Product Mode, Start asks the agent to do the requested work in its reply. You can work from a customer report alone. The playbooks ask the agent to wait for permission before reading application code or [saving project notes](../reference/memory/).
+
+- **[Product Management Skills](https://github.com/jpoindexter/product-management-skills/blob/main/skills/pm/SKILL.md)** also selects and runs skills from one request. Its `/pm` workflow is a close fit when you want a decision with an owner, a remaining risk and a next step.
+- **[Product Engineering](https://github.com/phuryn/product-engineering/blob/main/product/skills/start-here/SKILL.md)** helps you locate the project’s current stage and names the next skill. Its [walkthrough](https://github.com/phuryn/product-engineering/blob/main/WALKTHROUGH.md) continues through implementation and release.
+
+Try the fictional incident from [From idea to ticket](../roadmap/). You have ten minutes before a design review and a stakeholder wants a bigger warning.
+
+<Prompt skill="start" ask="A manager saw “25 selected” but our app emailed all 342 matching customers. Would a bigger warning fix this? Compare two alternatives. Text only." />
+
+A useful answer should catch that **the displayed audience and the actual recipients disagree**. A bigger warning could still promise the wrong thing. Compare a separate “Select all matches” action with a dedicated bulk-send screen.
+
+## Decide what to investigate
+
+One incident tells you what went wrong. It leaves two questions open. How often does it happen? What did the manager expect the checkbox to do?
+
+With Product Mode, ask [User research](../playbooks/user-research/) for one observation task. In a test account, ask a manager to remind the first page of customers. Pause before confirmation and ask who will receive the message. To estimate frequency, you’ll also need records of past sends.
+
+- **[AWS AI-DLC Discovery](https://github.com/aws-samples/sample-aidlc-discovery/blob/main/skills/aidlc-discovery/SKILL.md)** offers a team workshop with checkpoints for weighing evidence, choosing a use case, prototyping and validating it before handoff.
+- **[Claude Code Discover](https://github.com/shinpr/claude-code-discover)** keeps evidence and decisions in the repository so you can resume across sessions and produce a reviewed product requirements document.
+- **[Paweł Huryn’s PM Skills](https://github.com/phuryn/pm-skills)** offers specialist workflows across strategy, discovery and analytics. Its [discovery command](https://github.com/phuryn/pm-skills/blob/main/pm-product-discovery/commands/discover.md) takes a proposed feature through assumptions, prioritization and experiment design.
+- **[PM Pilot](https://github.com/mshadmanrahman/pm-pilot/blob/main/plugins/pm-discovery/skills/interview-snapshot/SKILL.md)** is worth a look if you already have transcripts. Its interview workflow checks word overlap and flags possible misquotes. Verify exact wording against the original.
+
+## Try a design
+
+In the same Product Mode chat, follow up with “Let me try both options as a manager and an admin. Use fictional customers and simulate every send.”
+
+With [T3 Code’s prototype tools](../guides/prototype/), you can switch between designs inside the conversation. Without those tools, ask for a step-by-step walkthrough or a standalone HTML file. Check whether each role can predict the recipient count before confirming.
+
+- **[Product Design Pro](https://github.com/subindesign/product-design-pro/blob/main/skills/product-design-pro/SKILL.md)** chooses UX methods based on the decision and available evidence. It checks the result against common mistakes for each method.
+- **Anthropic’s [Product Management](https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management) and [Design](https://github.com/anthropics/knowledge-work-plugins/tree/main/design) plugins** suit teams working in Cowork or Claude Code. The first covers research, specs and metrics. The second offers dedicated design critique, accessibility review and handoff workflows.
+
+## Hand off a ticket
+
+Suppose the team approves a fixed recipient list. What happens if a 343rd customer matches after an admin selects all 342?
+
+Product Mode’s [Brief](../playbooks/brief/) can turn that decision into a check for the [draft ticket](../roadmap/#ticket). The confirmation still shows 342 and the new customer receives nothing. If the team hasn’t agreed on that rule, leave it as an open question.
+
+- **[Product on Purpose’s PM-Skills](https://github.com/product-on-purpose/pm-skills/blob/main/skills/deliver-user-stories/SKILL.md)** gives you a structured user story for each need, with Given/When/Then criteria and a checklist for keeping stories small and testable.
+- **[BMad Method](https://docs.bmad-method.org/plan/plan-an-epics-stories/)** helps a team break an epic into stories and decide which work needs a person involved during implementation.
+
+## Which Product Mode?
+
+Install **[alexanderop/product-mode](../install/)** for the Start command in this guide. [sohaibt/product-mode](https://github.com/sohaibt/product-mode) is a separate project. It offers project instructions in `AGENTS.md` or `CLAUDE.md` and a [CLI named `product-mode`](https://github.com/sohaibt/product-mode/blob/main/package.json) for preflight checks and decision records.
+
+Our inspiration was Lauren Tan’s [PStack](https://github.com/cursor/plugins/blob/main/pstack/README.md). Its playbooks guide engineering work. Product Mode applies the idea of one entry point and [named principles](../reference/principles/) to decisions before implementation. You can use either independently.
+
+*We reviewed public guides and skill instructions on 20 December 2026. This comparison describes the workflows their authors document. We haven’t benchmarked the tools against each other.*

@@ -46,6 +46,7 @@ const home = [
   'Editing the weekly template fills all three Fridays. A date-specific action changes May 7 alone.',
   '[Install the plugin](./install/) · [From idea to ticket](./roadmap/) · [Follow the review](./first-review/) · [Browse playbooks](./choose/)',
   '[Check a business case](./guides/investment/) · [Trace interview evidence](./playbooks/user-research/) · [Compare prototypes](./guides/prototype/)',
+  '[Compare Product Mode](./compare/)',
 ].join('\n\n')
 
 // Preserve the authored Markdown, replacing the site's limited set of MDX blocks

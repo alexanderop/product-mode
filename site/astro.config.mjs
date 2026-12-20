@@ -14,7 +14,7 @@ export default defineConfig({
       customCss: ['./src/styles/theme.css'],
       components: { Hero: './src/components/Hero.astro', PageTitle: './src/components/GuideTitle.astro' },
       sidebar: [
-        { label: 'Start here', items: ['install', 'playbooks/start', 'roadmap', 'first-review', 'playbooks/help', 'choose'] },
+        { label: 'Start here', items: ['install', 'playbooks/start', 'roadmap', 'first-review', 'playbooks/help', 'choose', 'compare'] },
         { label: 'Walkthroughs', items: ['guides/investment', 'guides/prototype', 'guides/decision', 'guides/reflection'] },
         { label: 'Understand the problem', items: [
           { slug: 'playbooks/understand', label: 'Map the current workflow' },

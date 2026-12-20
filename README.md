@@ -19,6 +19,8 @@ Continue in the same chat with “Show me two ways to fix it” and then “Let 
 
 Follow [From idea to ticket](https://alexanderop.github.io/product-mode/roadmap/) to see how a customer complaint becomes a requirement, a tested design and a [ticket with acceptance criteria](https://alexanderop.github.io/product-mode/roadmap/#ticket). Each stage includes a prompt you can adapt to your own project.
 
+[Compare Product Mode with other tools](https://alexanderop.github.io/product-mode/compare/) for a quick review, a discovery workshop, a prototype or a backlog of user stories.
+
 ## Install from GitHub
 
 Use a current CLI with plugin support. Pick one client. Both commands in each block run in your terminal.

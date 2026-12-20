@@ -4,7 +4,7 @@ import { markdownUrl } from '../markdown'
 export async function GET() {
   const docs = await getCollection('docs')
   const groups = [
-    ['Start here', ['index', 'install', 'playbooks/start', 'roadmap', 'first-review', 'playbooks/help', 'choose']],
+    ['Start here', ['index', 'install', 'playbooks/start', 'roadmap', 'first-review', 'playbooks/help', 'choose', 'compare']],
     ['Walkthroughs', ['guides/']],
     ['Optional playbooks', ['playbooks/']],
     ['Reference', ['reference/']],
