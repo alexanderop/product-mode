@@ -24,9 +24,12 @@ for (const file of ['.agents/plugins/marketplace.json', '.claude-plugin/marketpl
 
 const skills = readdirSync(root + '/skills').sort()
 assert.deepEqual(skills, [
-  'brief', 'discovery', 'explore', 'iterate', 'market', 'opportunities', 'outcomes',
+  'brief', 'discovery', 'explore', 'help', 'iterate', 'market', 'opportunities', 'outcomes',
   'panel', 'reflect', 'start', 'understand', 'user-research', 'ux-review',
 ])
+const help = read(root + '/skills/help/SKILL.md')
+assert.match(help, /^disable-model-invocation: true$/m)
+assert.match(read(root + '/skills/help/agents/openai.yaml'), /^  allow_implicit_invocation: false$/m)
 const router = read(root + '/skills/start/SKILL.md')
 for (const name of skills) {
   const content = read(join(root, 'skills', name, 'SKILL.md'))

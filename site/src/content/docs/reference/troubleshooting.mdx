@@ -4,6 +4,10 @@ description: Check the active profile, refresh your installation, diagnose missi
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components'
 
+## I can see Start but not Help
+
+[Help](../../playbooks/help/) is available from version 0.4.0. Invoke it directly with `$product-mode:help` in Codex or `/product-mode:help` in Claude Code. If your client has an older version, [update both the catalog and plugin](#refresh-the-marketplace-and-plugin) and start a fresh session.
+
 ## My client cannot find Product Mode
 
 Run the list command in the environment where you installed the plugin. Confirm that your desktop app, T3 Code thread or terminal uses the same profile. If the plugin is missing, [install it](../../install/). If the plugin command itself is unknown, check your client version and plugin support.

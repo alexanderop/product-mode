@@ -1,0 +1,35 @@
+---
+title: Get help
+description: Find the right command, write a prompt or troubleshoot Product Mode without starting the task.
+---
+import Prompt from '../../../components/Prompt.astro'
+
+**Help gives you a prompt to review.** [Start](../start/) works on the task. Use Help when you are unsure which command to send or want to check the scope first.
+
+## Open the menu
+
+Type `$product-mode:help` in Codex or `/product-mode:help` in Claude Code. In a fresh conversation you can pick setup, choosing a playbook, writing a prompt, fixing an unexpected result or saving a decision. You can also skip the menu and describe the situation.
+
+## Ask for the right command
+
+<Prompt skill="help" ask="I have screenshots of a confusing checkout. How do I get a critique without a redesign or prototype?" />
+
+Expect a short explanation, one prompt and a link to the [UX review guide](../ux-review/). Here is an example of the **next prompt** Help might suggest. Send it when you want the review to begin.
+
+<Prompt skill="ux-review" ask="Review these checkout screenshots for a first-time buyer. Identify the most consequential point of confusion and give me one task to test it. Critique only. No redesign or prototype." />
+
+Attach the screenshots when you send the second prompt. Help can recommend the right playbook from your description alone.
+
+## Troubleshoot a result
+
+<Prompt skill="help" ask="I asked for two ideas in T3 Code and got a text response. How do I ask for a clickable comparison in chat without writing a file?" />
+
+Look for an [Explore](../explore/) prompt with an explicit request for inline delivery and a chat-only fallback. Help leaves the prototype for that follow-up.
+
+## Get more specific
+
+- **Steer a review.** Ask which [principle](../../reference/principles/) to use when a design only works with three items.
+- **Resume later.** Ask how to [save a decision](../../guides/decision/) without giving access to past conversations.
+- **Fix setup.** Ask how to refresh the plugin in a named client. If the command itself is missing, [check the installation](../../reference/troubleshooting/).
+
+[Browse every playbook](../../choose/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/help/SKILL.md)

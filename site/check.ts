@@ -47,6 +47,13 @@ for (const skill of skills) {
   for (const prefix of ['$', '/']) assert.ok(body.includes(prefix + 'product-mode:' + skill + ' '), path)
   assert.ok(links.some(link => link.from === 'choose/' && link.url.pathname === base.pathname + path), path)
 }
+const help = readFileSync('../plugins/product-mode/skills/help/SKILL.md', 'utf8')
+for (const [url] of help.matchAll(/https:\/\/[^\s)`]+/g)) {
+  if (!url.startsWith(base.href)) continue
+  const path = url.slice(base.href.length)
+  const targets = path.includes('<name>') ? skills.map(skill => path.replace('<name>', skill)) : [path]
+  for (const target of targets) assert.ok(pages.has(target), 'Help links to a missing guide: ' + target)
+}
 const index = JSON.parse(readFileSync('dist/pagefind/pagefind-entry.json', 'utf8'))
 assert.equal(index.languages.en.page_count, pages.size - 1, 'Expected search to include every page except 404.')
 console.log(`Verified ${links.length} internal links and assets, ${skills.length} skill examples and ${index.languages.en.page_count} indexed pages.`)

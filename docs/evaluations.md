@@ -52,6 +52,17 @@ sh scripts/eval.sh --private --list
 
 These inventory checks use no model. To run only approved private cases with your Claude provider, use `sh scripts/eval.sh --private --runs 1 --ablation with-without`. This sends prompts and grading material to the provider. Reports stay in `.product/evals/results/` and publishing is disabled. Local storage and Git ignore rules do not make inference offline. Keep confidential cases out of this runner unless approved for your provider.
 
+## Test Help explicitly
+
+Help uses client-specific invocation policies so that it stays out of normal product requests. Test the actual command in each host separately from the automatic activation cases. Both calls consume model quota. The Claude check loads this checkout in a temporary directory. The Codex check uses the installed plugin.
+
+```sh
+sh scripts/smoke-help.sh claude
+sh scripts/smoke-help.sh codex
+```
+
+Check the prompt prefix, the link to the public UX review page and the playbook lookup in the local trace. A helpful response leaves the critique for a later request. Try the bare Help command in a fresh conversation too. Expect a single question with a short menu. For a prototype request framed as “How do I ask for this?”, check that the reply contains a prompt and no rendered artifact.
+
 ## Check the installed Codex skill
 
 After [installing from GitHub](../README.md), run `sh scripts/smoke-codex.sh`. This opens a fresh read-only Codex session in a temporary folder. It explicitly requests the router. The resulting answer and JSONL trace are local. Verify that Codex used the installed Product Mode skill and opened the UX review playbook. Check that the advice protects future weeks and gives an observable verification task. A missing skill, fallback answer or unverified route is inconclusive even when the words look right. Keep traces private.

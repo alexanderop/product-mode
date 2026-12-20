@@ -2,6 +2,10 @@
 
 Use the [installation instructions](../README.md) once. The examples below use Codex. For Claude Code, replace the leading dollar sign with a slash. Everything after the skill name is ordinary language.
 
+## Choose a command
+
+Ask `$product-mode:help` in Codex or `/product-mode:help` in Claude Code for a short menu. Add your situation to get a prompt and a public guide link. For example, “How do I compare two designs in T3 Code without saving a file?” should give you a prompt for Explore. Sending that prompt starts the work. [See the Help examples](https://alexanderop.github.io/product-mode/playbooks/help/).
+
 ## 1. Find the constraint
 
 ```text

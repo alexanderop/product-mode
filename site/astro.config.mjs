@@ -15,7 +15,7 @@ export default defineConfig({
       components: { Hero: './src/components/Home.astro' },
       expressiveCode: { defaultProps: { wrap: true } },
       sidebar: [
-        { label: 'Start here', items: ['install', 'first-review', 'choose'] },
+        { label: 'Start here', items: ['install', 'playbooks/help', 'first-review', 'choose'] },
         { label: 'Guides', items: ['guides/investment', 'guides/prototype', 'guides/decision', 'guides/reflection'] },
         { label: 'Playbooks', items: [
           'start', 'understand', 'opportunities', 'discovery', 'market', 'user-research',
