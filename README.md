@@ -17,6 +17,8 @@ A useful review distinguishes an **open day** from **deliberate time off**. It t
 
 Continue in the same chat with “Show me two ways to fix it” and then “Let me try the second one.” Product Mode can move from a review to alternatives to a prototype without asking you to pick a skill.
 
+Follow [From idea to ticket](https://alexanderop.github.io/product-mode/roadmap/) to see how a customer complaint becomes a requirement, a tested design and a [ticket with acceptance criteria](https://alexanderop.github.io/product-mode/roadmap/#ticket). Each stage includes a prompt you can adapt to your own project.
+
 ## Install from GitHub
 
 Use a current CLI with plugin support. Pick one client. Both commands in each block run in your terminal.

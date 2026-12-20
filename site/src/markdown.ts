@@ -1,6 +1,7 @@
 import type { CollectionEntry } from 'astro:content'
 import { clients } from '../../scripts/clients'
 import { opening, steps } from './examples'
+import { stages, ticketMarkdown } from './roadmap'
 import { actions, terminalCommands } from './terminal'
 
 export const base = new URL(import.meta.env.BASE_URL, import.meta.env.SITE)
@@ -28,11 +29,22 @@ function walkthrough() {
   ].join('\n\n')).join('\n\n')
 }
 
+function roadmap() {
+  return stages.map((step, index) => [
+    '## ' + (index + 1) + '. ' + step.label + ' — ' + step.question,
+    step.skills.map(([slug, name, help]) => `[${name}](../playbooks/${slug}/) ${help}.`).join(' '),
+    index === 0 ? prompt('start', step.ask) : '> ' + step.ask,
+    '**' + step.output + '** — ' + step.result,
+    ...(step.id === 'ticket' ? [ticketMarkdown.replace(/^#/gm, '###')] : []),
+    '**Check** — ' + step.check,
+  ].join('\n\n')).join('\n\n')
+}
+
 const home = [
   'Describe a product decision in ordinary language. Start chooses the relevant playbooks. Continue in the same conversation.',
   prompt('start', opening),
   'Editing the weekly template fills all three Fridays. A date-specific action changes May 7 alone.',
-  '[Install the plugin](./install/) · [Follow the review](./first-review/) · [Browse playbooks](./choose/)',
+  '[Install the plugin](./install/) · [From idea to ticket](./roadmap/) · [Follow the review](./first-review/) · [Browse playbooks](./choose/)',
   '[Check a business case](./guides/investment/) · [Trace interview evidence](./playbooks/user-research/) · [Compare prototypes](./guides/prototype/)',
 ].join('\n\n')
 
@@ -45,6 +57,7 @@ export function markdown({ id, data, body }: CollectionEntry<'docs'>) {
     .replace(/<Prompt skill="([^"]+)" ask="([^"]+)" \/>/g, (_, skill, ask) => prompt(skill, ask))
     .replace(/<Prompt terminal="([^"]+)" \/>/g, (_, action) => terminal(action))
     .replace('<Walkthrough />', walkthrough)
+    .replace('<Roadmap />', roadmap)
     .replace('<Prototype />', '[Try both designs](../../examples/friday-shifts.html)')
     .replace('<Schedule />', 'Original changes every Friday. Revised changes only May 7 and keeps May 14 protected.')
     .replace('<DecisionLab scenario="investment" />', 'Sample calculation at 50% adoption — 600 minutes saved × $0.50 per minute = $300 of capacity against a $400 fee.')

@@ -3,6 +3,7 @@ import { Icon } from '@astrojs/starlight/components'
 import { version } from '../../../plugins/product-mode/plugin.json'
 import GuideTools from './GuideTools.astro'
 import Prompt from './Prompt.astro'
+import RoadmapNav from './RoadmapNav.astro'
 import Schedule from './Schedule.astro'
 import { opening } from '../examples'
 
@@ -29,6 +30,13 @@ const paths = [
     <a class="example" href="./first-review/">Follow the UX review <Icon name="right-arrow" /></a>
   </div>
 </div>
+<section class="roadmap-intro">
+  <header>
+    <h2>From idea to ticket</h2>
+    <a href="./roadmap/">Follow the roadmap <Icon name="right-arrow" /></a>
+  </header>
+  <RoadmapNav home />
+</section>
 <section>
   <header>
     <h2>Explore a decision</h2>
@@ -46,6 +54,7 @@ const paths = [
   <GuideTools />
 </section>
 <style>
+  .roadmap-intro { margin-bottom:2.6rem; }
   .intro, .paths { display:grid; gap: 1.25rem; }
   .intro { padding-block: clamp(2rem, 4vw, 3.75rem); gap: 2rem; align-items:center; }
   .intro > div { min-width: 0; }

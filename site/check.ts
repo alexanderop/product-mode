@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse, type DefaultTreeAdapterTypes } from 'parse5'
+import { stages, ticketMarkdown } from './src/roadmap.ts'
 import { clients } from '../scripts/clients.ts'
 
 const base = new URL('https://alexanderop.github.io/product-mode/')
@@ -91,6 +92,13 @@ for (const skill of skills) {
   }
   assert.ok(links.some(link => link.from === 'choose/' && link.url.pathname === base.pathname + path), path)
 }
+const roadmap = readFileSync('dist/markdown/roadmap.md', 'utf8')
+for (const stage of stages) {
+  const anchor = base.href + 'roadmap/#' + stage.id
+  assert.ok(links.some(link => link.from === '' && link.url.href === anchor), 'Missing homepage step ' + anchor)
+  assert.ok(roadmap.includes(stage.ask), 'Missing roadmap prompt ' + stage.id)
+}
+assert.ok(roadmap.includes(ticketMarkdown.replace(/^#/gm, '###')), 'The exported guide must include the complete ticket.')
 const installation = readFileSync('dist/install/index.html', 'utf8')
 const troubleshooting = readFileSync('dist/reference/troubleshooting/index.html', 'utf8')
 for (const { commands } of clients) {

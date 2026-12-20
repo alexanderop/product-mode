@@ -78,5 +78,5 @@ pre[data-language="product-mode"] {
 .sl-markdown-content :is(th,td) { padding-block: .72rem; }
 .sl-markdown-content .shortcut { border-top: 1px solid var(--sl-color-hairline); padding-top: 1.25rem; margin-top: 2rem; font-size: .9rem; }
 .sl-markdown-content .shortcut code { overflow-wrap: anywhere; }
-:root:has(.walkthrough) { --sl-content-width: 62rem; }
-.sl-markdown-content:has(.walkthrough) > p { max-width: 65ch; }
+:root:has(.walkthrough, .roadmap) { --sl-content-width: 62rem; }
+.sl-markdown-content:has(.walkthrough, .roadmap) > p { max-width: 65ch; }

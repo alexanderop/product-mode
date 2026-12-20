@@ -1,0 +1,46 @@
+---
+import { stages } from '../roadmap'
+interface Props { home?: boolean }
+const { home = false } = Astro.props
+---
+<nav aria-label="Product lifecycle" class:list={['milestones', {home}]}>
+  <ol>
+    {stages.map((step, index) => (
+      <li><a href={`${home ? './roadmap/' : ''}#${step.id}`}>
+        <span class="number" aria-hidden="true">{index + 1}</span>
+        <span>{step.label}<small>{step.output}</small></span>
+      </a></li>
+    ))}
+  </ol>
+</nav>
+<style>
+  ol { padding:0; margin:0; list-style:none; display:grid; }
+  li { position:relative; }
+  li:not(:last-child)::after {
+    content:''; position:absolute; inset-inline-start:1.04rem; top:calc(50% + 1.05rem);
+    height:calc(100% - 2.1rem); width:1px; background:var(--sl-color-hairline);
+  }
+  a { display:flex; gap:.9rem; align-items:center; padding:.78rem 0; line-height:1.4; font-weight:600; color:var(--sl-color-white); text-decoration:none; border-radius:.5rem; }
+  .number {
+    display:grid; place-items:center; flex:none; height:2.1rem; width:2.1rem; border-radius:50%;
+    font:600 .86rem var(--__sl-font-mono); color:var(--sl-color-gray-2);
+    border:1px solid var(--sl-color-hairline); background:var(--sl-color-bg-sidebar);
+  }
+  small { display:block; font-size:.84rem; font-weight:400; color:var(--sl-color-gray-2); margin-top:.12rem; }
+  a:is(:hover,[aria-current]) { color:var(--sl-color-text-accent); }
+  a:is(:hover,[aria-current]) .number { background:var(--sl-color-accent-low); border-color:var(--sl-color-accent); color:var(--sl-color-accent-high); }
+  @media(min-width:57rem) {
+    .home ol { grid-template-columns:repeat(6,1fr); }
+    .home a { flex-direction:column; align-items:start; gap:.65rem; }
+    .home li:not(:last-child)::after { inset-inline-start:2.45rem; top:1.8rem; height:1px; width:calc(100% - 2.8rem); }
+  }
+  @media(max-width:56.99rem) {
+    ol { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; }
+    li::after, small { display:none; }
+    a { border:1px solid var(--sl-color-hairline); padding:.65rem .1rem; flex-direction:column; gap:.35rem; font-size:.86rem; }
+    .number { height:1.65rem; width:1.65rem; font-size:.78rem; }
+  }
+  @media(max-width:23rem) {
+    ol { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+</style>

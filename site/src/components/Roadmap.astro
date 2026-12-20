@@ -1,0 +1,114 @@
+---
+import { stages, ticket, ticketMarkdown } from '../roadmap'
+import Prompt from './Prompt.astro'
+import RoadmapNav from './RoadmapNav.astro'
+---
+<div class="roadmap not-content">
+  <aside>
+    <RoadmapNav />
+    <p>Copy the Start prompt once. Continue in the same chat. Product Mode chooses the skills as the task changes.</p>
+  </aside>
+  <div class="journey">
+    {stages.map((step, index) => (
+      <section id={step.id} aria-labelledby={step.id + '-title'}>
+        <p class="step">0{index + 1} &nbsp; / &nbsp; {step.label}</p>
+        <h2 id={step.id + '-title'}>{step.question}</h2>
+        <p class="skills">
+          {step.skills.map(([slug, name, help]) => <><a href={`../playbooks/${slug}/`}>{name}</a> {help}.{' '}</>)}
+        </p>
+        {index === 0 ? <Prompt skill="start" ask={step.ask} /> :
+          <div class="follow-up">
+            <div class="bar"><strong>Follow up</strong><button hidden data-copy={step.ask}>Copy prompt</button></div>
+            <p>{step.ask}</p>
+          </div>
+        }
+        <div class="outcome">
+          <h3>{step.output}</h3>
+          {step.result.split('\n').map(line => <p>{line}</p>)}
+        </div>
+        {step.id === 'ticket' &&
+          <article>
+            <div class="bar"><strong>Example ticket</strong><button hidden data-copy={ticketMarkdown}>Copy ticket</button></div>
+            <h3>{ticket.title}</h3>
+            <p>{ticket.problem}</p>
+            <h4>Agreed behavior</h4>
+            <p>{ticket.scope}</p>
+            <h4>Acceptance criteria</h4>
+            <ul>{ticket.criteria.map(item => <li>{item}</li>)}</ul>
+            <h4>Out of scope</h4>
+            <p>{ticket.exclusions}</p>
+          </article>
+        }
+        <p class="check"><strong>Check</strong> {step.check}</p>
+      </section>
+    ))}
+  </div>
+</div>
+<script>
+  const roadmap = document.querySelector('.roadmap')!
+  const links = roadmap.querySelectorAll<HTMLAnchorElement>('.milestones a')
+  const sections = roadmap.querySelectorAll('section')
+  let active = -1
+  function markStage() {
+    let current = 0
+    sections.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= 150) current = index
+    })
+    if (active === current) return
+    links[active]?.removeAttribute('aria-current')
+    links[current].setAttribute('aria-current', 'step')
+    active = current
+  }
+  markStage()
+  window.addEventListener('scroll', markStage, { passive: true })
+  for (const button of roadmap.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+    button.hidden = false
+    button.setAttribute('aria-live', 'polite')
+    const label = button.textContent
+    button.onclick = async () => {
+      button.disabled = true
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!)
+        button.textContent = 'Copied'
+      } catch {
+        button.textContent = 'Select text to copy'
+      }
+      window.setTimeout(() => {
+        button.textContent = label
+        button.disabled = false
+      }, 2000)
+    }
+  }
+</script>
+<style>
+  .roadmap { display:grid; gap:2rem; margin-block:2rem; }
+  aside p { font-size:.89rem; color:var(--sl-color-gray-2); margin-top:1.25rem; }
+  .journey { min-width:0; }
+  @media(min-width:57rem) {
+    .roadmap { grid-template-columns:minmax(13rem,1fr) minmax(0,2.4fr); gap:clamp(2rem,4vw,4rem); }
+    aside { position:sticky; align-self:start; top:calc(var(--sl-nav-height) + 1.5rem); }
+  }
+  @media(max-height:40rem) { aside { position:static; } }
+  section { scroll-margin-block-start:1rem; }
+  section + section { border-top:1px solid var(--sl-color-hairline); padding-top:2rem; margin-top:2rem; }
+  .step { font:600 .8rem/1.5 var(--__sl-font-mono); color:var(--sl-color-text-accent); }
+  h2,h3,h4 { line-height:1.3; color:var(--sl-color-white); font-weight:630; }
+  h2 { font-size:clamp(1.35rem,2.2vw,1.65rem); margin:.5rem 0; }
+  h3 { font-size:1.12rem; }
+  h4 { margin-top:1.1rem; }
+  .skills { font-size:.96rem; margin-bottom:1.15rem; }
+  .skills a { color:var(--sl-color-text-accent); text-decoration-color:var(--sl-color-gray-3); }
+  .skills a:hover { color:var(--sl-color-text-accent); }
+  .follow-up, article { background:var(--sl-color-bg-sidebar); border:1px solid var(--sl-color-hairline); border-radius:.85rem; padding:1rem 1.25rem 1.2rem; }
+  .bar { display:flex; gap:.5rem; justify-content:space-between; align-items:center; flex-wrap:wrap; font-size:.88rem; }
+  button { font:inherit; font-weight:600; background:none; color:var(--sl-color-text-accent); border:none; cursor:pointer; padding:.45rem 0; }
+  button:hover { text-decoration:underline; }
+  .outcome { margin:1.5rem 0 1.1rem; }
+  .outcome p, article p, .follow-up p { margin-top:.45rem; }
+  article h3 { font-size:1.35rem; margin-top:.8rem; }
+  article ul { padding-inline-start:1.2rem; }
+  article li { margin-top:.55rem; }
+  article li::marker { color:var(--sl-color-text-accent); }
+  .check { font-size:.94rem; padding-inline-start:1rem; border-inline-start:3px solid var(--sl-color-accent); margin-top:1rem; }
+  .check strong { color:var(--sl-color-text-accent); margin-right:.25rem; }
+</style>
