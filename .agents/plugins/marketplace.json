@@ -1,0 +1,20 @@
+{
+  "name": "alexanderop-product-mode",
+  "interface": {
+    "displayName": "Product Mode by Alexander Opalic"
+  },
+  "plugins": [
+    {
+      "name": "product-mode",
+      "source": {
+        "source": "local",
+        "path": "./plugins/product-mode"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+<img src="plugins/product-mode/.claude-plugin/icon.png" width="72" alt="">
+
+# Product Mode
+
+A plugin for **Codex** and **Claude Code** for the work before implementation. Bring an idea, an awkward screen, a business case or a few interview notes. Start with one question and get a recommendation you can challenge.
+
+> Our shift planner labels every blank Friday “Day off”. The only way to add a shift is to change the weekly schedule. What should we fix first?
+
+A useful review distinguishes an **open day** from **deliberate time off**. It then asks whether a one-off shift changes next Friday. That business rule matters more than the color of the calendar.
+
+## Install from GitHub
+
+Use a current CLI with plugin support. Pick one client. Both commands in each block run in your terminal.
+
+### Codex
+
+```sh
+codex plugin marketplace add alexanderop/product-mode
+codex plugin add product-mode@alexanderop-product-mode
+```
+
+Open a **new session** and try this prompt.
+
+```text
+$product-mode:start Review our shift planner. A blank Friday says “Day off”.
+Adding a shift changes every Friday. What should we fix first? Review only.
+```
+
+### Claude Code
+
+```sh
+claude plugin marketplace add alexanderop/product-mode
+claude plugin install product-mode@alexanderop-product-mode
+```
+
+Start a **new session** and try this prompt.
+
+```text
+/product-mode:start Should our dispatch team pay $400 a month for automatic
+summaries? We handle 1,200 jobs a month and corrections take time.
+```
+
+This GitHub repository is the marketplace. No separate subscription to Product Mode, API key, MCP server or build step is required. Model access and any browsing or preview tools come from your client. The plugin works in an empty folder.
+
+## One entry point, six playbooks
+
+Use `start` when you have a question that spans disciplines. To go straight to a playbook, replace `start` with its name, for example `$product-mode:ux-review` or `/product-mode:ux-review`.
+
+| Playbook | Try asking |
+|---|---|
+| [discovery](plugins/product-mode/skills/discovery/SKILL.md) | Where does this process waste time? Would a change to the approval rule pay off? |
+| [market](plugins/product-mode/skills/market/SKILL.md) | How do other products let people undo a bulk change? Give me sourced examples only. |
+| [user-research](plugins/product-mode/skills/user-research/SKILL.md) | These interviews disagree. What can we conclude and what should we observe next? |
+| [ux-review](plugins/product-mode/skills/ux-review/SKILL.md) | Walk through this checkout as a returning customer who needs to fix a mistake. |
+| [explore](plugins/product-mode/skills/explore/SKILL.md) | Prototype two ways to move a shift. Let me try both with the same sample week. |
+| [brief](plugins/product-mode/skills/brief/SKILL.md) | Turn the chosen flow into a brief. Preserve the exceptions and flag open decisions. |
+
+Steer with [12 named principles](plugins/product-mode/principles.md). Try **“Follow the whole task”** to extend a screen review through recovery, or **“Challenge the business case”** to account for corrections and adoption.
+
+Product Mode answers in chat by default. Ask it to save a decision when you want [project memory](plugins/product-mode/memory.md). It can create a disposable prototype when requested. A generated review is a hypothesis until real people use the design. These are instructions to your agent, not a permission boundary.
+
+## Learn more
+
+- [A worked example, scope and troubleshooting](docs/guide.md)
+- [How the router chooses a playbook](plugins/product-mode/skills/start/SKILL.md)
+- [Behavioral evaluations and local development](docs/evaluations.md)
+
+Inspired by Lauren Tan's [PStack](https://github.com/cursor/plugins/blob/main/pstack/README.md), especially its playbooks, named principles and evaluation discipline. Product Mode is an independent project with original product and UX instructions. It runs without PStack.
+
+[MIT license](LICENSE)

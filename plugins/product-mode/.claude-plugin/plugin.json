@@ -1,0 +1,10 @@
+{
+  "name": "product-mode",
+  "version": "0.1.0",
+  "description": "Decide what to build through product discovery, business analysis, user research, UX reviews and disposable prototypes.",
+  "author": {
+    "name": "Alexander Opalic"
+  },
+  "repository": "https://github.com/alexanderop/product-mode",
+  "license": "MIT"
+}

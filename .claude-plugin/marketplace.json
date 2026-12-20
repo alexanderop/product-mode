@@ -1,0 +1,16 @@
+{
+  "name": "alexanderop-product-mode",
+  "metadata": {
+    "description": "Tools for product discovery, user research and UX decisions."
+  },
+  "owner": {
+    "name": "Alexander Opalic"
+  },
+  "plugins": [
+    {
+      "name": "product-mode",
+      "source": "./plugins/product-mode",
+      "description": "Decide what to build through product discovery, business analysis, user research, UX reviews and disposable prototypes."
+    }
+  ]
+}

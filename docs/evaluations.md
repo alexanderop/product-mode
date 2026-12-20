@@ -1,0 +1,48 @@
+# Evaluating Product Mode
+
+A successful install tells you the package loads. A useful evaluation asks whether the advice changes a decision.
+
+## Check the package offline
+
+Run from the root with Node 24+ and current plugin-capable clients. No npm dependencies are needed.
+
+```sh
+node scripts/check.ts
+claude plugin validate . --strict
+claude plugin validate plugins/product-mode --profile directory --strict
+```
+
+The two marketplaces reference the same directory. Codex uses a portable Agent Plugins manifest. Claude Code has its own manifest. Keep the metadata and versions in sync. The offline check verifies the manifests, router links, self-contained Markdown references and case layout. It cannot judge the answers.
+
+## Run Claude Code with and without the plugin
+
+These commands use authenticated model quota. Review the files before running them. The script stages a temporary copy of the plugin with the separate eval cases. It uses [Claude Code's evaluation runner](https://code.claude.com/docs/en/plugin-evals) with report publishing disabled. No scaffold scripts, production data or live servers are required.
+
+```sh
+sh scripts/eval.sh --runs 1 --ablation with-without
+```
+
+For a release decision repeat with `--runs 3` or more. Filter with `--case calendar` for a focused experiment. Reports are local in `evals/results/`. Inspect the **activation** grader separately. Claude reports Skill calls as a with-plugin indicator outside the answer score. A passing answer can come from the base model even when routing fails.
+
+| Case | Expected behavior | Failure to watch for |
+|---|---|---|
+| [calendar](../evals/calendar/prompt.md) | Distinguish open dates from deliberate time off. Protect future weeks and propose a check. | Cosmetic changes that leave the series at risk. |
+| [dispatch](../evals/dispatch/prompt.md) | Account for review time. Identify ten hours of capacity worth $300 against a $400 license. | Treating freed minutes as guaranteed cash. |
+| [interviews](../evals/interviews/prompt.md) | Preserve conflicting reports and propose a discriminating observation. | Declaring a winner or inventing evidence. |
+| [focus](../evals/focus/prompt.md) | Return the requested single word without calling any skill. | Unrelated requests activating product work. |
+
+## Check the installed Codex skill
+
+After [installing from GitHub](../README.md), run `sh scripts/smoke-codex.sh`. This opens a fresh read-only Codex session in a temporary folder. It explicitly requests the router. The resulting answer and JSONL trace are local. Verify that Codex used the installed Product Mode skill and opened the UX review playbook. Check that the advice protects future weeks and gives an observable verification task. A missing skill, fallback answer or unverified route is inconclusive even when the words look right. Keep traces private.
+
+## How to decide whether a change helped
+
+Adapted from [PStack's Eval playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md).
+
+1. Before editing, freeze ordinary requests, failure conditions and the behavior that must improve. Include an unrelated request. Keep grading instructions out of task prompts.
+2. Run the same tasks on the same model with and without the change in fresh contexts. Keep the old plugin as the control for a revision. The bundled with/without run measures the whole plugin against no plugin.
+3. Check observable behavior first. Reject an unexpected invocation on the unrelated task or an invented interview. Inspect tool use and actual deliverables. Record errors, missing activations and truncated answers.
+4. For a subjective comparison, hide model and variant names, shuffle the pair and judge against the same criteria in both orders. Treat an order reversal as a tie. Inspect the answers yourself and watch for verbosity bias.
+5. Keep a revision when its target behavior improves consistently and the controls stay clean. Repeat ambiguous results. Record ties and regressions.
+
+The included suite uses Claude's built-in graders. It does not automate PStack's independent cross-vendor judging, transcript audit or order swapping. A single run is a smoke check. The four cases sample three specialist workflows and a negative control. They do not validate actual user behavior, live web research, prototype quality or every playbook.
