@@ -28,7 +28,12 @@ const claude = process.argv[2] === 'claude'
 const events = readFileSync('session.jsonl', 'utf8').trim().split('\n').map(line => JSON.parse(line))
 const answer = claude ? events.find(e => e.type === 'result')?.result : readFileSync('answer.md', 'utf8')
 console.log(answer)
-assert.ok(answer?.includes((claude ? '/' : '$') + 'product-mode:ux-review'), 'Missing client-specific review prompt')
+const blocks = [...answer.matchAll(/```[^\n]*\n([\s\S]*?)```/g)]
+assert.equal(blocks.length, 1, 'Expected one copyable prompt')
+const prompt = blocks[0][1].trim()
+assert.ok(prompt.startsWith((claude ? '/' : '$') + 'product-mode:ux-review'), 'Missing client-specific review command')
+assert.match(prompt, /checkout/i, 'Missing the actual task')
+assert.match(prompt, /prototype|critique only|review only|text only/i, 'Check the review-only constraint')
 assert.ok(answer.includes('https://alexanderop.github.io/product-mode/playbooks/ux-review/'), 'Missing public review guide')
 if (claude) {
   const calls = events.filter(e => e.type === 'assistant').flatMap(e => e.message.content).filter(c => c.type === 'tool_use')

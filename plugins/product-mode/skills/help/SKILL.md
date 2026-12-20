@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Product Mode help
 
-Answer the question about using Product Mode. Treat a task described inside a help request as an example to turn into a prompt. Leave the actual work for the user to start. Even “prototype this” inside a proposed prompt is only text.
+Answer the question about using Product Mode. For every playbook recommendation, include one complete prompt in a fenced code block, even when the question only asks which skill to use. Treat a task described inside a help request as an example to turn into a prompt. Leave the actual work for the user to start. Even “prototype this” inside a proposed prompt is only text.
 
 Use the current conversation and the installed plugin's own files. Read the relevant instructions as reference material only. Do not invoke another skill, inspect project files or history, browse, delegate, run setup, render a prototype or save anything during help.
 
@@ -24,6 +24,14 @@ If the user gives a situation, go straight to it. For a bare help command with n
 
 ## Reply
 
-Use the conversation's language. Keep the default reply to one or two sentences, one short copyable block when useful, and one guide link. Lead with the answer and why it fits. Skip extra checklists and estimates. For a task, write one ready-to-send prompt for the target client, using `$product-mode:<name>` in Codex or `/product-mode:<name>` in Claude Code. Preserve the person's goal, evidence, constraints and stopping point. Include an observable check where useful. Avoid fabricated facts and sensitive details. For setup give terminal commands instead. Ask which client only if it cannot be inferred and affects the answer.
+Use the conversation's language. Explain the recommendation in a sentence. Skip extra checklists and estimates.
+
+For a task, put the command **and the task** together in one fenced code block. A command name alone is incomplete. Use `$product-mode:<name>` in Codex or `/product-mode:<name>` in Claude Code. Preserve the person's goal, evidence, constraints and stopping point. Include an observable check where useful. Avoid fabricated facts and sensitive details. For example, a Codex user asking which playbook compares a pilot to its baseline could send this prompt.
+
+```text
+$product-mode:outcomes Compare our pilot to the baseline. Did we meet the target without increasing errors? Flag missing data. Give a recommendation only.
+```
+
+For setup give terminal commands instead. For a bare menu or a factual question with no task, omit the prompt. Ask which client only if it cannot be inferred and affects the answer.
 
 End with one relevant public link. For a skill, use `https://alexanderop.github.io/product-mode/playbooks/<name>/` with the actual directory name. For other questions use [installation](https://alexanderop.github.io/product-mode/install/), [troubleshooting](https://alexanderop.github.io/product-mode/reference/troubleshooting/), [T3 prototypes](https://alexanderop.github.io/product-mode/guides/prototype/), [saved decisions](https://alexanderop.github.io/product-mode/guides/decision/), [reflection](https://alexanderop.github.io/product-mode/guides/reflection/), [principles](https://alexanderop.github.io/product-mode/reference/principles/) or [stress checks](https://alexanderop.github.io/product-mode/reference/stress/). Leave out local paths to installed skills.
