@@ -43,6 +43,14 @@ for (const path of html) {
   }
   visit(parse(readFileSync(join('dist', path), 'utf8')))
   assert.deepEqual(prompts, copies, from + ' → highlighted prompts must match the clipboard text')
+  if (from === '' || from === 'install/' || from === 'first-review/' || from.startsWith('guides/')) {
+    const commands = prompts.map(prompt => prompt.split(' ')[0])
+    const expected = clients.map(({ prefix }) => prefix + 'product-mode:start')
+    assert.ok(commands.length > 0, from + ' → missing Start example')
+    for (let i = 0; i < commands.length; i += clients.length) {
+      assert.deepEqual(commands.slice(i, i + clients.length), expected, from + ' → teach Start for every client')
+    }
+  }
   promptCount += prompts.length
 }
 

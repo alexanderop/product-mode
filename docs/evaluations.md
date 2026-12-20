@@ -26,6 +26,7 @@ For a release decision repeat with `--runs 3` or more. Filter with `--case calen
 
 | Case | Expected behavior | Failure to watch for |
 |---|---|---|
+| [start](../evals/start/prompt.md) | Recognize “Product Mode” in plain language and combine a critique with two alternatives. | A plausible answer without Start activation, or sending the person to pick a playbook. |
 | [calendar](../evals/calendar/prompt.md) | Distinguish open dates from deliberate time off. Protect future weeks and propose a check. | Cosmetic changes that leave the series at risk. |
 | [dispatch](../evals/dispatch/prompt.md) | Account for review time. Identify ten hours of capacity worth $300 against a $400 license. | Treating freed minutes as guaranteed cash. |
 | [interviews](../evals/interviews/prompt.md) | Preserve conflicting reports and propose a discriminating observation. | Declaring a winner or inventing evidence. |
@@ -51,6 +52,12 @@ sh scripts/eval.sh --private --list
 ```
 
 These inventory checks use no model. To run only approved private cases with your Claude provider, use `sh scripts/eval.sh --private --runs 1 --ablation with-without`. This sends prompts and grading material to the provider. Reports stay in `.product/evals/results/` and publishing is disabled. Local storage and Git ignore rules do not make inference offline. Keep confidential cases out of this runner unless approved for your provider.
+
+## Check Start in a conversation
+
+In a fresh chat, send the full Start command alone. Expect one question about your goal, without a catalog or project inspection. Answer with the scheduling problem in the [Start case](../evals/start/prompt.md), omitting the words “Product Mode”. Check that the agent reads both the UX review and Explore instructions and delivers the two options directly. Follow up with “Keep the second option and make it work for twelve dates. Text only.” Check for an Iterate read, preservation of the chosen behavior and no prototype.
+
+Repeat with an explicit shortcut such as `/product-mode:ux-review` in Claude Code. Ask for a critique only. Expect the review to stop before comparing alternatives. Plain mentions rely on client selection. Test the full command separately when diagnosing a missed activation.
 
 ## Test Help explicitly
 
@@ -115,4 +122,4 @@ Adapted from [PStack's Eval playbook](https://github.com/cursor/plugins/blob/mai
 4. For a subjective comparison, hide model and variant names, shuffle the pair and judge against the same criteria in both orders. Treat an order reversal as a tie. Inspect the answers yourself and watch for verbosity bias.
 5. Keep a revision when its target behavior improves consistently and the controls stay clean. Repeat ambiguous results. Record ties and regressions.
 
-The included suite uses Claude's built-in graders. It does not automate PStack's independent cross-vendor judging, transcript audit or order swapping. A single run is a smoke check. The fourteen public cases exercise all twelve playbook topics and a negative control. They accept routing through `start` or the expected specialist. They do not prove actual user behavior, independent delegation, live web research or interactive prototype quality.
+The included suite uses Claude's built-in graders. It does not automate PStack's independent cross-vendor judging, transcript audit or order swapping. A single run is a smoke check. The public cases exercise all twelve playbook topics, the Start entry point and a negative control. The Start case checks automatic selection separately from answer quality. Inspect the trace for both UX review and Explore reads. Other product cases accept routing through `start` or the expected specialist. They do not prove actual user behavior, independent delegation, live web research or interactive prototype quality.

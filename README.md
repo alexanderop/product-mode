@@ -2,13 +2,20 @@
 
 # Product Mode
 
-[Documentation](https://alexanderop.github.io/product-mode/) · [Interactive UX walkthrough](https://alexanderop.github.io/product-mode/first-review/) · [Choose a playbook](https://alexanderop.github.io/product-mode/choose/)
+[Documentation](https://alexanderop.github.io/product-mode/) · [Interactive UX walkthrough](https://alexanderop.github.io/product-mode/first-review/) · [How Start works](https://alexanderop.github.io/product-mode/playbooks/start/)
 
-A product discovery and UX plugin for **Codex**, **Claude Code** and **GitHub Copilot CLI**. Bring an idea, an awkward screen, a business case or a few interview notes. Start with one question and get a recommendation you can challenge.
+A product discovery and UX plugin for **Codex**, **Claude Code** and **GitHub Copilot CLI**. **You only need to remember Start.** Describe what you want in your own words. Product Mode picks the playbook, combines several when needed and does the work.
+
+- **Codex** — `$product-mode:start`
+- **Claude Code and GitHub Copilot CLI** — `/product-mode:start`
+
+Add your question to the command or send it alone and answer the first question. For example:
 
 > Our shift planner labels every blank Friday “Day off”. The only way to add a shift is to change the weekly schedule. What should we fix first?
 
 A useful review distinguishes an **open day** from **deliberate time off**. It then asks whether a one-off shift changes next Friday. That business rule matters more than the color of the calendar.
+
+Continue in the same chat with “Show me two ways to fix it” and then “Let me try the second one.” Product Mode can move from a review to alternatives to a prototype without asking you to pick a skill.
 
 ## Install from GitHub
 
@@ -52,10 +59,10 @@ copilot plugin install product-mode@alexanderop-product-mode
 Start `copilot` and type this **inside the interactive chat**.
 
 ```text
-/product-mode:help How do I review checkout without building a prototype?
+/product-mode:start Where might a first-time buyer get stuck in this checkout screenshot? Review only.
 ```
 
-Use the full `/product-mode:` prefix. Copilot reserves `/help` for its own help. Try `/product-mode:start` with a product question when you are ready to do the work.
+Use the full `/product-mode:start` command in chat. Plain mentions of Product Mode depend on the client’s automatic skill selection.
 
 This GitHub repository is the marketplace. No separate subscription to Product Mode, API key, MCP server or build step is required. Model access and any browsing or preview tools come from your client. The plugin works in an empty folder.
 
@@ -68,7 +75,7 @@ $product-mode:help I have a screenshot of a confusing checkout.
 How do I get a critique without asking for a redesign?
 ```
 
-Expect a prompt for `ux-review` and a link to the guide. You decide when to send it. Use [Start](https://alexanderop.github.io/product-mode/playbooks/start/) when you want the agent to do the work.
+Expect a copyable prompt and a link to the guide. You decide when to send it. Use [Start](https://alexanderop.github.io/product-mode/playbooks/start/) when you want the agent to do the work.
 
 ## Try a prototype in T3 Code
 
@@ -90,7 +97,7 @@ In Claude Code or GitHub Copilot CLI use `/product-mode:start`. Say **“standal
 
 ## Start and the twelve playbooks
 
-Use `start` when you have a question that spans disciplines. To go straight to a playbook, replace `start` with its name, for example `$product-mode:ux-review` or `/product-mode:ux-review`.
+Every question below works with `start`. If you want a specific playbook, replace `start` with its name, for example `$product-mode:ux-review` or `/product-mode:ux-review`.
 
 | Playbook | Try asking |
 |---|---|

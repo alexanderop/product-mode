@@ -2,9 +2,13 @@
 
 Use the [installation instructions](../README.md) once. The examples below use Codex. For Claude Code and GitHub Copilot CLI, replace the leading dollar sign with a slash. Everything after the skill name is ordinary language.
 
-## Choose a command
+## One command for the whole conversation
 
-Ask `$product-mode:help` in Codex or `/product-mode:help` in Claude Code or GitHub Copilot CLI for a short menu. Add your situation to get a prompt and a public guide link. For example, “How do I compare two designs in T3 Code without saving a file?” should give you a prompt for Explore. Sending that prompt starts the work. [See the Help examples](https://alexanderop.github.io/product-mode/playbooks/help/).
+Use `$product-mode:start` for any product question. Add the task or send the command alone and describe your goal when asked. Follow up in plain language in the same conversation. Each example repeats Start so you can also copy it into a fresh chat with the relevant context.
+
+Direct commands such as `$product-mode:ux-review` are optional shortcuts.
+
+Ask `$product-mode:help` in Codex or `/product-mode:help` in Claude Code or GitHub Copilot CLI for a short menu. Add your situation to get a prompt and a public guide link. For example, “How do I compare two designs in T3 Code without saving a file?” should give you a prompt for the comparison. Sending that prompt starts the work. [See the Help examples](https://alexanderop.github.io/product-mode/playbooks/help/).
 
 ## 1. Find the constraint
 
@@ -18,7 +22,7 @@ A good response distinguishes several possible causes. The dispatcher may be loo
 ## 2. Bring real evidence
 
 ```text
-$product-mode:user-research A dispatcher reports spending ten minutes finding
+$product-mode:start A dispatcher reports spending ten minutes finding
 a driver. The shift lead says the delay is waiting for approval. What can we
 infer? Give me a neutral observation task.
 ```
@@ -30,14 +34,14 @@ For market work, supply links or enable a research tool. Ask **“Show me the ev
 ## 3. Explore a choice
 
 ```text
-$product-mode:explore Assume approval is the bottleneck. Show two approaches
+$product-mode:start Assume approval is the bottleneck. Show two approaches
 for routine changes under an hour. Brainstorm only.
 ```
 
 One option might give dispatchers authority within a narrow window. Another might let a supervisor approve grouped requests. The important difference is who carries risk. A policy change needs an authorized decision maker.
 
 ```text
-$product-mode:explore Make a disposable interactive prototype of those options
+$product-mode:start Make a disposable interactive prototype of those options
 using fictional data. Include a late change that needs an exception.
 ```
 
@@ -73,7 +77,7 @@ Keep the dispatcher option as deferred. Record the missing baseline.
 In a new session, ask the agent to read the saved decision and explain the deferred alternative. By default an explicitly saved decision goes in `.product/initiatives/delivery-rescheduling/decision.md`. This is a regular local file. Check your own repository's ignore rules before committing anything.
 
 ```text
-$product-mode:brief Read the saved delivery-rescheduling decision. Prepare
+$product-mode:start Read the saved delivery-rescheduling decision. Prepare
 a handoff with an acceptance example for a rejected change. No implementation.
 ```
 
@@ -82,7 +86,7 @@ A useful example would preserve the original promise after rejection, tell the d
 ## 5. Follow the pilot
 
 ```text
-$product-mode:outcomes Read the original pilot decision. Here are the first
+$product-mode:start Read the original pilot decision. Here are the first
 two weeks of wait times and exceptions. What can we conclude before expanding?
 ```
 

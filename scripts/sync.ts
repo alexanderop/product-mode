@@ -18,7 +18,7 @@ write(catalogPath, catalog)
 const help = root + '/skills/help/references/setup.md'
 const setup = readFileSync(help, 'utf8')
 const table = clients.map(({ label, prefix, commands }) =>
-  ['### ' + label, '', 'Chat command: `' + prefix + 'product-mode:help`', '',
+  ['### ' + label, '', 'Chat command: `' + prefix + 'product-mode:start`', '',
     ...Object.entries(commands).map(([action, command]) => '- ' + action + ' — `' + command + '`'),
   ].join('\n')
 ).join('\n\n')

@@ -8,7 +8,7 @@ A dispatch team is considering a $400 monthly subscription for automatic summari
 
 ## Give the agent the whole cost
 
-<Prompt skill="discovery" ask="We handle 1,200 requests per month. We expect staff to use automatic summaries on half. Drafting saves two minutes, checking each draft takes one. Staff time costs $30/hour. The license is $400/month. Would you buy it? Show your assumptions." />
+<Prompt skill="start" ask="We handle 1,200 requests per month. We expect staff to use automatic summaries on half. Drafting saves two minutes, checking each draft takes one. Staff time costs $30/hour. The license is $400/month. Would you buy it? Show your assumptions." />
 
 ## Check the reasoning
 
@@ -23,12 +23,12 @@ Even if the team can use all ten hours for other work, the time value falls shor
 
 ## Find the assumption that matters
 
-<Prompt skill="discovery" ask="Keep those assumptions. What adoption rate would cover the license on time value alone? What should we measure before buying?" />
+<Prompt skill="start" ask="Keep those assumptions. What adoption rate would cover the license on time value alone? What should we measure before buying?" />
 
 At $0.50 per use the team needs **800 uses a month**, about 67% of requests. This assumes one net minute saved, no extra setup cost and no later rework. A small drop in time saved can make even that threshold unrealistic.
 
 ## Design a trial
 
-<Prompt skill="user-research" ask="Give me an observation plan for one shift. Include skipped summaries, review, later corrections and work outside the tool. Keep it anonymous." />
+<Prompt skill="start" ask="Give me an observation plan for one shift. Include skipped summaries, review, later corrections and work outside the tool. Keep it anonymous." />
 
 Sample eligible requests, including the ones where staff skip the tool. Compare similar requests and track corrections. Feed measured numbers into [Outcomes](../../playbooks/outcomes/) before deciding whether to expand.

@@ -8,7 +8,7 @@ After installation or an update, start a fresh interactive session and try the l
 
 ### Codex
 
-Chat command: `$product-mode:help`
+Chat command: `$product-mode:start`
 
 - register — `codex plugin marketplace add alexanderop/product-mode`
 - install — `codex plugin add product-mode@alexanderop-product-mode`
@@ -20,7 +20,7 @@ Chat command: `$product-mode:help`
 
 ### Claude Code
 
-Chat command: `/product-mode:help`
+Chat command: `/product-mode:start`
 
 - register — `claude plugin marketplace add alexanderop/product-mode`
 - install — `claude plugin install product-mode@alexanderop-product-mode`
@@ -32,7 +32,7 @@ Chat command: `/product-mode:help`
 
 ### GitHub Copilot CLI
 
-Chat command: `/product-mode:help`
+Chat command: `/product-mode:start`
 
 - register — `copilot plugin marketplace add alexanderop/product-mode`
 - install — `copilot plugin install product-mode@alexanderop-product-mode`

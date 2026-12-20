@@ -14,10 +14,10 @@ export default defineConfig({
       customCss: ['./src/styles/theme.css'],
       components: { Hero: './src/components/Home.astro' },
       sidebar: [
-        { label: 'Start here', items: ['install', 'playbooks/help', 'first-review', 'choose'] },
+        { label: 'Start here', items: ['install', 'playbooks/start', 'first-review', 'playbooks/help', 'choose'] },
         { label: 'Guides', items: ['guides/investment', 'guides/prototype', 'guides/decision', 'guides/reflection'] },
         { label: 'Playbooks', items: [
-          'start', 'understand', 'opportunities', 'discovery', 'market', 'user-research',
+          'understand', 'opportunities', 'discovery', 'market', 'user-research',
           'ux-review', 'explore', 'iterate', 'panel', 'brief', 'outcomes', 'reflect',
         ].map(name => 'playbooks/' + name) },
         { label: 'Reference', items: [

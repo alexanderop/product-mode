@@ -1,19 +1,32 @@
 ---
-title: Start
-description: How do I start a product task?
+title: Start Product Mode
+description: Use one command for product work. Describe your goal and let Product Mode choose the playbooks.
 ---
 import Prompt from '../../../components/Prompt.astro'
 
-**How do I start a product task?** Give the agent a decision in plain language. Start selects the shortest useful path and can pass a finding from one playbook to the next.
+**Start is the only command you need.** Use `$product-mode:start` in Codex or `/product-mode:start` in Claude Code and GitHub Copilot CLI. Add your request in ordinary language. If you send the command alone in a fresh chat, Product Mode asks what you want to decide or improve.
 
-## Try this
+## Ask one question
 
 <Prompt skill="start" ask="A dispatcher opens three tabs to reschedule a delivery. We want a dashboard. What should we investigate first? Give me one observation task, no code." />
 
-## What to look for
+Product Mode can use [Discovery](../discovery/) to separate the proposed dashboard from the problem. Are dispatchers looking for an available driver or waiting on approval? [User research](../user-research/) turns that uncertainty into one observation. Time a reschedule from request to confirmation and record where the dispatcher waits.
 
-Opening three tabs is visible. The reason is still unknown. A dispatcher might be looking for an available driver or waiting on approval. Time one case from request through confirmation and record where the dispatcher waits.
+## Keep going in the same chat
 
-To get a prompt before starting any work, use [Help](../help/). If you already know the question, go straight to a playbook. For a narrow request, say “references only”, “review only” or “text only”.
+Follow up in your own words. You can repeat Start if your client loses context. In a new session, include any findings or point to a [saved decision](../../guides/decision/).
 
-[Continue with Discovery](../discovery/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/start/SKILL.md)
+| What you say | What Product Mode does |
+| --- | --- |
+| “Most of the delay was waiting for approval. Give me two alternatives, text only.” | Compares two ways to change the approval step. |
+| “Let me try the second one. Include an exception.” | Uses the selected approach for a [prototype](../../guides/prototype/) when tools allow. |
+| “Keep the exception, but make it easier to find on a phone.” | Revises that design while preserving the agreed rule. |
+| “We chose this version. Write an acceptance example. No code.” | Describes the expected behavior and flags open questions. |
+
+## When to use a shortcut
+
+If you want a particular playbook, call it directly. For example, `$product-mode:ux-review` in Codex or `/product-mode:ux-review` in Claude Code and Copilot CLI asks for a critique. [Help](../help/) drafts a prompt or troubleshoots setup without starting the task.
+
+A plain mention like “Product Mode, review this screen” relies on your client choosing the skill automatically. Use the full Start command to select it explicitly.
+
+[Browse optional shortcuts](../../choose/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/start/SKILL.md)

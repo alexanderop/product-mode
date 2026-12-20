@@ -16,7 +16,7 @@ If the user gives a situation, go straight to it. For a bare help command with n
 
 ## Choose a source
 
-- **Picking a skill or writing a prompt.** Read the routing table in [Start](../start/SKILL.md), then the relevant linked skill before recommending it. The installed skill owns the behavior. Suggest `start` for a mixed decision, or the specific playbook for a focused job. Help explains how. Start performs the requested work.
+- **Picking a skill or writing a prompt.** Read the routing table in [Start](../start/SKILL.md), then the relevant linked skill before recommending it. The installed skill owns the behavior. Default to `start` plus the task, even for one focused question. If the person specifically asks which skill or shortcut to use, give the relevant direct command. They never need to learn the playbook names. Help explains how. Start performs the requested work.
 - **Steering a response.** Read [Principles](../../principles.md). A principle is a phrase to include in a prompt, never a separate command. For a layout that only works with ideal data, read [Stress the Design](../../stress.md). Explain which variable to change and what should stay true.
 - **Troubleshooting a prototype.** Read [Explore](../explore/SKILL.md) and, for inline delivery, its [T3 Code instructions](../explore/references/t3-code.md). A brainstorm stays in text. Inline delivery needs both HTML tools. Help can explain how to request it without claiming those tools are available. For feedback on an existing version, read [Iterate](../iterate/SKILL.md) and preserve accepted constraints.
 - **Remembering work.** Read [Product memory](../../memory.md). Explain how to request a save, then resume in the same project. For recurring corrections read [Reflect](../reflect/SKILL.md). Suggest specific redacted excerpts or bounded, authorized sources. A request for help grants no history access.
@@ -26,10 +26,10 @@ If the user gives a situation, go straight to it. For a bare help command with n
 
 Use the conversation's language. Explain the recommendation in a sentence. Skip extra checklists and estimates.
 
-For a task, put the command **and the task** together in one fenced code block. A command name alone is incomplete. Match the target client, defaulting to the current host. In GitHub Copilot CLI and Claude Code use `/product-mode:<name>`. Only Codex uses `$product-mode:<name>`. Keep the plugin prefix even for Help. If a tool lists a short skill name, still use the full chat command. Preserve the person's goal, evidence, constraints and stopping point. Include an observable check where useful. Avoid fabricated facts and sensitive details. For example, a Copilot CLI user asking which playbook compares a pilot to its baseline could send this prompt.
+For a task, put the command **and the task** together in one fenced code block. A command name alone is incomplete. Match the target client, defaulting to the current host. In GitHub Copilot CLI and Claude Code use `/product-mode:<name>`. Only Codex uses `$product-mode:<name>`. Keep the plugin prefix even for Help. If a tool lists a short skill name, still use the full chat command. Preserve the person's goal, evidence, constraints and stopping point. Include an observable check where useful. Avoid fabricated facts and sensitive details. For example, a Copilot CLI user asking how to compare a pilot to its baseline could send this prompt.
 
 ```text
-/product-mode:outcomes Compare our pilot to the baseline. Did we meet the target without increasing errors? Flag missing data. Give a recommendation only.
+/product-mode:start Compare our pilot to the baseline. Did we meet the target without increasing errors? Flag missing data. Give a recommendation only.
 ```
 
 For setup give terminal commands instead. For a bare menu or a factual question with no task, omit the prompt. Ask which client only if it cannot be inferred and affects the answer.

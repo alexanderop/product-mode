@@ -62,7 +62,7 @@ for (const dir of ['docs', root]) {
 const cases = readdirSync('evals').filter(name => name !== 'results').sort()
 assert.deepEqual(cases, [
   'approval', 'calendar', 'canvas', 'directory', 'dispatch', 'focus', 'handoff', 'interviews',
-  'listings', 'retrospective', 'returns', 'rollout', 'roster', 'route',
+  'listings', 'retrospective', 'returns', 'rollout', 'roster', 'route', 'start',
 ])
 for (const name of cases) {
   const dir = join('evals', name)

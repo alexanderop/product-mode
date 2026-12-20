@@ -1,14 +1,14 @@
 # One plugin, three clients
 
-Product Mode ships one set of instructions. Install it once in each client you use. Open a fresh interactive session in the installed profile and try the command below.
+Product Mode ships one set of instructions. Install it once in each client you use. Open a fresh interactive session in the installed profile and use Start for any product request. Add your goal in ordinary language and let Product Mode choose the playbooks.
 
-| Client | Ask for guidance | Start the work |
+| Client | Start the work | Optional guidance |
 | --- | --- | --- |
-| Codex | `$product-mode:help` | `$product-mode:start` |
-| Claude Code | `/product-mode:help` | `/product-mode:start` |
-| GitHub Copilot CLI | `/product-mode:help` | `/product-mode:start` |
+| Codex | `$product-mode:start` | `$product-mode:help` |
+| Claude Code | `/product-mode:start` | `/product-mode:help` |
+| GitHub Copilot CLI | `/product-mode:start` | `/product-mode:help` |
 
-For example, append “I have a checkout screenshot. How can I get a critique only?” to Help. Look for a single prompt using the prefix for your client. In Copilot use the full command inside the interactive chat. The built-in `/help` belongs to Copilot.
+For example, append “Where might a new buyer get stuck in this screenshot? Review only.” to Start. Use Help when you want a suggested prompt before doing the work. In Copilot use the full command inside the interactive chat. The built-in `/help` belongs to Copilot.
 
 The clients provide model access, file permissions, browsing and optional tools. These can differ even when the skill files match. A T3 Code prototype needs the [host's HTML tools](https://alexanderop.github.io/product-mode/guides/prototype/). To carry a decision across clients, save the project note and open the same workspace in the other client. Installation does not transfer chat history.
 
