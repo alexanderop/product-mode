@@ -5,7 +5,7 @@ description: Discover and prioritize missing capabilities and overlooked improve
 
 # Find opportunities
 
-Use [product memory](../../memory.md) and [the principles](../../principles.md). Scope the search to one audience and outcome where possible. If the starting point is unclear, use [Understand](../understand/SKILL.md) for a focused inventory. Leave application source closed unless explicitly requested.
+Use [product memory](../../memory.md) and [the principles](../../principles.md). For saved context read `.product/PRODUCT.md` and `.product/FEATURES.md` by exact path. Honor the constraints in those notes even when a competitor offers an appealing alternative. Scope the search to one audience and outcome where possible. If the starting point is unclear, use [Understand](../understand/SKILL.md) for a focused inventory. Leave application source closed unless explicitly requested.
 
 ## Look beyond feature parity
 

@@ -5,7 +5,7 @@ description: Build or refresh a map of an existing product, its users, features,
 
 # Understand a product
 
-Answer the next design question with a map of what exists. Start with [product memory](../../memory.md). A focused question about one screen rarely needs a whole product inventory.
+Answer the next design question with a map of what exists. Start with [product memory](../../memory.md). When refreshing the map, check the hidden `.product/` folder directly. A focused question about one screen rarely needs a whole product inventory.
 
 ## Reconstruct current behavior
 

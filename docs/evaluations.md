@@ -56,6 +56,8 @@ These inventory checks use no model. To run only approved private cases with you
 
 After [installing from GitHub](../README.md), run `sh scripts/smoke-codex.sh`. This opens a fresh read-only Codex session in a temporary folder. It explicitly requests the router. The resulting answer and JSONL trace are local. Verify that Codex used the installed Product Mode skill and opened the UX review playbook. Check that the advice protects future weeks and gives an observable verification task. A missing skill, fallback answer or unverified route is inconclusive even when the words look right. Keep traces private.
 
+Run `sh scripts/smoke-codex.sh --context` to check a separate risk. In a fresh repository it puts two fictional notes under a Git-ignored `.product/` folder. The script checks whether both notes appear in Codex command output. Inspect the answer too. It should recommend surfacing the existing damage picker and reject voice recording under the warehouse rule. If a client uses a different read tool or truncates command output, inspect the trace manually before diagnosing a retrieval failure.
+
 ## Check T3 Code delivery
 
 In a fresh T3 Code thread with both HTML tools, try the [prototype example](../README.md#try-a-prototype-in-t3-code). Use the tool trace to check the sequence. A claim that something rendered is insufficient.

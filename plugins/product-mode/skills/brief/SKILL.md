@@ -5,7 +5,7 @@ description: Prepare a product brief or engineering handoff from chosen user jou
 
 # Product brief
 
-Apply [Remember why](../../principles.md). Recover [project decisions](../../memory.md) and supporting evidence. If no direction is approved, label the document a proposal and identify what would settle it. Keep application source and delivery work outside this handoff.
+Apply [Remember why](../../principles.md). Recover [project decisions](../../memory.md) and supporting evidence. Look up named initiatives directly under `.product/initiatives/<name>/decision.md`, including when the folder is hidden. If no direction is approved, label the document a proposal and identify what would settle it. Keep application source and delivery work outside this handoff.
 
 Separate confirmed behavior from proposals before drafting. A possible situation is not an agreed handling rule. For example, “the device might lose power” leaves recovery behavior open. Keep it out of binding acceptance examples. If the expected result is undecided, ask the question or label the entire example as a proposal. Never silently add exclusive permissions or defaults.
 
