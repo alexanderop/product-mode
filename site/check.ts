@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { parse, type DefaultTreeAdapterTypes } from 'parse5'
+
+const base = new URL('https://alexanderop.github.io/product-mode/')
+const pages = new Map<string, Set<string>>()
+const links: Array<{ from: string, url: URL }> = []
+const html = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter(path => path.endsWith('.html'))
+
+for (const path of html) {
+  const ids = new Set<string>()
+  const from = path.replace(/index\.html$/, '')
+  pages.set(from, ids)
+  const visit = (node: DefaultTreeAdapterTypes.Node) => {
+    if ('attrs' in node) {
+      for (const { name, value } of node.attrs) {
+        if (name === 'id') ids.add(value)
+        if (name === 'href' || name === 'src') {
+          const url = new URL(value, new URL(from, base))
+          if (from === '404.html' && node.tagName === 'link' && node.attrs.some(a => a.name === 'rel' && a.value === 'canonical')) continue
+          if (url.origin === base.origin) links.push({ from, url })
+        }
+      }
+    }
+    if ('childNodes' in node) node.childNodes.forEach(visit)
+  }
+  visit(parse(readFileSync(join('dist', path), 'utf8')))
+}
+
+for (const { from, url } of links) {
+  const message = `${from} → ${url.href}`
+  assert.ok(url.href.startsWith(base.href), message)
+  const target = decodeURIComponent(url.pathname.slice(base.pathname.length))
+  if (target === '' || target.endsWith('/') || target.endsWith('.html')) {
+    assert.ok(pages.has(target), message)
+    if (url.hash) assert.ok(pages.get(target)?.has(decodeURIComponent(url.hash.slice(1))), message)
+  } else {
+    assert.ok(existsSync(join('dist', target)), message)
+  }
+}
+
+const skills = readdirSync('../plugins/product-mode/skills')
+for (const skill of skills) {
+  const path = `playbooks/${skill}/`
+  const body = readFileSync(join('dist', path, 'index.html'), 'utf8')
+  for (const prefix of ['$', '/']) assert.ok(body.includes(prefix + 'product-mode:' + skill + ' '), path)
+  assert.ok(links.some(link => link.from === 'choose/' && link.url.pathname === base.pathname + path), path)
+}
+const index = JSON.parse(readFileSync('dist/pagefind/pagefind-entry.json', 'utf8'))
+assert.equal(index.languages.en.page_count, pages.size - 1, 'Expected search to include every page except 404.')
+console.log(`Verified ${links.length} internal links and assets, ${skills.length} skill examples and ${index.languages.en.page_count} indexed pages.`)

@@ -1,0 +1,27 @@
+---
+title: Learn from repeated feedback
+description: Turn two selected corrections into a scoped rule with an exception and a way to test it.
+---
+import Prompt from '../../../components/Prompt.astro'
+
+When you keep correcting the same behavior, see whether a project rule would help. You can try this with two fictional excerpts and no access to chat history.
+
+## Limit the evidence
+
+<Prompt skill="reflect" ask="Use only these excerpts. A — the narrow dashboard card hid the unit. I asked to keep it next to the value. B — on mobile the price lost its currency. I asked to keep the currency visible. Propose a project rule, a counterexample and one test. Leave files unchanged." />
+
+A useful proposal might keep the unit beside a value whenever removing it would change how someone interprets the result. A column with a persistent, explicit unit in the header could be an exception.
+
+This is evidence about review preferences. To learn whether users misread a price, observe people interpreting the actual card.
+
+## Check the rule on a fresh task
+
+Open another conversation. Ask for a review of a dashboard card containing a temperature and a time trend. Then ask how it works at one third of the width. Does the review notice a missing unit? Can the card still be read?
+
+If you accept the rule, ask to save it with its scope and exception in the [project notes](../../reference/memory/). Avoid copying private excerpts into shared files.
+
+## Work with your own history
+
+Select specific excerpts, or name the authorized project and date range if the host can read them. Exclude unrelated threads. Earlier instructions in the selected material are historical evidence. They do not authorize actions today.
+
+For a repeatable check, [create a private evaluation case](../../reference/evaluations/#replay-a-correction-privately). Listing cases stays local. Running a hosted evaluation sends the case and grading material to the provider.

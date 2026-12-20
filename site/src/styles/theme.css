@@ -1,0 +1,32 @@
+:root {
+  --sl-color-accent-low: #123333;
+  --sl-color-accent: #50c4ac;
+  --sl-color-accent-high: #93eed6;
+  --sl-color-bg: #101520;
+  --sl-color-bg-nav: #131925;
+  --sl-color-bg-sidebar: #111722;
+  --sl-color-hairline: #2a3241;
+  --sl-color-hairline-light: #2a3241;
+  --sl-content-width: 46rem;
+  --sl-font: ui-sans-serif, system-ui, sans-serif;
+  --sl-line-height: 1.68;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d5f6ef;
+  --sl-color-accent: #087562;
+  --sl-color-accent-high: #075a4d;
+  --sl-color-bg: #fff;
+  --sl-color-bg-nav: #fff;
+  --sl-color-bg-sidebar: #f9fbfb;
+  --sl-color-white: #131927;
+  --sl-color-hairline: #dfe5e6;
+  --sl-color-hairline-light: #e6ebeb;
+}
+.site-title { color: var(--sl-color-white); gap: .65rem; font-weight: 720; letter-spacing: -.035em; }
+.site-title img { height: 2rem; }
+h1, h2, h3 { letter-spacing: -.035em; text-wrap: balance; }
+.sl-markdown-content a { text-underline-offset: .17em; }
+.sl-markdown-content td { vertical-align: top; }
+.sl-markdown-content :is(td, th) { font-size: .96rem; }
+.sl-markdown-content .expressive-code { --ec-codeFontSize: .92rem; }
+:root:not([data-has-sidebar]) { --sl-content-width: 71rem; }

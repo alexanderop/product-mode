@@ -1,0 +1,34 @@
+---
+title: Check a business case
+description: Work out the value of time saved, test the break-even point and decide what to measure in a pilot.
+---
+import Prompt from '../../../components/Prompt.astro'
+
+A dispatch team is considering a $400 monthly subscription for automatic summaries. A manager heard “two minutes saved per request” and thinks the purchase is obvious. Run this fictional example in an empty chat.
+
+## Give the agent the whole cost
+
+<Prompt skill="discovery" ask="We handle 1,200 requests per month. We expect staff to use automatic summaries on half. Drafting saves two minutes, checking each draft takes one. Staff time costs $30/hour. The license is $400/month. Would you buy it? Show your assumptions." />
+
+## Check the reasoning
+
+| Calculation | Monthly result |
+| --- | ---: |
+| 1,200 requests × 50% use | 600 summaries |
+| 600 × (2 minutes saved − 1 minute checking) | 600 minutes |
+| 10 hours × $30 per hour | $300 of capacity |
+| $300 of capacity − $400 license | $100 short |
+
+Even if the team can use all ten hours for other work, the time value falls short of the fee. Wages may stay exactly the same. Ask which overtime, contractor expense or missed work would actually change.
+
+## Find the assumption that matters
+
+<Prompt skill="discovery" ask="Keep those assumptions. What adoption rate would cover the license on time value alone? What should we measure before buying?" />
+
+At $0.50 per use the team needs **800 uses a month**, about 67% of requests. This assumes one net minute saved, no extra setup cost and no later rework. A small drop in time saved can make even that threshold unrealistic.
+
+## Design a trial
+
+<Prompt skill="user-research" ask="Give me an observation plan for one shift. Include skipped summaries, review, later corrections and work outside the tool. Keep it anonymous." />
+
+Sample eligible requests, including the ones where staff skip the tool. Compare similar requests and track corrections. Feed measured numbers into [Outcomes](../../playbooks/outcomes/) before deciding whether to expand.

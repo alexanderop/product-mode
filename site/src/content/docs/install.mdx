@@ -1,0 +1,53 @@
+---
+title: Install Product Mode
+description: Install the plugin from GitHub and check your first answer in Codex or Claude Code.
+---
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import Prompt from '../../components/Prompt.astro'
+
+Use a current, signed-in Codex or Claude Code client with plugin support. The GitHub repository doubles as a marketplace. You can try the plugin in an empty folder without cloning it.
+
+## Add the plugin
+
+Choose your client and run both commands **in your terminal**. The first registers the catalog. The second installs Product Mode. This guide remembers your tab selection in this browser.
+
+<Tabs syncKey="product-mode-client">
+<TabItem label="Codex">
+
+```sh
+codex plugin marketplace add alexanderop/product-mode
+codex plugin add product-mode@alexanderop-product-mode
+codex plugin list
+```
+
+Look for `product-mode` in the installed list. In a new Codex chat, type `$product-mode:start`.
+
+</TabItem>
+<TabItem label="Claude Code">
+
+```sh
+claude plugin marketplace add alexanderop/product-mode
+claude plugin install product-mode@alexanderop-product-mode
+claude plugin list
+```
+
+Look for `product-mode` in the installed list. In a new Claude Code chat, type `/product-mode:start`.
+
+</TabItem>
+</Tabs>
+
+Using T3 Code? Install for the client and profile running your thread. Start a fresh thread with that same client. The [inline prototype tools](../guides/prototype/) are optional.
+
+## Try one question
+
+Paste this into **a new chat**. The dollar sign or slash is part of the prompt.
+
+<Prompt skill="start" ask="Our planner labels a blank Friday “Day off”. To add a single shift, I must edit the weekly template. What should we fix first? Review only." />
+
+Check that your client used Product Mode. Look for an answer that separates an unassigned date from deliberate time off and protects future Fridays. A generic rename leaves the scheduling problem unsolved.
+
+If the command is missing, [check the installation and profile](../reference/troubleshooting/). Once it works, [try the scheduling exercise](../first-review/) or [pick a task](../choose/).
+
+:::note[What can the plugin access?]
+The playbooks guide your existing agent. Its tools, permissions and model usage still apply. The normal starting point is a response in chat. Ask explicitly to save project notes, inspect application code or create a prototype. Use fictional examples until you know which information your environment allows.
+:::

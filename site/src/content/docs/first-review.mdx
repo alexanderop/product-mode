@@ -1,0 +1,44 @@
+---
+title: Your first UX review
+description: Try a scheduling mistake, evaluate a recommendation and turn a decision into an acceptance example.
+---
+import Prompt from '../../components/Prompt.astro'
+import Schedule from '../../components/Schedule.astro'
+
+Imagine you manage a café. You want someone to cover one Friday. **Which other dates will change when you save?** This fictional example is built into the guide. It makes no model calls.
+
+## Reproduce the problem
+
+In **Original**, add a shift. Look at May 14 and May 21. Undo it, switch to **Revised**, and repeat the same task.
+
+<Schedule />
+
+The weekly template is doing exactly what it was designed to do. The problem is that a one-time request takes you to the recurring setting. A second issue is the label. An empty shift and an approved day off can look identical.
+
+## Ask for a review
+
+[Install the plugin](../install/) and send the following in a fresh chat. You can describe a flow like this even without a screenshot.
+
+<Prompt skill="start" ask="A café manager wants to cover May 7 only. All unassigned Fridays say Day off. Selecting one does nothing. Editing the weekly template changes every Friday. Give me a short UX review and one task to test. No mockup." />
+
+A useful answer should explain **why the scope of the edit matters**. Here is one possible recommendation.
+
+> Let the manager add a shift directly to an open date. Name the date in the action and keep weekly edits separate. We still need to learn whether managers can override approved leave.
+
+Notice the open question. The description never specified who can change leave.
+
+## Push back on the recommendation
+
+Stay in the same conversation. You can name a [principle](../reference/principles/) to redirect a review.
+
+<Prompt skill="iterate" ask="Stress the Design. A manager sees twelve Fridays on a phone. Keep single-date edits and undo. Where could they lose track of which Friday they chose? Text only." />
+
+Look for a way to keep the selected date visible through confirmation and undo. “Make it responsive” gives you no specific behavior to test.
+
+## Hand off a decision
+
+<Prompt skill="brief" ask="We approved a date-specific action on open dates. Weekly schedules stay unchanged. Write a short acceptance example. Keep the rules for protected days and undo open. No code." />
+
+**Check the example.** Starting with three open Fridays, adding a shift on May 7 fills May 7. May 14 and 21 remain open after returning to the planner. Nothing here authorizes changing protected leave.
+
+Try the same pattern with your product. Give the person, the goal, the action they take today and the surprising consequence. If the remaining question is about interaction, [compare two prototypes](../guides/prototype/).

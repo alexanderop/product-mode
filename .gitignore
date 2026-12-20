@@ -2,3 +2,12 @@
 .product/
 evals/results/
 *.jsonl
+site/node_modules/
+site/.astro/
+site/dist/
+# Generated from the plugin and contributor guide by site/sync.ts
+site/public/icon.png
+site/src/content/docs/reference/memory.md
+site/src/content/docs/reference/stress.md
+site/src/content/docs/reference/principles.md
+site/src/content/docs/reference/evaluations.md

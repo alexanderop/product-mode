@@ -1,0 +1,87 @@
+<section aria-label="Shift planner example" class="planner not-content">
+  <div class="head">
+    <strong>Cover one Friday</strong>
+    <div role="group" aria-label="Design version">
+      <button aria-pressed="true" data-version="original">Original</button>
+      <button aria-pressed="false" data-version="revised">Revised</button>
+    </div>
+  </div>
+  <p>Add a 9–5 shift on May 7. Keep later weeks free.</p>
+  <div class="dates">
+    {[7, 14, 21].map(day =>
+      <div>
+        <span>Fri</span>
+        <strong>May {day}</strong>
+        <span class="shift">Day off</span>
+      </div>
+    )}
+  </div>
+  <button class="action">Add to weekly template</button>
+  <p class="note" role="status">Every blank date says “Day off”. Try adding the shift, then compare the revised design.</p>
+  <noscript>Enable JavaScript to try the example, or follow the written walkthrough.</noscript>
+</section>
+<script>
+  for (const planner of document.querySelectorAll<HTMLElement>('.planner')) {
+    const versions = planner.querySelectorAll<HTMLButtonElement>('[data-version]')
+    const action = planner.querySelector<HTMLButtonElement>('.action')!
+    const note = planner.querySelector<HTMLElement>('.note')!
+    const original = note.textContent
+    let revised = false
+    let added = false
+
+    function render() {
+      for (const button of versions) {
+        button.setAttribute('aria-pressed', String((button.dataset.version === 'revised') === revised))
+      }
+      planner.querySelectorAll<HTMLElement>('.shift').forEach((shift, index) => {
+        const filled = added && (!revised || index === 0)
+        shift.classList.toggle('filled', filled)
+        shift.classList.toggle('extra', filled && index > 0)
+        shift.textContent = filled ? '9am–5pm' : revised ? 'Open' : 'Day off'
+      })
+      action.textContent = added ? 'Undo shift' : revised ? 'Add on May 7 only' : 'Add to weekly template'
+      if (revised) {
+        note.textContent = added
+          ? 'Only May 7 changed. Undo should restore that date and leave the weekly template alone.'
+          : 'Open dates now look available. Try the one-time action and check both later Fridays.'
+      } else {
+        note.textContent = added
+          ? 'All three Fridays changed. A clearer label alone would still leave you editing every week. Try Revised.'
+          : original
+      }
+    }
+    for (const button of versions) {
+      button.addEventListener('click', () => {
+        revised = button.dataset.version === 'revised'
+        added = false
+        render()
+      })
+    }
+    action.addEventListener('click', () => { added = !added; render() })
+  }
+</script>
+<style>
+  .planner {
+    min-width:0; border-radius:1.3rem; padding:clamp(1rem, 2.6vw, 1.85rem);
+    background:#151d2d; color:#d5dfec; border:1px solid #303a50;
+    box-shadow:0 12px 30px -14px #06112944; font-size:.95rem; line-height:1.5;
+    color-scheme:dark;
+  }
+  .head, [role='group'] { display:flex; align-items:center; }
+  .head { justify-content:space-between; flex-wrap:wrap; gap:.75rem; margin-bottom:.85rem; }
+  .head strong { font-size:1.18rem; color:white; letter-spacing:-.025em; }
+  [role='group'] { background:#0c1320; padding:.2rem; border-radius:.55rem; }
+  button { font:inherit; font-size:.86rem; font-weight:600; padding:.48rem .7rem; border:0; border-radius:.4rem; cursor:pointer; color:#c1cada; background:none; }
+  button:focus-visible { outline:3px solid #ffbb51; outline-offset:3px; }
+  button[aria-pressed=true] { background:#344052; color:#fff; }
+  button:hover { text-decoration:underline; text-underline-offset:.2em; }
+  .dates { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.3rem,1vw,.7rem); margin-block:1.35rem 1rem; }
+  .dates div { display:grid; gap:.12rem; text-align:center; background:#202b3e; border:1px solid #374359; border-radius:.72rem; padding:1rem .15rem; }
+  .dates span { color:#b5c3d6; font-size:.83rem; }
+  .dates strong { color:white; font-size:clamp(.95rem, 1.65vw,1.22rem); }
+  .dates .shift { font-size:clamp(.75rem,1.5vw,.9rem); margin-top:.68rem; font-weight:570; }
+  .dates .filled { color:#93eed6; }
+  .dates .extra { color:#ffbd61; }
+  .action { width:100%; min-height:2.85rem; font-size:.97rem; background:#93eed6; color:#102333; }
+  .note { min-height:4.5em; margin-top:1rem; color:#d5dfec; font-size:.91rem; }
+</style>

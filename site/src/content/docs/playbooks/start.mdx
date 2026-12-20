@@ -1,0 +1,19 @@
+---
+title: Start
+description: Which playbook should I use?
+---
+import Prompt from '../../../components/Prompt.astro'
+
+**Which playbook should I use?** Give the agent a decision in plain language. Start selects the shortest useful path and can pass a finding from one playbook to the next.
+
+## Try this
+
+<Prompt skill="start" ask="A dispatcher opens three tabs to reschedule a delivery. We want a dashboard. What should we investigate first? Give me one observation task, no code." />
+
+## What to look for
+
+Opening three tabs is visible. The reason is still unknown. A dispatcher might be looking for an available driver or waiting on approval. Time one case from request through confirmation and record where the dispatcher waits.
+
+If you already know the question, go straight to a playbook. For a narrow request, say “references only”, “review only” or “text only”.
+
+[Continue with Discovery](../discovery/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/start/SKILL.md)

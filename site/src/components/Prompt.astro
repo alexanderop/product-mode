@@ -1,0 +1,13 @@
+---
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components'
+
+interface Props {
+  skill: string
+  ask: string
+}
+const { skill, ask } = Astro.props
+---
+<Tabs syncKey="product-mode-client">
+  <TabItem label="Codex"><Code code={`$product-mode:${skill} ${ask}`} lang="text" /></TabItem>
+  <TabItem label="Claude Code"><Code code={`/product-mode:${skill} ${ask}`} lang="text" /></TabItem>
+</Tabs>

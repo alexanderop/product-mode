@@ -2,6 +2,8 @@
 
 # Product Mode
 
+[Documentation](https://alexanderop.github.io/product-mode/) · [Interactive UX walkthrough](https://alexanderop.github.io/product-mode/first-review/) · [Choose a playbook](https://alexanderop.github.io/product-mode/choose/)
+
 A plugin for **Codex** and **Claude Code** for product decisions from discovery through launch review. Bring an idea, an awkward screen, a business case or a few interview notes. Start with one question and get a recommendation you can challenge.
 
 > Our shift planner labels every blank Friday “Day off”. The only way to add a shift is to change the weekly schedule. What should we fix first?
@@ -83,6 +85,7 @@ Reflection is opt-in. You choose the conversations. The panel can use independen
 - [A worked example, scope and troubleshooting](docs/guide.md)
 - [How the router chooses a playbook](plugins/product-mode/skills/start/SKILL.md)
 - [Behavioral evaluations and local development](docs/evaluations.md)
+- [Run and contribute to the Starlight site](site/README.md)
 
 Inspired by Lauren Tan's [PStack](https://github.com/cursor/plugins/blob/main/pstack/README.md), especially its playbooks, named principles and evaluation discipline. Product Mode is an independent project with original product and UX instructions. It runs without PStack.
 
