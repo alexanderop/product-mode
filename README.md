@@ -42,6 +42,17 @@ summaries? We handle 1,200 jobs a month and corrections take time.
 
 This GitHub repository is the marketplace. No separate subscription to Product Mode, API key, MCP server or build step is required. Model access and any browsing or preview tools come from your client. The plugin works in an empty folder.
 
+## Try a prototype in T3 Code
+
+When T3 Code provides its HTML tools, Product Mode uses them automatically for requested mockups. Try this in a T3 Code thread with the plugin enabled.
+
+```text
+$product-mode:start Let me try adding one Friday shift without changing
+the weekly schedule. Prototype it here in chat, with an undo action.
+```
+
+In Claude Code use `/product-mode:start`. Say **“standalone HTML file”** to take the prototype elsewhere or **“text only”** for a storyboard. [Choose a default for your project](docs/guide.md#prototype-delivery-in-t3-code).
+
 ## One entry point, six playbooks
 
 Use `start` when you have a question that spans disciplines. To go straight to a playbook, replace `start` with its name, for example `$product-mode:ux-review` or `/product-mode:ux-review`.

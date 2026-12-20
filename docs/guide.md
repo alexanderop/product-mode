@@ -39,6 +39,25 @@ using fictional data. Include a late change that needs an exception.
 
 Use the same task in both variants. Check what happens when the new time conflicts with another delivery. The host needs a way to create or preview artifacts. Read-only sessions can still produce a storyboard.
 
+### Prototype delivery in T3 Code
+
+The router and `explore` use the tools visible in the current thread. With T3 Code's `html_preview` and `html_render`, the agent can check a self-contained prototype and attach it directly to the conversation. You can interact with it there. No server, separate tab or repository edit is needed.
+
+| What you ask for | Intended result |
+|---|---|
+| “Prototype this” | Automatic delivery. Prefer inline when both tools are available. |
+| “Use the T3 prototype tool, in chat only” | Inline with a preview check. If unavailable, explain the limit and keep the fallback in chat. |
+| “Give me a standalone HTML file” | A disposable file you can open outside the thread, without an inline attachment. |
+| “Text only” or “Review only” | No prototype tools or files. |
+
+For a lasting preference, add a sentence to the project instructions your client already reads, such as `AGENTS.md` for Codex or `CLAUDE.md` for Claude Code.
+
+> When I request a prototype, prefer inline delivery in T3 Code. If unavailable, keep the storyboard in chat and leave the repository untouched.
+
+Your current request can override that preference. This is a natural-language instruction. The plugin does not change settings or install an MCP server. An ordinary terminal session can lack T3's tools even if it runs inside the same project. Without them, automatic delivery can use another preview or a standalone file where permitted.
+
+Try a follow-up like “Keep the same data, but let me undo that shift.” Expect a revised attachment. A successful preview confirms the initial layout only. Ask which interactions were actually exercised before relying on them.
+
 ## 4. Remember the choice
 
 ```text

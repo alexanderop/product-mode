@@ -1,6 +1,6 @@
 ---
 name: explore
-description: Explore materially different UX concepts or create a disposable interactive prototype to settle a product design question.
+description: Explore UX alternatives or create an interactive product mockup. Use for prototype requests, including the T3 Code inline prototype tool.
 ---
 
 # Design exploration
@@ -9,9 +9,17 @@ Apply [Exhaust the design space](../../principles.md). State what trying the des
 
 For a brainstorm, describe distinct approaches in chat. Hold the person, sample content and goal fixed. Change who initiates the work, when the choice is made, or which step disappears. Include the current or simpler path when credible. Explain what each approach makes easier and which failure becomes more likely. If a direction is fixed, concentrate on its unresolved states.
 
-## When a prototype is requested
+## Choose how to deliver a requested mockup or prototype
 
-Use the host's available interactive preview or a standalone, disposable artifact outside application source. Use supplied visual references, design tokens or screenshots. With no references, pick a legible visual direction and state the assumption. Avoid production dependencies, credentials, personal data and real submissions.
+Follow the user's current preference first, then any prototype preference in the project's existing instructions. Default to automatic delivery. Do not write settings. A delivery preference alone never requests a prototype.
+
+- **Text only** — describe the interaction as a storyboard. Skip visual tools and files.
+- **Standalone** — provide a self-contained HTML file outside application source. Skip inline rendering unless the user also asks for it.
+- **Auto or inline** — discover the tools available this turn, including deferred tools. If T3 Code exposes both `html_preview` and `html_render`, read and follow the [T3 Code workflow](references/t3-code.md). Otherwise use an available equivalent or a disposable standalone artifact. If inline delivery was explicitly requested and unavailable, say so. Respect chat-only and no-file constraints.
+
+## Design and verification
+
+Use supplied visual references, design tokens or screenshots. With no references, pick a legible visual direction and state the assumption. Avoid production dependencies, credentials, personal data and real submissions.
 
 Build the smallest complete interaction that exposes the choice. Use realistic fictional content, functional controls and visible feedback. Include a way back and the consequential error or empty state. For alternatives give each a label, an easy switch and equivalent starting data. Keep focus and keyboard operation usable and check a narrow viewport where relevant.
 

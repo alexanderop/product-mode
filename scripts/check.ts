@@ -34,9 +34,16 @@ for (const name of skills) {
 function checkLinks(file: string) {
   for (const [, target] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
     if (target.startsWith('https://')) continue
-    const path = resolve(dirname(file), target)
+    const [location, fragment] = target.split('#')
+    const path = location ? resolve(dirname(file), location) : resolve(file)
     const base = file.startsWith(root + '/') ? root : '.'
     assert.ok(!relative(base, path).startsWith('..') && existsSync(path), file + ' → ' + target)
+    if (fragment) {
+      const headings = [...read(path).matchAll(/^#{1,6} (.+)$/gm)]
+      assert.ok(headings.some(([, title]) =>
+        title.toLowerCase().replace(/[^a-z0-9 -]/g, '').replaceAll(' ', '-') === fragment
+      ), file + ' → missing heading ' + target)
+    }
   }
 }
 checkLinks('README.md')

@@ -35,6 +35,17 @@ For a release decision repeat with `--runs 3` or more. Filter with `--case calen
 
 After [installing from GitHub](../README.md), run `sh scripts/smoke-codex.sh`. This opens a fresh read-only Codex session in a temporary folder. It explicitly requests the router. The resulting answer and JSONL trace are local. Verify that Codex used the installed Product Mode skill and opened the UX review playbook. Check that the advice protects future weeks and gives an observable verification task. A missing skill, fallback answer or unverified route is inconclusive even when the words look right. Keep traces private.
 
+## Check T3 Code delivery
+
+In a fresh T3 Code thread with both HTML tools, try the [prototype example](../README.md#try-a-prototype-in-t3-code). Use the tool trace to check the sequence. A claim that something rendered is insufficient.
+
+1. Check that the selected playbook reads the T3 workflow and previews the final HTML at desktop and phone widths. Inspect the console and look for clipped controls.
+2. Verify a single attachment using the checked content and measured height. Add a shift, undo it and check that future Fridays remain unchanged. No application edits or server should be needed.
+3. In a separate request ask for a text-only critique of the same flow. Neither HTML tool should run. Repeat with a standalone file request and check that there is a working file without a chat attachment.
+4. In a plain CLI session without HTML tools, ask for a chat-only prototype. Expect an honest fallback without fabricated tool calls or a file.
+
+These are host integration checks outside the four automated Claude cases.
+
 ## How to decide whether a change helped
 
 Adapted from [PStack's Eval playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md).

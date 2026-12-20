@@ -1,0 +1,11 @@
+# Interactive prototypes in T3 Code
+
+Use the current thread's HTML tools. They may appear as `mcp__t3_code__html_preview` and `mcp__t3_code__html_render` or under a host prefix. Follow the live tool schemas. No additional MCP setup, browser tab or development server is needed.
+
+1. Prepare one self-contained HTML document with inline CSS and JavaScript. Prefer the `html` argument so the workspace stays untouched. For an existing approved artifact, both tools also accept an absolute `path`. Use fictional data and no remote resources. Keep state in the frame and make changes reversible. If comparing alternatives, put the switch and reset in the same artifact.
+2. Fit the reply column. Leave the outer canvas transparent without a wrapper card, side padding or redundant title. Use the host variables `--foreground`, `--muted-foreground`, `--card`, `--primary`, `--primary-foreground`, `--border`, `--ring`, `--radius` and `--font-sans`. Let content set height, avoiding viewport heights and full-height roots. Give controls accessible names, visible focus and room to wrap.
+3. Call `html_preview` on the draft. Check both the desktop reply width (728) and a phone width (390) for responsive flows. Inspect the returned images, console output and contentHeight. Correct clipping, poor contrast or errors and preview the revised document again. A screenshot cannot verify a click.
+4. Send the exact checked document to `html_render` once with a short descriptive `title` and the measured `height` for the target width, normally the desktop preview. Respect the current tool's height bounds. Shorten an oversized layout and recheck it. Never guess a height or mark a preview as delivered.
+5. On success leave the interaction in the thread. Keep accompanying prose about the decision, tradeoff or a task to try. If the user changes the design, preview the revision before attaching it.
+
+Stop on an authorization failure. Do not retry the same blocked tool at a different width. If preview or delivery is unavailable, state the limitation and fall back to the allowed format. Do not create files for an inline-only request. Only report an interaction as tested when an actual action and observed result support that claim.
