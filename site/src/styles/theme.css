@@ -28,8 +28,30 @@ h1, h2, h3 { letter-spacing: -.035em; text-wrap: balance; }
 .sl-markdown-content a { text-underline-offset: .17em; }
 .sl-markdown-content td { vertical-align: top; }
 .sl-markdown-content :is(td, th) { font-size: .96rem; }
-.sl-markdown-content .expressive-code { --ec-codeFontSize: .92rem; }
+.sl-markdown-content .expressive-code { --ec-codeFontSize: .92rem; --ec-brdRad: .65rem; }
 :root:not([data-has-sidebar]) { --sl-content-width: 71rem; }
 
 .date-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; align-items: start; }
 .date-comparison figure { margin-block: .5rem; }
+
+pre[data-language="product-mode"] {
+  --ec-codeFontFml: var(--__sl-font);
+  --ec-codeFontSize: 1rem;
+  --ec-codePadInl: clamp(.85rem, 3vw, 1.25rem);
+  --ec-codePadBlk: 1.15rem;
+  [data-sync-key] & { border-radius: 0 0 .75rem .75rem; }
+
+  .ec-line .code {
+    padding-inline-end: var(--ec-codePadInl);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* The grammar isolates the invocation. Keep the line break visual only. */
+  .code > span:first-child {
+    display: block;
+    font: 650 clamp(.78rem, 3.85vw, .93rem)/1.5 var(--__sl-font-mono);
+    margin: 0 2.5rem .6rem 0;
+  }
+  & + .copy { top: .8rem; right: .85rem; }
+  & + .copy button { opacity: 1; width: 2rem; height: 2rem; }
+}

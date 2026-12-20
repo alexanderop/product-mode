@@ -76,13 +76,13 @@ These checks create disposable profiles, register the marketplace and verify the
 
 For a live check, [install the plugin](../README.md#github-copilot-cli), start `copilot` in an empty folder and send these prompts separately in the interactive session.
 
-```text
+```product-mode
 /product-mode:help Our checkout is confusing. Which skill gives me a critique only, without a prototype?
 ```
 
 Expect a copyable `/product-mode:ux-review` prompt, a link to the public guide and no critique yet.
 
-```text
+```product-mode
 /product-mode:start An empty Friday says Day off. Adding a shift changes the weekly template. What should we fix first? Review only.
 ```
 

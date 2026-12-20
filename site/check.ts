@@ -8,15 +8,30 @@ const base = new URL('https://alexanderop.github.io/product-mode/')
 const pages = new Map<string, Set<string>>()
 const links: Array<{ from: string, url: URL }> = []
 const html = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter(path => path.endsWith('.html'))
+let promptCount = 0
+
+function textTokens(node: DefaultTreeAdapterTypes.Node): string[] {
+  if ('value' in node) return [node.value]
+  return 'childNodes' in node ? node.childNodes.flatMap(textTokens) : []
+}
 
 for (const path of html) {
   const ids = new Set<string>()
+  const prompts: string[] = []
+  const copies: string[] = []
   const from = path.replace(/index\.html$/, '')
   pages.set(from, ids)
   const visit = (node: DefaultTreeAdapterTypes.Node) => {
     if ('attrs' in node) {
       for (const { name, value } of node.attrs) {
         if (name === 'id') ids.add(value)
+        if (name === 'data-code' && /^[$/]product-mode:/.test(value)) copies.push(value)
+        if (name === 'data-language' && value === 'product-mode') {
+          // The layout places this token on its own line without editing the copied prompt.
+          const tokens = textTokens(node)
+          assert.match(tokens[0], /^[$/]product-mode:[a-z][a-z0-9-]*$/, from)
+          prompts.push(tokens.join(''))
+        }
         if (name === 'href' || name === 'src') {
           const url = new URL(value, new URL(from, base))
           if (from === '404.html' && node.tagName === 'link' && node.attrs.some(a => a.name === 'rel' && a.value === 'canonical')) continue
@@ -27,6 +42,8 @@ for (const path of html) {
     if ('childNodes' in node) node.childNodes.forEach(visit)
   }
   visit(parse(readFileSync(join('dist', path), 'utf8')))
+  assert.deepEqual(prompts, copies, from + ' → highlighted prompts must match the clipboard text')
+  promptCount += prompts.length
 }
 
 for (const { from, url } of links) {
@@ -69,4 +86,4 @@ const index = JSON.parse(readFileSync('dist/pagefind/pagefind-entry.json', 'utf8
 // Keep checking links in standalone demos and 404.html, but only guides belong in search.
 const guides = html.filter(path => path.endsWith('index.html'))
 assert.equal(index.languages.en.page_count, guides.length, 'Expected search to include every guide.')
-console.log(`Verified ${links.length} internal links and assets, ${skills.length} skill examples and ${index.languages.en.page_count} indexed pages.`)
+console.log(`Verified ${links.length} internal links and assets, ${promptCount} highlighted prompts, ${skills.length} skill examples and ${index.languages.en.page_count} indexed pages.`)

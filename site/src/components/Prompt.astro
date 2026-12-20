@@ -17,7 +17,45 @@ const props = Astro.props
     <TabItem label={label}>
       {'terminal' in props
         ? <Code code={actions[props.terminal].map(key => commands[key]).join('\n')} lang="sh" />
-        : <Code code={`${prefix}product-mode:${props.skill} ${props.ask}`} lang="text" />}
+        : <Code code={`${prefix}product-mode:${props.skill} ${props.ask}`} lang="product-mode" />}
     </TabItem>
   ))}
 </Tabs>
+
+<style is:global>
+  /* Match the client picker across chat and terminal examples. */
+  starlight-tabs[data-sync-key="product-mode-client"] {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: .8rem;
+    background: color-mix(in srgb, var(--sl-color-bg-nav) 82%, var(--sl-color-gray-6));
+
+    [role="tablist"] {
+      padding: .45rem;
+      gap: .15rem;
+      border-bottom: 1px solid var(--sl-color-hairline);
+    }
+    [role="tab"] {
+      padding: .48rem clamp(.42rem, 1.65vw, .95rem);
+      font-size: .865rem;
+      font-weight: 500;
+      border-radius: .45rem;
+      color: var(--sl-color-gray-2);
+      box-shadow: none;
+    }
+    [role="tab"]:hover { color: var(--sl-color-white); }
+    [aria-selected="true"] {
+      background: var(--sl-color-accent-low);
+      color: var(--sl-color-accent-high);
+      font-weight: 650;
+    }
+    [role="tabpanel"] { margin-top: 0; }
+    .expressive-code { --ec-brdRad: .75rem; --ec-brdCol: transparent; }
+    .frame { box-shadow: none; }
+    .frame .header { border-radius: 0; min-height: 2.5rem; }
+    .is-terminal .copy button { opacity: 1; border-radius: .4rem; width: 2rem; height: 2rem; }
+    .is-terminal .copy { top: .25rem; z-index: 2; }
+    @media (max-width: 22rem) {
+      [role="tab"] { padding-inline: .22rem; font-size: .8rem; }
+    }
+  }
+</style>

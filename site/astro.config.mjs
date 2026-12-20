@@ -13,7 +13,6 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/alexanderop/product-mode' }],
       customCss: ['./src/styles/theme.css'],
       components: { Hero: './src/components/Home.astro' },
-      expressiveCode: { defaultProps: { wrap: true } },
       sidebar: [
         { label: 'Start here', items: ['install', 'playbooks/help', 'first-review', 'choose'] },
         { label: 'Guides', items: ['guides/investment', 'guides/prototype', 'guides/decision', 'guides/reflection'] },

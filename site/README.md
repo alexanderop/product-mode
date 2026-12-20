@@ -26,6 +26,12 @@ The build checks links, fragments, asset paths, search coverage and a prompt for
 - Edit principles, stress checks and memory in `../plugins/product-mode/`. Edit the evaluation and compatibility guides under `../docs/`. The `sync.ts` script copies those five references and the plugin icon before dev, check and build. Restart dev after changing the originals.
 - When changing the interactive example, try both designs and undo at phone and desktop widths. Only the original should fill later Fridays. Switch client tabs and open a second guide to check that the choice persists. Search the production preview for “supervisor queue” and follow the decision guide link.
 
+## Highlight a prompt
+
+Use `<Prompt skill="explore" ask="Compare two options. Text only." />` in MDX. The component adds the selected client’s prefix and renders one message. The copy button preserves that message as a single line. Use the `terminal` prop for shell commands.
+
+The [Shiki grammar](https://shiki.style/guide/load-lang) and the two color palettes live in [ec.config.mjs](./ec.config.mjs). The first token must contain the entire invocation. Keep new patterns specific so ordinary prose stays easy to read. After editing the grammar, restart Astro and check the installation, business case and prototype examples in both themes. The build compares every highlighted prompt with its copy button.
+
 ## Refresh the T3 Code screenshots
 
 Use T3 Code’s `html_preview` on `public/examples/friday-shifts.html`. Capture just the inline prototype in both appearances. Save the PNGs as `src/assets/t3/<state>-<light|dark>.png`. Start each capture from a fresh page. For a scripted capture, append the button clicks after `restart()` in the preview input only.
