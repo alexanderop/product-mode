@@ -8,6 +8,7 @@ const sources = {
   'plugins/product-mode/stress.md': 'stress',
   'plugins/product-mode/memory.md': 'memory',
   'docs/evaluations.md': 'evaluations',
+  'docs/compatibility.md': 'compatibility',
 } as const
 const routes = new Map<string, string>(Object.entries(sources))
 

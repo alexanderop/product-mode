@@ -1,6 +1,6 @@
 # Product Mode in an existing project
 
-Start with `$product-mode:start` in Codex or `/product-mode:start` in Claude Code. The following examples use the individual playbooks so you can also try one in isolation. The shared example is a fictional inventory app.
+Start with `$product-mode:start` in Codex or `/product-mode:start` in Claude Code or GitHub Copilot CLI. The following examples use the individual playbooks so you can also try one in isolation. The shared example is a fictional inventory app.
 
 ## 1. Recover context
 

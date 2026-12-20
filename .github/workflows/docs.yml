@@ -22,7 +22,11 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           package_json_file: site/package.json
-      - run: node scripts/check.ts
+      - name: Check shared plugin and client metadata
+        run: |
+          node scripts/sync.ts
+          git diff --exit-code
+          node scripts/check.ts
       - name: Check documentation and build search
         working-directory: site
         run: |

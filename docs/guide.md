@@ -1,10 +1,10 @@
 # From a product question to a decision
 
-Use the [installation instructions](../README.md) once. The examples below use Codex. For Claude Code, replace the leading dollar sign with a slash. Everything after the skill name is ordinary language.
+Use the [installation instructions](../README.md) once. The examples below use Codex. For Claude Code and GitHub Copilot CLI, replace the leading dollar sign with a slash. Everything after the skill name is ordinary language.
 
 ## Choose a command
 
-Ask `$product-mode:help` in Codex or `/product-mode:help` in Claude Code for a short menu. Add your situation to get a prompt and a public guide link. For example, “How do I compare two designs in T3 Code without saving a file?” should give you a prompt for Explore. Sending that prompt starts the work. [See the Help examples](https://alexanderop.github.io/product-mode/playbooks/help/).
+Ask `$product-mode:help` in Codex or `/product-mode:help` in Claude Code or GitHub Copilot CLI for a short menu. Add your situation to get a prompt and a public guide link. For example, “How do I compare two designs in T3 Code without saving a file?” should give you a prompt for Explore. Sending that prompt starts the work. [See the Help examples](https://alexanderop.github.io/product-mode/playbooks/help/).
 
 ## 1. Find the constraint
 
@@ -99,5 +99,7 @@ If a command is missing, verify the client version, marketplace and plugin, then
 | Install refreshed version | `codex plugin add product-mode@alexanderop-product-mode` | `claude plugin update product-mode@alexanderop-product-mode` |
 | Remove plugin | `codex plugin remove product-mode@alexanderop-product-mode` | `claude plugin uninstall product-mode@alexanderop-product-mode` |
 | Remove catalog | `codex plugin marketplace remove alexanderop-product-mode` | `claude plugin marketplace remove alexanderop-product-mode` |
+
+For GitHub Copilot CLI use the Claude Code column with `copilot` as the executable. Open `copilot` and type slash commands in its interactive chat. See [the client-specific commands](https://alexanderop.github.io/product-mode/reference/troubleshooting/).
 
 Removing the plugin leaves any project notes you chose to save in place.

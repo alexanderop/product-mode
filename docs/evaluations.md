@@ -12,7 +12,7 @@ claude plugin validate . --strict
 claude plugin validate plugins/product-mode --profile directory --strict
 ```
 
-The two marketplaces reference the same directory. Codex uses a portable Agent Plugins manifest. Claude Code has its own manifest. Keep the metadata and versions in sync. The offline check verifies the manifests, router links, self-contained Markdown references and case layout. It cannot judge the answers.
+Both catalogs reference [one package for three clients](compatibility.md). After changing the portable manifest or client command table, run `node scripts/sync.ts` before checking it. The offline check verifies the manifests, router links, self-contained Markdown references and case layout. It cannot judge the answers.
 
 ## Run Claude Code with and without the plugin
 
@@ -54,7 +54,7 @@ These inventory checks use no model. To run only approved private cases with you
 
 ## Test Help explicitly
 
-Help uses client-specific invocation policies so that it stays out of normal product requests. Test the actual command in each host separately from the automatic activation cases. Both calls consume model quota. The Claude check loads this checkout in a temporary directory. The Codex check uses the installed plugin.
+Help uses client-specific invocation policies so that it stays out of normal product requests. Test explicit commands separately from the automatic activation cases. These calls consume model quota. The Claude check loads this checkout in a temporary directory. The Codex check uses the installed plugin.
 
 ```sh
 sh scripts/smoke-help.sh claude
@@ -62,6 +62,31 @@ sh scripts/smoke-help.sh codex
 ```
 
 Check the prompt prefix, the link to the public UX review page and the playbook lookup in the local trace. A helpful response leaves the critique for a later request. Try the bare Help command in a fresh conversation too. Expect a single question with a short menu. For a prototype request framed as “How do I ask for this?”, check that the reply contains a prompt and no rendered artifact.
+
+## Check GitHub Copilot CLI
+
+With Copilot CLI installed, test the working tree from the repository root. After publishing, check the GitHub marketplace copy too.
+
+```sh
+node scripts/check-copilot.ts
+node scripts/check-copilot.ts --github
+```
+
+These checks create disposable profiles, register the marketplace and verify the installed version, enabled skills and bundled Markdown. They leave the normal plugin list alone. Neither sends a model prompt.
+
+For a live check, [install the plugin](../README.md#github-copilot-cli), start `copilot` in an empty folder and send these prompts separately in the interactive session.
+
+```text
+/product-mode:help Our checkout is confusing. Which skill gives me a critique only, without a prototype?
+```
+
+Expect a copyable `/product-mode:ux-review` prompt, a link to the public guide and no critique yet.
+
+```text
+/product-mode:start An empty Friday says Day off. Adding a shift changes the weekly template. What should we fix first? Review only.
+```
+
+Confirm that the skill loaded and the review distinguishes unassigned time from deliberate leave and protects later Fridays. An ordinary text reply to `copilot -p` alone cannot establish that the interactive slash command ran.
 
 ## Check the installed Codex skill
 

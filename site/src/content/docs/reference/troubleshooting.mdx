@@ -2,57 +2,27 @@
 title: Update or troubleshoot
 description: Check the active profile, refresh your installation, diagnose missing context and remove the plugin.
 ---
-import { Tabs, TabItem } from '@astrojs/starlight/components'
+import Prompt from '../../../components/Prompt.astro'
 
 ## I can see Start but not Help
 
-[Help](../../playbooks/help/) is available from version 0.4.0. Invoke it directly with `$product-mode:help` in Codex or `/product-mode:help` in Claude Code. If your client has an older version, [update both the catalog and plugin](#refresh-the-marketplace-and-plugin) and start a fresh session.
+[Help](../../playbooks/help/) is available from version 0.4.0. Invoke it directly with `$product-mode:help` in Codex or `/product-mode:help` in Claude Code or GitHub Copilot CLI. If your client has an older version, [update both the catalog and plugin](#refresh-the-marketplace-and-plugin) and start a fresh session.
 
 ## My client cannot find Product Mode
 
 Run the list command in the environment where you installed the plugin. Confirm that your desktop app, T3 Code thread or terminal uses the same profile. If the plugin is missing, [install it](../../install/). If the plugin command itself is unknown, check your client version and plugin support.
 
-<Tabs syncKey="product-mode-client">
-<TabItem label="Codex">
+<Prompt terminal="inspect" />
 
-```sh
-codex plugin list
-```
+## Copilot answered without loading the skill
 
-Open a new chat. Type `$product-mode:start` and select the skill.
+Start `copilot` and enter `/product-mode:help` in the interactive prompt. In our tests, a slash command passed through `copilot -p` could get an ordinary model answer without loading Help. Open `/skills` in chat to check availability. From a terminal, `copilot skill list` may display shorter names. Use the full `/product-mode:` prefix to avoid conflicts with built-in commands or other plugins.
 
-</TabItem>
-<TabItem label="Claude Code">
-
-```sh
-claude plugin list
-```
-
-Open a new chat and try `/product-mode:start`.
-
-</TabItem>
-</Tabs>
+If the plugin is disabled, run `copilot plugin enable product-mode@alexanderop-product-mode` and start a new session.
 
 ## Refresh the marketplace and plugin
 
-<Tabs syncKey="product-mode-client">
-<TabItem label="Codex">
-
-```sh
-codex plugin marketplace upgrade alexanderop-product-mode
-codex plugin add product-mode@alexanderop-product-mode
-```
-
-</TabItem>
-<TabItem label="Claude Code">
-
-```sh
-claude plugin marketplace update alexanderop-product-mode
-claude plugin update product-mode@alexanderop-product-mode
-```
-
-</TabItem>
-</Tabs>
+<Prompt terminal="update" />
 
 Start a new session after updating. If a skill is missing, compare the installed version with the [repository releases](https://github.com/alexanderop/product-mode/tags).
 
@@ -68,21 +38,4 @@ Ask explicitly for a prototype and specify [how to deliver it](../../guides/prot
 
 Run the first command to uninstall. The second removes the marketplace too. Saved project notes stay in place.
 
-<Tabs syncKey="product-mode-client">
-<TabItem label="Codex">
-
-```sh
-codex plugin remove product-mode@alexanderop-product-mode
-codex plugin marketplace remove alexanderop-product-mode
-```
-
-</TabItem>
-<TabItem label="Claude Code">
-
-```sh
-claude plugin uninstall product-mode@alexanderop-product-mode
-claude plugin marketplace remove alexanderop-product-mode
-```
-
-</TabItem>
-</Tabs>
+<Prompt terminal="remove" />

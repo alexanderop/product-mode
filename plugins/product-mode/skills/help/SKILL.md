@@ -26,10 +26,10 @@ If the user gives a situation, go straight to it. For a bare help command with n
 
 Use the conversation's language. Explain the recommendation in a sentence. Skip extra checklists and estimates.
 
-For a task, put the command **and the task** together in one fenced code block. A command name alone is incomplete. Use `$product-mode:<name>` in Codex or `/product-mode:<name>` in Claude Code. Preserve the person's goal, evidence, constraints and stopping point. Include an observable check where useful. Avoid fabricated facts and sensitive details. For example, a Codex user asking which playbook compares a pilot to its baseline could send this prompt.
+For a task, put the command **and the task** together in one fenced code block. A command name alone is incomplete. Match the target client, defaulting to the current host. In GitHub Copilot CLI and Claude Code use `/product-mode:<name>`. Only Codex uses `$product-mode:<name>`. Keep the plugin prefix even for Help. If a tool lists a short skill name, still use the full chat command. Preserve the person's goal, evidence, constraints and stopping point. Include an observable check where useful. Avoid fabricated facts and sensitive details. For example, a Copilot CLI user asking which playbook compares a pilot to its baseline could send this prompt.
 
 ```text
-$product-mode:outcomes Compare our pilot to the baseline. Did we meet the target without increasing errors? Flag missing data. Give a recommendation only.
+/product-mode:outcomes Compare our pilot to the baseline. Did we meet the target without increasing errors? Flag missing data. Give a recommendation only.
 ```
 
 For setup give terminal commands instead. For a bare menu or a factual question with no task, omit the prompt. Ask which client only if it cannot be inferred and affects the answer.

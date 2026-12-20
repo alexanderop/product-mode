@@ -22,7 +22,7 @@ export default defineConfig({
           'ux-review', 'explore', 'iterate', 'panel', 'brief', 'outcomes', 'reflect',
         ].map(name => 'playbooks/' + name) },
         { label: 'Reference', items: [
-          'reference/principles', 'reference/stress', 'reference/memory', 'reference/troubleshooting', 'reference/evaluations',
+          'reference/principles', 'reference/stress', 'reference/memory', 'reference/troubleshooting', 'reference/compatibility', 'reference/evaluations',
         ] },
       ],
     }),

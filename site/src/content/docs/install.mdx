@@ -1,46 +1,24 @@
 ---
 title: Install Product Mode
-description: Install the plugin from GitHub and check your first answer in Codex or Claude Code.
+description: Install the plugin from GitHub and check your first answer in Codex, Claude Code or GitHub Copilot CLI.
 ---
-import { Tabs, TabItem } from '@astrojs/starlight/components'
 import Prompt from '../../components/Prompt.astro'
 
-Use a current, signed-in Codex or Claude Code client with plugin support. The GitHub repository doubles as a marketplace. You can try the plugin in an empty folder without cloning it.
+Use a current, signed-in Codex, Claude Code or GitHub Copilot CLI client with plugin support. The GitHub repository doubles as a marketplace. You can try the plugin in an empty folder without cloning it.
 
 ## Add the plugin
 
-Choose your client and run both commands **in your terminal**. The first registers the catalog. The second installs Product Mode. This guide remembers your tab selection in this browser.
+Choose your client and run these commands **in your terminal**. The first registers the catalog. The second installs Product Mode. The third lists installed plugins. This guide remembers your tab selection in this browser.
 
-<Tabs syncKey="product-mode-client">
-<TabItem label="Codex">
+<Prompt terminal="install" />
 
-```sh
-codex plugin marketplace add alexanderop/product-mode
-codex plugin add product-mode@alexanderop-product-mode
-codex plugin list
-```
-
-Look for `product-mode` in the installed list. In a new Codex chat, type `$product-mode:start`.
-
-</TabItem>
-<TabItem label="Claude Code">
-
-```sh
-claude plugin marketplace add alexanderop/product-mode
-claude plugin install product-mode@alexanderop-product-mode
-claude plugin list
-```
-
-Look for `product-mode` in the installed list. In a new Claude Code chat, type `/product-mode:start`.
-
-</TabItem>
-</Tabs>
+Look for `product-mode` and start a fresh interactive session in the same profile. In GitHub Copilot CLI, run `copilot` in your terminal, then enter the slash command **inside the chat**. Use the full prefix because `/help` opens Copilot’s own help.
 
 Using T3 Code? Install for the client and profile running your thread. Start a fresh thread with that same client. The [inline prototype tools](../guides/prototype/) are optional.
 
 ## Ask for directions
 
-Type `$product-mode:help` in Codex or `/product-mode:help` in Claude Code for a short menu. [Help](../playbooks/help/) can also turn a question into a prompt that you can edit before sending.
+Type `$product-mode:help` in Codex or `/product-mode:help` in Claude Code or GitHub Copilot CLI for a short menu. [Help](../playbooks/help/) can also turn a question into a prompt that you can edit before sending.
 
 ## Try one question
 

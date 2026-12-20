@@ -4,7 +4,7 @@
 
 [Documentation](https://alexanderop.github.io/product-mode/) · [Interactive UX walkthrough](https://alexanderop.github.io/product-mode/first-review/) · [Choose a playbook](https://alexanderop.github.io/product-mode/choose/)
 
-A plugin for **Codex** and **Claude Code** for product decisions from discovery through launch review. Bring an idea, an awkward screen, a business case or a few interview notes. Start with one question and get a recommendation you can challenge.
+A product discovery and UX plugin for **Codex**, **Claude Code** and **GitHub Copilot CLI**. Bring an idea, an awkward screen, a business case or a few interview notes. Start with one question and get a recommendation you can challenge.
 
 > Our shift planner labels every blank Friday “Day off”. The only way to add a shift is to change the weekly schedule. What should we fix first?
 
@@ -42,11 +42,26 @@ Start a **new session** and try this prompt.
 summaries? We handle 1,200 jobs a month and corrections take time.
 ```
 
+### GitHub Copilot CLI
+
+```sh
+copilot plugin marketplace add alexanderop/product-mode
+copilot plugin install product-mode@alexanderop-product-mode
+```
+
+Start `copilot` and type this **inside the interactive chat**.
+
+```text
+/product-mode:help How do I review checkout without building a prototype?
+```
+
+Use the full `/product-mode:` prefix. Copilot reserves `/help` for its own help. Try `/product-mode:start` with a product question when you are ready to do the work.
+
 This GitHub repository is the marketplace. No separate subscription to Product Mode, API key, MCP server or build step is required. Model access and any browsing or preview tools come from your client. The plugin works in an empty folder.
 
 ## Ask for help
 
-Use [Help](https://alexanderop.github.io/product-mode/playbooks/help/) to find the right playbook, draft a prompt, or troubleshoot setup. Type `$product-mode:help` in Codex or `/product-mode:help` in Claude Code for a short menu. You can also ask directly.
+Use [Help](https://alexanderop.github.io/product-mode/playbooks/help/) to find the right playbook, draft a prompt, or troubleshoot setup. Type `$product-mode:help` in Codex or `/product-mode:help` in Claude Code or GitHub Copilot CLI for a short menu. You can also ask directly.
 
 ```text
 $product-mode:help I have a screenshot of a confusing checkout.
@@ -64,7 +79,7 @@ $product-mode:start Let me try adding one Friday shift without changing
 the weekly schedule. Prototype it here in chat, with an undo action.
 ```
 
-In Claude Code use `/product-mode:start`. Say **“standalone HTML file”** to take the prototype elsewhere or **“text only”** for a storyboard. [Choose a default for your project](docs/guide.md#prototype-delivery-in-t3-code).
+In Claude Code or GitHub Copilot CLI use `/product-mode:start`. Say **“standalone HTML file”** to take the prototype elsewhere or **“text only”** for a storyboard. [Choose a default for your project](docs/guide.md#prototype-delivery-in-t3-code).
 
 ## Start and the twelve playbooks
 
@@ -96,6 +111,7 @@ Reflection is opt-in. You choose the conversations. The panel can use independen
 - [A worked example, scope and troubleshooting](docs/guide.md)
 - [How the router chooses a playbook](plugins/product-mode/skills/start/SKILL.md)
 - [Behavioral evaluations and local development](docs/evaluations.md)
+- [How one plugin supports three clients](docs/compatibility.md)
 - [Run and contribute to the Starlight site](site/README.md)
 
 Inspired by Lauren Tan's [PStack](https://github.com/cursor/plugins/blob/main/pstack/README.md), especially its playbooks, named principles and evaluation discipline. Product Mode is an independent project with original product and UX instructions. It runs without PStack.

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse, type DefaultTreeAdapterTypes } from 'parse5'
+import { clients } from '../scripts/clients.ts'
 
 const base = new URL('https://alexanderop.github.io/product-mode/')
 const pages = new Map<string, Set<string>>()
@@ -44,8 +45,18 @@ const skills = readdirSync('../plugins/product-mode/skills')
 for (const skill of skills) {
   const path = `playbooks/${skill}/`
   const body = readFileSync(join('dist', path, 'index.html'), 'utf8')
-  for (const prefix of ['$', '/']) assert.ok(body.includes(prefix + 'product-mode:' + skill + ' '), path)
+  for (const { label, prefix } of clients) {
+    assert.ok(body.includes(label) && body.includes(prefix + 'product-mode:' + skill + ' '), path + ' → ' + label)
+  }
   assert.ok(links.some(link => link.from === 'choose/' && link.url.pathname === base.pathname + path), path)
+}
+const installation = readFileSync('dist/install/index.html', 'utf8')
+const troubleshooting = readFileSync('dist/reference/troubleshooting/index.html', 'utf8')
+for (const { commands } of clients) {
+  for (const key of ['register', 'install', 'list'] as const) assert.ok(installation.includes(commands[key]), commands[key])
+  for (const key of ['list', 'refresh', 'update', 'remove', 'unregister'] as const) {
+    assert.ok(troubleshooting.includes(commands[key]), commands[key])
+  }
 }
 const help = readFileSync('../plugins/product-mode/skills/help/SKILL.md', 'utf8')
 for (const [url] of help.matchAll(/https:\/\/[^\s)`]+/g)) {
