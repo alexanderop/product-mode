@@ -2,7 +2,7 @@
 
 # Product Mode
 
-A plugin for **Codex** and **Claude Code** for the work before implementation. Bring an idea, an awkward screen, a business case or a few interview notes. Start with one question and get a recommendation you can challenge.
+A plugin for **Codex** and **Claude Code** for product decisions from discovery through launch review. Bring an idea, an awkward screen, a business case or a few interview notes. Start with one question and get a recommendation you can challenge.
 
 > Our shift planner labels every blank Friday “Day off”. The only way to add a shift is to change the weekly schedule. What should we fix first?
 
@@ -53,22 +53,30 @@ the weekly schedule. Prototype it here in chat, with an undo action.
 
 In Claude Code use `/product-mode:start`. Say **“standalone HTML file”** to take the prototype elsewhere or **“text only”** for a storyboard. [Choose a default for your project](docs/guide.md#prototype-delivery-in-t3-code).
 
-## One entry point, six playbooks
+## One entry point, twelve playbooks
 
 Use `start` when you have a question that spans disciplines. To go straight to a playbook, replace `start` with its name, for example `$product-mode:ux-review` or `/product-mode:ux-review`.
 
 | Playbook | Try asking |
 |---|---|
+| [understand](plugins/product-mode/skills/understand/SKILL.md) | Map the existing product from these walkthroughs. Which rules are still uncertain? |
+| [opportunities](plugins/product-mode/skills/opportunities/SKILL.md) | What are we missing? Prioritize three improvements and explain what can wait. |
 | [discovery](plugins/product-mode/skills/discovery/SKILL.md) | Where does this process waste time? Would a change to the approval rule pay off? |
 | [market](plugins/product-mode/skills/market/SKILL.md) | How do other products let people undo a bulk change? Give me sourced examples only. |
 | [user-research](plugins/product-mode/skills/user-research/SKILL.md) | These interviews disagree. What can we conclude and what should we observe next? |
 | [ux-review](plugins/product-mode/skills/ux-review/SKILL.md) | Walk through this checkout as a returning customer who needs to fix a mistake. |
 | [explore](plugins/product-mode/skills/explore/SKILL.md) | Prototype two ways to move a shift. Let me try both with the same sample week. |
+| [iterate](plugins/product-mode/skills/iterate/SKILL.md) | The last version still feels crowded. Revise it while keeping undo visible. |
+| [panel](plugins/product-mode/skills/panel/SKILL.md) | Challenge this choice from product, operations and accessibility perspectives. |
 | [brief](plugins/product-mode/skills/brief/SKILL.md) | Turn the chosen flow into a brief. Preserve the exceptions and flag open decisions. |
+| [outcomes](plugins/product-mode/skills/outcomes/SKILL.md) | Did the pilot work? Look at the complaint rate before we expand. |
+| [reflect](plugins/product-mode/skills/reflect/SKILL.md) | What corrections recur in these selected design conversations? Propose a project rule. |
 
-Steer with [12 named principles](plugins/product-mode/principles.md). Try **“Follow the whole task”** to extend a screen review through recovery, or **“Challenge the business case”** to account for corrections and adoption.
+Steer with [13 named principles](plugins/product-mode/principles.md). Try **“Stress the Design”** to see how a layout behaves beyond the ideal example. A good review of a three-item row asks what happens when there are eight. A prototype can let you switch between both states.
 
 Product Mode answers in chat by default. Ask it to save a decision when you want [project memory](plugins/product-mode/memory.md). It can create a disposable prototype when requested. A generated review is a hypothesis until real people use the design. These are instructions to your agent, not a permission boundary.
+
+Reflection is opt-in. You choose the conversations. The panel can use independent reviewers when requested, permitted and supported. Otherwise it labels a single assistant's analysis. [See the workflows and privacy boundaries](docs/workflows.md).
 
 ## Learn more
 

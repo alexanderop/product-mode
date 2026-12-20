@@ -10,7 +10,7 @@
     {
       "name": "product-mode",
       "source": "./plugins/product-mode",
-      "description": "Decide what to build through product discovery, business analysis, user research, UX reviews and disposable prototypes."
+      "description": "Understand an existing product, discover opportunities, stress-test designs and review outcomes with evidence."
     }
   ]
 }

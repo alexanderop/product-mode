@@ -5,7 +5,7 @@ description: Evaluate a product opportunity, business case, ROI, prioritization 
 
 # Discovery
 
-Use [the principles](../../principles.md) to challenge the proposal at its weakest point. Keep this to analysis. Use available business evidence without opening application source.
+Use [the principles](../../principles.md) to challenge the proposal at its weakest point. Check relevant [product context](../../memory.md). Keep this to analysis. Use available business evidence without opening application source.
 
 ## Trace one case
 

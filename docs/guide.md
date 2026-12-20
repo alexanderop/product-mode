@@ -75,6 +75,15 @@ a handoff with an acceptance example for a rejected change. No implementation.
 
 A useful example would preserve the original promise after rejection, tell the dispatcher what happened and allow a corrected request. Flag any proposed details that the decision owner has yet to confirm.
 
+## 5. Follow the pilot
+
+```text
+$product-mode:outcomes Read the original pilot decision. Here are the first
+two weeks of wait times and exceptions. What can we conclude before expanding?
+```
+
+Keep the original hypothesis intact. If the team has no baseline, ask for a measurement plan before making a claim about improvement. See [the extended workflows](workflows.md) for product context, review panels and reflection.
+
 ## Manage the installation
 
 If a command is missing, verify the client version, marketplace and plugin, then open a fresh session in the intended environment. A desktop app may use a different profile from a terminal.

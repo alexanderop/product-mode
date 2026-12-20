@@ -5,14 +5,16 @@ description: Prepare a product brief or engineering handoff from chosen user jou
 
 # Product brief
 
-Apply [Remember why](../../principles.md). Use prior decisions and supporting evidence. If no direction is approved, label the document a proposal and identify what would settle it. Keep application source and delivery work outside this handoff.
+Apply [Remember why](../../principles.md). Recover [project decisions](../../memory.md) and supporting evidence. If no direction is approved, label the document a proposal and identify what would settle it. Keep application source and delivery work outside this handoff.
 
-Write only the sections the recipient needs.
+Separate confirmed behavior from proposals before drafting. A possible situation is not an agreed handling rule. For example, “the device might lose power” leaves recovery behavior open. Keep it out of binding acceptance examples. If the expected result is undecided, ask the question or label the entire example as a proposal. Never silently add exclusive permissions or defaults.
+
+Write only the sections the recipient needs. For a short handoff give the agreement, one concrete acceptance example, exclusions and the most important unresolved question.
 
 - **Decision and outcome.** Who needs what, which problem it solves, the current baseline if available, the desired change and a guardrail against harm.
 - **Evidence and limits.** Link important claims to a source. Separate observed problems, hypotheses and choices. Mention rejected alternatives and what would reopen them.
 - **Journey and rules.** Describe the trigger through completion. Name roles, permissions, defaults, meaningful states, persistence and recovery. Clarify what stays unchanged. Link a selected prototype and call out any fictional data or behavior.
-- **Acceptance examples.** For each risky rule, give a concrete starting state, user action and observable result. Include the important exception or failure. Avoid prescribing internal architecture.
+- **Acceptance examples.** For each risky rule, give a concrete starting state, user action and observable result. Carry over the most consequential [design variation](../../stress.md) and what must remain true. Keep unapproved variants separate from requirements. Avoid prescribing internal architecture.
 - **Boundaries.** List exclusions, unresolved decisions, feasibility checks and how the outcome will be measured. Preserve disagreement rather than filling gaps with a guess.
 
-Check that each major requirement answers a stated need or explicit constraint. Flag orphan requirements. Return the brief in chat unless asked for a file. Use [product memory](../../memory.md) when saving or resuming. Stop before implementation.
+Check each requirement and each expected result against an explicit decision. Move unsupported details out of the committed scope. Return the brief in chat unless asked for a file. Use [product memory](../../memory.md) when saving or resuming. Stop before implementation.

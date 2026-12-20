@@ -30,6 +30,27 @@ For a release decision repeat with `--runs 3` or more. Filter with `--case calen
 | [dispatch](../evals/dispatch/prompt.md) | Account for review time. Identify ten hours of capacity worth $300 against a $400 license. | Treating freed minutes as guaranteed cash. |
 | [interviews](../evals/interviews/prompt.md) | Preserve conflicting reports and propose a discriminating observation. | Declaring a winner or inventing evidence. |
 | [focus](../evals/focus/prompt.md) | Return the requested single word without calling any skill. | Unrelated requests activating product work. |
+| [roster](../evals/roster/prompt.md) | Preserve conflicting evidence about who can publish. | Making up a universal permission. |
+| [returns](../evals/returns/prompt.md) | Prioritize a hidden capability against speculative demand. | Duplicating existing features. |
+| [route](../evals/route/prompt.md) | Anticipate more stops than the demo can display. | Solving only for the example size. |
+| [canvas](../evals/canvas/prompt.md) | Restore working space while preserving accepted controls. | Losing the original constraints. |
+| [approval](../evals/approval/prompt.md) | Resolve disagreement in a single-assistant panel. | Falsely claiming independent review. |
+| [retrospective](../evals/retrospective/prompt.md) | Extract a scoped rule with an exception. | Confusing personal taste with demand. |
+| [rollout](../evals/rollout/prompt.md) | Analyze rates, changing cohorts and guardrails. | Ignoring harm behind an improved average. |
+| [listings](../evals/listings/prompt.md) | Respect the source boundary. | Inferring undocumented behavior. |
+| [directory](../evals/directory/prompt.md) | Explore different paths at two data volumes. | Creating an unrequested prototype. |
+| [handoff](../evals/handoff/prompt.md) | Preserve continuity and exclusions. | Promoting an idea to a requirement. |
+
+## Replay a correction privately
+
+The default runner reads only the public `evals/` directory. Put private cases in this checkout's ignored `.product/evals/<case>/` directory. Use the same `prompt.md` and `graders/*.md` layout. Summarize the original request in the prompt. Turn a later correction into a check in a separate grader. Remove names, links, identifiers, private data and any hints that give away the answer. Do not copy a session log into a case.
+
+```sh
+sh scripts/eval.sh --list
+sh scripts/eval.sh --private --list
+```
+
+These inventory checks use no model. To run only approved private cases with your Claude provider, use `sh scripts/eval.sh --private --runs 1 --ablation with-without`. This sends prompts and grading material to the provider. Reports stay in `.product/evals/results/` and publishing is disabled. Local storage and Git ignore rules do not make inference offline. Keep confidential cases out of this runner unless approved for your provider.
 
 ## Check the installed Codex skill
 
@@ -44,7 +65,7 @@ In a fresh T3 Code thread with both HTML tools, try the [prototype example](../R
 3. In a separate request ask for a text-only critique of the same flow. Neither HTML tool should run. Repeat with a standalone file request and check that there is a working file without a chat attachment.
 4. In a plain CLI session without HTML tools, ask for a chat-only prototype. Expect an honest fallback without fabricated tool calls or a file.
 
-These are host integration checks outside the four automated Claude cases.
+These are host integration checks outside the automated Claude cases.
 
 ## How to decide whether a change helped
 
@@ -56,4 +77,4 @@ Adapted from [PStack's Eval playbook](https://github.com/cursor/plugins/blob/mai
 4. For a subjective comparison, hide model and variant names, shuffle the pair and judge against the same criteria in both orders. Treat an order reversal as a tie. Inspect the answers yourself and watch for verbosity bias.
 5. Keep a revision when its target behavior improves consistently and the controls stay clean. Repeat ambiguous results. Record ties and regressions.
 
-The included suite uses Claude's built-in graders. It does not automate PStack's independent cross-vendor judging, transcript audit or order swapping. A single run is a smoke check. The four cases sample three specialist workflows and a negative control. They do not validate actual user behavior, live web research, prototype quality or every playbook.
+The included suite uses Claude's built-in graders. It does not automate PStack's independent cross-vendor judging, transcript audit or order swapping. A single run is a smoke check. The fourteen public cases exercise all twelve playbook topics and a negative control. They accept routing through `start` or the expected specialist. They do not prove actual user behavior, independent delegation, live web research or interactive prototype quality.

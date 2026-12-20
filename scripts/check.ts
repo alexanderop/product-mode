@@ -13,16 +13,20 @@ assert.equal(claude.name, 'product-mode')
 assert.match(String(claude.version), /^\d+\.\d+\.\d+$/)
 
 for (const file of ['.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json']) {
-  const market = json(file) as { name: string, plugins: Array<{ name: string, source: unknown }> }
+  const market = json(file) as { name: string, plugins: Array<{ name: string, source: unknown, description?: string }> }
   assert.equal(market.name, 'alexanderop-product-mode')
   assert.equal(market.plugins.length, 1)
   const [entry] = market.plugins
   assert.equal(entry.name, claude.name)
+  if (entry.description) assert.equal(entry.description, claude.description)
   assert.deepEqual(entry.source, file.startsWith('.agents') ? { source: 'local', path: './' + root } : './' + root)
 }
 
 const skills = readdirSync(root + '/skills').sort()
-assert.deepEqual(skills, ['brief', 'discovery', 'explore', 'market', 'start', 'user-research', 'ux-review'])
+assert.deepEqual(skills, [
+  'brief', 'discovery', 'explore', 'iterate', 'market', 'opportunities', 'outcomes',
+  'panel', 'reflect', 'start', 'understand', 'user-research', 'ux-review',
+])
 const router = read(root + '/skills/start/SKILL.md')
 for (const name of skills) {
   const content = read(join(root, 'skills', name, 'SKILL.md'))
@@ -52,11 +56,16 @@ for (const dir of ['docs', root]) {
     if (file.endsWith('.md')) checkLinks(join(dir, file))
   }
 }
-for (const name of ['calendar', 'dispatch', 'interviews', 'focus']) {
+const cases = readdirSync('evals').filter(name => name !== 'results').sort()
+assert.deepEqual(cases, [
+  'approval', 'calendar', 'canvas', 'directory', 'dispatch', 'focus', 'handoff', 'interviews',
+  'listings', 'retrospective', 'returns', 'rollout', 'roster', 'route',
+])
+for (const name of cases) {
   const dir = join('evals', name)
   assert.ok(read(join(dir, 'prompt.md')).trim())
   for (const grader of ['activation', 'result']) {
     assert.ok(read(join(dir, 'graders', grader + '.md')).includes('type: '))
   }
 }
-console.log('Manifests agree. Verified seven skill entry points, local links and four case layouts.')
+console.log(`Manifests agree. Verified ${skills.length} skill entry points, local links and ${cases.length} case layouts.`)

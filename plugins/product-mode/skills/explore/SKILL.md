@@ -1,6 +1,6 @@
 ---
 name: explore
-description: Explore UX alternatives or create an interactive product mockup. Use for prototype requests, including the T3 Code inline prototype tool.
+description: Brainstorm UX options, compare interaction designs or explore alternative product flows, including short text-only requests. Also use for interactive mockups and T3 Code prototypes.
 ---
 
 # Design exploration
@@ -18,6 +18,8 @@ Follow the user's current preference first, then any prototype preference in the
 - **Auto or inline** — discover the tools available this turn, including deferred tools. If T3 Code exposes both `html_preview` and `html_render`, read and follow the [T3 Code workflow](references/t3-code.md). Otherwise use an available equivalent or a disposable standalone artifact. If inline delivery was explicitly requested and unavailable, say so. Respect chat-only and no-file constraints.
 
 ## Design and verification
+
+Check [existing conventions](../../memory.md) when available. [Stress the Design](../../stress.md) with one meaningful change to the sample data or situation. For an interactive comparison let the person try that change in each option. When revising a previous prototype, preserve accepted constraints and make the difference visible.
 
 Use supplied visual references, design tokens or screenshots. With no references, pick a legible visual direction and state the assumption. Avoid production dependencies, credentials, personal data and real submissions.
 
