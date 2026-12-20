@@ -17,7 +17,7 @@ pnpm build
 pnpm preview
 ```
 
-The build checks links, fragments, asset paths, search coverage and a prompt for every client for every skill. GitHub Actions builds pull requests and publishes the main branch to GitHub Pages.
+The build checks links, fragments, asset paths, search coverage and the text of every prompt in the UI and Markdown exports. GitHub Actions builds pull requests and publishes the main branch to GitHub Pages.
 
 ## Change a page
 
@@ -28,9 +28,23 @@ The build checks links, fragments, asset paths, search coverage and a prompt for
 
 ## Highlight a prompt
 
-Use `<Prompt skill="explore" ask="Compare two options. Text only." />` in MDX. The component adds the selected client’s prefix and renders one message. The copy button preserves that message as a single line. Use the `terminal` prop for shell commands.
+Use `<Prompt skill="start" ask="Compare two options. Text only." />` in MDX. The component adds the selected client’s prefix and renders one message. The copy button preserves that message as a single line. Use the `terminal` prop for shell commands.
 
 The [Shiki grammar](https://shiki.style/guide/load-lang) and the two color palettes live in [ec.config.mjs](./ec.config.mjs). The first token must contain the entire invocation. Keep new patterns specific so ordinary prose stays easy to read. After editing the grammar, restart Astro and check the installation, business case and prototype examples in both themes. The build compares every highlighted prompt with its copy button.
+
+Use Start in all task examples. Keep specialist commands as optional shortcuts at the end of each playbook. The Help page shows how to ask for a direct command.
+
+## Maintain the interactive guides
+
+- The homepage and first review share the opening prompt in `src/examples.ts`. Check the four steps with the keyboard. In the first step, all three Fridays change. In Try it, only May 7 changes, undo reopens it and May 14 stays protected.
+- The prototype guide embeds the standalone example from `public/examples/`. Test both workflows, the protected date and switching between three and twelve dates at phone width.
+- In the business case, check 600, 800 and 1,200 uses. The differences should be −$100, $0 and +$200. In the pilot example, verify that two corrections pass the limit and three pause expansion.
+
+## Maintain the agent guides
+
+[llms.txt](https://alexanderop.github.io/product-mode/llms.txt) indexes the Markdown files at `markdown/<slug>.md`. The homepage uses `markdown/index.md`. The endpoints read the public Astro docs collection. For a new interactive component, add a text equivalent in `src/markdown.ts` so the result remains understandable without JavaScript.
+
+Choose a client and use **Copy for agent** to copy the guide with its chat examples adjusted for that client. The smaller copy button on each prompt still copies just the message. Check the pasted command in an empty editor before sending it to a model.
 
 ## Refresh the T3 Code screenshots
 

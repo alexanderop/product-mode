@@ -1,13 +1,7 @@
 ---
 import { Tabs, TabItem, Code } from '@astrojs/starlight/components'
 import { clients } from '../../../scripts/clients'
-
-const actions = {
-  install: ['register', 'install', 'list'],
-  inspect: ['list'],
-  update: ['refresh', 'update'],
-  remove: ['remove', 'unregister'],
-} as const
+import { terminalCommands, type actions } from '../terminal'
 
 type Props = { skill: string, ask: string } | { terminal: keyof typeof actions }
 const props = Astro.props
@@ -16,7 +10,7 @@ const props = Astro.props
   {clients.map(({ label, prefix, commands }) => (
     <TabItem label={label}>
       {'terminal' in props
-        ? <Code code={actions[props.terminal].map(key => commands[key]).join('\n')} lang="sh" />
+        ? <Code code={terminalCommands(props.terminal, commands)} lang="sh" />
         : <Code code={`${prefix}product-mode:${props.skill} ${props.ask}`} lang="product-mode" />}
     </TabItem>
   ))}

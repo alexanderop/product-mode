@@ -2,7 +2,7 @@
 
 # Product Mode
 
-[Documentation](https://alexanderop.github.io/product-mode/) · [Interactive UX walkthrough](https://alexanderop.github.io/product-mode/first-review/) · [How Start works](https://alexanderop.github.io/product-mode/playbooks/start/)
+[Documentation](https://alexanderop.github.io/product-mode/) · [Interactive UX walkthrough](https://alexanderop.github.io/product-mode/first-review/) · [How Start works](https://alexanderop.github.io/product-mode/playbooks/start/) · [Markdown guides for agents](https://alexanderop.github.io/product-mode/llms.txt)
 
 A product discovery and UX plugin for **Codex**, **Claude Code** and **GitHub Copilot CLI**. **You only need to remember Start.** Describe what you want in your own words. Product Mode picks the playbook, combines several when needed and does the work.
 

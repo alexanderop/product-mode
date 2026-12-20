@@ -6,14 +6,24 @@ import Prompt from '../../../components/Prompt.astro'
 
 **What have we agreed to build?** Turn a decision into a short handoff with examples and open questions. State which choices have actually been approved.
 
-## Try this
+## Ask Product Mode
 
-<Prompt skill="brief" ask="Approved for our pilot — a rejected delivery change keeps the original slot and shows the reason. A manager suggested automatic retries. Draft a short acceptance example and list unresolved questions. No code." />
+<Prompt skill="start" ask="Approved for our pilot — a rejected delivery change keeps the original slot and shows the reason. A manager suggested automatic retries. Draft a short acceptance example and list unresolved questions. No code." />
 
-## What to look for
+## Example handoff
 
-A delivery is booked for noon. The dispatcher requests 2 pm. When rejected, the booking still shows noon and the rejection reason is visible. Automatic retry remains a proposal.
+> **Delivery changes · Pilot decision**
+>
+> **Approved** — A rejected change keeps the original slot and shows the reason.
+>
+> **Acceptance example** — Given a noon booking, when the dispatcher requests 2 pm and the change is rejected for lack of capacity, the booking still shows noon and the dispatcher sees “No capacity at 2 pm”.
+>
+> **Open** — Who can request another slot? The manager proposed automatic retries. The team has yet to approve them.
+
+## Check the scope
 
 If nobody has chosen a direction, expect a proposal. Ask to save only after checking that every binding example follows from a decision. See [the decision record](../../guides/decision/).
+
+<p class="shortcut">Optional shortcut · <code>$product-mode:brief</code> in Codex or <code>/product-mode:brief</code> in Claude Code and GitHub Copilot CLI.</p>
 
 [Continue with Outcomes](../outcomes/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/brief/SKILL.md)

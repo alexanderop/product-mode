@@ -1,0 +1,13 @@
+---
+import PageTitle from '@astrojs/starlight/components/PageTitle.astro'
+import GuideTools from './GuideTools.astro'
+const { entry } = Astro.locals.starlightRoute
+---
+<div class="title-row">
+  <PageTitle />
+  {entry.id !== '404' && <GuideTools />}
+</div>
+<style>
+  .title-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.45rem 1rem; margin-top:.75rem; }
+  .title-row :global(h1) { margin-top:0; }
+</style>

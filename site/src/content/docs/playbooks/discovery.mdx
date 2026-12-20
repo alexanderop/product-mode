@@ -2,18 +2,25 @@
 title: Discovery
 description: Is this worth the investment?
 ---
+import DecisionLab from '../../../components/DecisionLab.astro'
 import Prompt from '../../../components/Prompt.astro'
 
 **Is this worth the investment?** Trace one real occurrence before buying a tool or funding a feature. Supply volumes, time spent, adoption assumptions and costs if you have them.
 
-## Try this
+## Ask Product Mode
 
-<Prompt skill="discovery" ask="Our delivery change took 23 minutes. Finding a driver took two, waiting for approval took twenty, and sending confirmation took one. Would a faster driver search help? Which small trial should we run?" />
+<Prompt skill="start" ask="We handle 1,200 requests per month. We expect staff to use automatic summaries on half. Drafting saves two minutes, checking each draft takes one. Staff time costs $30/hour. The license is $400/month. Would you buy it? Show your assumptions." />
 
-## What to look for
+## Test the break-even point
 
-Even instant search can recover at most two minutes in this case. Ask the approval owner to observe several routine changes and exceptions. Record the wait before proposing delegated authority.
+Try changing the number of summaries used each month. The team saves one minute per use after review, worth $0.50 at the stated hourly rate.
 
-One incident can point to where you should look. It cannot establish the usual delay. For a financial decision, [work through the cost example](../../guides/investment/).
+<DecisionLab scenario="investment" />
+
+At 600 uses the team gains ten hours worth $300. The tool needs **800 uses** to cover the fee on time value alone. Even then, wages may stay the same. Ask which overtime or missed work would change.
+
+Before committing, [design a trial](../../guides/investment/#design-a-trial) that includes skipped summaries and later corrections.
+
+<p class="shortcut">Optional shortcut · <code>$product-mode:discovery</code> in Codex or <code>/product-mode:discovery</code> in Claude Code and GitHub Copilot CLI.</p>
 
 [Continue with User research](../user-research/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/discovery/SKILL.md)

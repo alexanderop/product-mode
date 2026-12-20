@@ -2,6 +2,7 @@
 title: Check a business case
 description: Work out the value of time saved, test the break-even point and decide what to measure in a pilot.
 ---
+import DecisionLab from '../../../components/DecisionLab.astro'
 import Prompt from '../../../components/Prompt.astro'
 
 A dispatch team is considering a $400 monthly subscription for automatic summaries. A manager heard “two minutes saved per request” and thinks the purchase is obvious. Run this fictional example in an empty chat.
@@ -9,6 +10,12 @@ A dispatch team is considering a $400 monthly subscription for automatic summari
 ## Give the agent the whole cost
 
 <Prompt skill="start" ask="We handle 1,200 requests per month. We expect staff to use automatic summaries on half. Drafting saves two minutes, checking each draft takes one. Staff time costs $30/hour. The license is $400/month. Would you buy it? Show your assumptions." />
+
+## Try a different adoption rate
+
+Move the slider until time saved covers the license. Each summary saves one minute after review. The calculation below uses the original 600 summaries.
+
+<DecisionLab scenario="investment" />
 
 ## Check the reasoning
 

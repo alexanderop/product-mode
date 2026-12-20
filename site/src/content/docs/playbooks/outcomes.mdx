@@ -2,18 +2,27 @@
 title: Outcomes
 description: Should we expand the pilot?
 ---
+import DecisionLab from '../../../components/DecisionLab.astro'
 import Prompt from '../../../components/Prompt.astro'
 
 **Should we expand the pilot?** Supply the original goal, comparable time windows, eligible counts and limits on unwanted effects. State what changed in the population.
 
-## Try this
+## Ask Product Mode
 
-<Prompt skill="outcomes" ask="In two equal weeks, interrupted counts went from 40 of 100 to 30 of 150. Wrong-item corrections went from 1 to 5 per 100. Our maximum is 2. A new warehouse joined the pilot. Should we expand?" />
+<Prompt skill="start" ask="In two equal weeks, interrupted counts went from 40 of 100 to 30 of 150. Wrong-item corrections went from 1 to 5 per 100. Our maximum is 2. A new warehouse joined the pilot. Should we expand?" />
 
-## What to look for
+## Decide whether to expand
+
+Change the number of corrections in the pilot. Keep the original goal and the two warehouses fixed. What would you recommend at the limit?
+
+<DecisionLab scenario="pilot" />
+
+## Check the answer
 
 Interruptions fell from 40% to 20%, a drop of 20 percentage points or 50% relative. Corrections crossed the agreed limit. Pause expansion, inspect wrong-item cases and compare the original warehouse separately.
 
 Keep the decision to pause separate from attribution. The new warehouse could change the average. Ask for the smallest follow-up that would justify another trial.
+
+<p class="shortcut">Optional shortcut · <code>$product-mode:outcomes</code> in Codex or <code>/product-mode:outcomes</code> in Claude Code and GitHub Copilot CLI.</p>
 
 [Continue with Opportunities](../opportunities/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/outcomes/SKILL.md)

@@ -1,0 +1,5 @@
+---
+import Hero from '@astrojs/starlight/components/Hero.astro'
+import Home from './Home.astro'
+---
+{Astro.locals.starlightRoute.entry.id === '404' ? <Hero /> : <Home />}

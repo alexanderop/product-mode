@@ -1,51 +1,25 @@
 ---
 title: Your first UX review
-description: Try a scheduling mistake, evaluate a recommendation and turn a decision into an acceptance example.
+description: Follow one conversation from a scheduling mistake to a rule the team can test.
+tableOfContents: false
 ---
-import Prompt from '../../components/Prompt.astro'
+import Walkthrough from '../../components/Walkthrough.astro'
 import T3Capture from '../../components/T3Capture.astro'
-import Schedule from '../../components/Schedule.astro'
 
-Imagine you manage a café. You want someone to cover one Friday. **Which other dates will change when you save?** This fictional example is built into the guide. It makes no model calls.
+Help a café manager cover one Friday without changing the others. Follow the sample conversation and try the fix here. No model calls.
 
-## Reproduce the problem
+<Walkthrough />
 
-In **Original**, add a shift. Look at May 14 and May 21. Undo it, switch to **Revised**, and repeat the same task.
+## Try it in your own chat
 
-<Schedule />
+[Install Product Mode](../install/), copy the first prompt and continue in your own words. Give the agent the person, the goal, the action they take today and the surprising consequence. A screenshot helps if the problem involves the layout.
 
-The weekly template is doing exactly what it was designed to do. The problem is that a one-time request takes you to the recurring setting. A second issue is the label. An empty shift and an approved day off can look identical.
+Push back on the recommendation with a [principle](../reference/principles/). Try “Stress the Design. What if the manager sees twelve Fridays on a phone?” Look for a way to keep the selected date visible through saving and undo.
 
-## Ask for a review
+## Check the result in T3 Code
 
-[Install the plugin](../install/) and send the following in a fresh chat. You can describe a flow like this even without a screenshot.
-
-<Prompt skill="start" ask="A café manager wants to cover May 7 only. All unassigned Fridays say Day off. Selecting one does nothing. Editing the weekly template changes every Friday. Give me a short UX review and one task to test. No mockup." />
-
-A useful answer should explain **why the scope of the edit matters**. Here is one possible recommendation.
-
-> Let the manager add a shift directly to an open date. Name the date in the action and keep weekly edits separate. We still need to learn whether managers can override approved leave.
-
-Notice the open question. The description never specified who can change leave.
-
-## Push back on the recommendation
-
-Stay in the same conversation. You can name a [principle](../reference/principles/) to redirect a review.
-
-<Prompt skill="start" ask="Stress the Design. A manager sees twelve Fridays on a phone. Keep single-date edits and undo. Where could they lose track of which Friday they chose? Text only." />
-
-Look for a way to keep the selected date visible through confirmation and undo. “Make it responsive” gives you no specific behavior to test.
-
-## Hand off a decision
-
-<Prompt skill="start" ask="We approved a date-specific action on open dates. Weekly schedules stay unchanged. Write a short acceptance example. Keep the rules for protected days and undo open. No code." />
-
-**Check the example.** Starting with three open Fridays, adding a shift on May 7 fills May 7. May 14 and 21 remain open after returning to the planner. Nothing here authorizes changing protected leave.
-
-## See the next step in T3 Code
-
-A review can stay in text. If you ask for a prototype next, you can try the proposed behavior in the conversation. This version explores a possible rule for protected leave and adds an undo action. Both still need a decision.
+If you ask for a prototype, you can test it in the conversation when your client has the tools. Here’s the same task after saving.
 
 <T3Capture state="saved">Only May 7 changed. May 14 was already a protected day off and May 21 is still open.</T3Capture>
 
-Try the same pattern with your product. Give the person, the goal, the action they take today and the surprising consequence. If the remaining question is about interaction, [compare two prototypes](../guides/prototype/).
+You now have a rule a teammate can verify. If you still need to decide how the manager selects a date, [compare two working prototypes](../guides/prototype/).

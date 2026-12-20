@@ -8,6 +8,7 @@ const base = new URL('https://alexanderop.github.io/product-mode/')
 const pages = new Map<string, Set<string>>()
 const links: Array<{ from: string, url: URL }> = []
 const html = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter(path => path.endsWith('.html'))
+const agentIndex = readFileSync('dist/llms.txt', 'utf8')
 let promptCount = 0
 
 function textTokens(node: DefaultTreeAdapterTypes.Node): string[] {
@@ -43,7 +44,20 @@ for (const path of html) {
   }
   visit(parse(readFileSync(join('dist', path), 'utf8')))
   assert.deepEqual(prompts, copies, from + ' → highlighted prompts must match the clipboard text')
-  if (from === '' || from === 'install/' || from === 'first-review/' || from.startsWith('guides/')) {
+  if (path.endsWith('index.html')) {
+    const target = 'markdown/' + (from.slice(0, -1) || 'index') + '.md'
+    const content = readFileSync(join('dist', target), 'utf8')
+    assert.ok(agentIndex.includes('](' + base.href + target + ')'), target + ' missing from llms.txt')
+    assert.ok(links.some(link => link.from === from && link.url.href === base.href + target), target)
+    assert.ok(content.includes('Source: ' + base.href + from + '\n'), target)
+    assert.doesNotMatch(content, /^(import |:::)|<\/?[A-Z]|\]\(\./m, target + ' contains unresolved MDX or links')
+    assert.deepEqual(content.match(/^\$product-mode:.+$/gm) ?? [], prompts.filter(p => p.startsWith('$')), target)
+    for (const [, href] of content.matchAll(/\]\(([^)]+)\)/g)) {
+      const url = new URL(href)
+      if (url.origin === base.origin) links.push({ from: target, url })
+    }
+  }
+  if (path.endsWith('index.html') && !from.startsWith('reference/') && from !== 'playbooks/help/') {
     const commands = prompts.map(prompt => prompt.split(' ')[0])
     const expected = clients.map(({ prefix }) => prefix + 'product-mode:start')
     assert.ok(commands.length > 0, from + ' → missing Start example')
@@ -71,7 +85,9 @@ for (const skill of skills) {
   const path = `playbooks/${skill}/`
   const body = readFileSync(join('dist', path, 'index.html'), 'utf8')
   for (const { label, prefix } of clients) {
-    assert.ok(body.includes(label) && body.includes(prefix + 'product-mode:' + skill + ' '), path + ' → ' + label)
+    const direct = prefix + 'product-mode:' + skill
+    const shortcut = skill === 'start' || skill === 'help' ? direct + ' ' : '<code>' + direct + '</code>'
+    assert.ok(body.includes(label) && body.includes(shortcut), path + ' → ' + label)
   }
   assert.ok(links.some(link => link.from === 'choose/' && link.url.pathname === base.pathname + path), path)
 }
@@ -93,5 +109,6 @@ for (const [url] of help.matchAll(/https:\/\/[^\s)`]+/g)) {
 const index = JSON.parse(readFileSync('dist/pagefind/pagefind-entry.json', 'utf8'))
 // Keep checking links in standalone demos and 404.html, but only guides belong in search.
 const guides = html.filter(path => path.endsWith('index.html'))
+assert.equal(agentIndex.match(/^- \[/gm)?.length, guides.length, 'Expected one Markdown link per guide.')
 assert.equal(index.languages.en.page_count, guides.length, 'Expected search to include every guide.')
-console.log(`Verified ${links.length} internal links and assets, ${promptCount} highlighted prompts, ${skills.length} skill examples and ${index.languages.en.page_count} indexed pages.`)
+console.log(`Verified ${links.length} internal links and assets, ${promptCount} highlighted prompts, ${skills.length} skill examples and ${index.languages.en.page_count} indexed pages with Markdown exports.`)

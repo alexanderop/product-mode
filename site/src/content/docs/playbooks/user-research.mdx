@@ -6,14 +6,38 @@ import Prompt from '../../../components/Prompt.astro'
 
 **What do we need to learn from people?** Plan a study or interpret anonymized notes. Give the decision, the roles involved and the limits of the sample.
 
-## Try this
+## Ask Product Mode
 
-<Prompt skill="user-research" ask="Dispatcher A says finding a driver causes delays. Supervisor B says approval is slow. We can observe one reschedule tomorrow. Give me a neutral opening question and a short observation sheet." />
+<Prompt skill="start" ask="Dispatcher A says finding a driver causes delays. Supervisor B says approval is slow. We can observe one reschedule tomorrow. Give me a neutral opening question and a short observation sheet." />
 
-## What to look for
+## Trace the finding to the interviews
+
+**Working hypothesis** · Finding a driver causes the delay. Open both fictional excerpts before deciding what to observe.
+
+<details>
+<summary>Dispatcher A · Finding a driver took three calls</summary>
+
+> “I called three drivers before one could take the job. The supervisor approved it while I was still on the phone.”
+
+Record the time from the first search to a driver accepting. A remembered call count tells us little about the duration.
+
+</details>
+
+<details>
+<summary>Supervisor B · A driver was already available</summary>
+
+> “The driver had already agreed. I was in the yard. The change sat in my approval queue until I got back.”
+
+This case challenges the hypothesis. Record the wait for approval separately, including any overlap with the search.
+
+</details>
+
+## Check the observation plan
 
 Ask “Walk me through the last change you handled.” Record when the request arrived, a driver was found, approval was requested and received, and the customer was told. Record exceptions and workarounds.
 
 Keep the two accounts visible. A single observed reschedule can explain a mechanism while leaving its frequency unknown. Remove personal identifiers before sharing notes.
+
+<p class="shortcut">Optional shortcut · <code>$product-mode:user-research</code> in Codex or <code>/product-mode:user-research</code> in Claude Code and GitHub Copilot CLI.</p>
 
 [Continue with Discovery](../discovery/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/user-research/SKILL.md)

@@ -1,10 +1,16 @@
-<section aria-label="Shift planner example" class="planner not-content">
+---
+interface Props { mode?: 'compare' | 'review' | 'try' | 'result' }
+const { mode = 'compare' } = Astro.props
+const revised = mode === 'try' || mode === 'result'
+const saved = mode === 'review' || mode === 'result'
+---
+<section aria-label="Shift planner example" class="planner not-content" data-mode={mode}>
   <div class="head">
-    <strong>Cover one Friday</strong>
-    <div role="group" aria-label="Design version">
+    <strong><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3"/></svg> Cover one Friday</strong>
+    {mode === 'compare' && <div role="group" aria-label="Design version">
       <button aria-pressed="true" data-version="original">Original</button>
       <button aria-pressed="false" data-version="revised">Revised</button>
-    </div>
+    </div>}
   </div>
   <p>Add a 9–5 shift on May 7. Keep later weeks free.</p>
   <div class="dates">
@@ -12,21 +18,29 @@
       <div>
         <span>Fri</span>
         <strong>May {day}</strong>
-        <span class="shift">Day off</span>
+        <span class:list={['shift', {filled: saved && (day === 7 || !revised), extra: mode === 'review' && day !== 7}]}>
+          {saved && (day === 7 || !revised) ? '9am–5pm' : revised && day !== 14 ? 'Open' : 'Day off'}
+        </span>
       </div>
     )}
   </div>
-  <button class="action">Add to weekly template</button>
-  <p class="note" role="status">Every blank date says “Day off”. Try adding the shift, then compare the revised design.</p>
+  {!saved && <button class="action">{revised ? 'Add on May 7 only' : 'Add to weekly template'}</button>}
+  <p class="note" role="status">{
+    mode === 'review' ? 'The template added two unwanted shifts on May 14 and May 21.' :
+    mode === 'result' ? 'May 14 stays protected. May 21 stays open.' :
+    revised ? 'May 14 is protected. Add the shift, then undo it.' :
+    'All blank dates say “Day off”. Add the shift, then try the revised design.'
+  }</p>
   <noscript>Enable JavaScript to try the example, or follow the written walkthrough.</noscript>
 </section>
 <script>
   for (const planner of document.querySelectorAll<HTMLElement>('.planner')) {
+    if (planner.dataset.mode === 'review' || planner.dataset.mode === 'result') continue
     const versions = planner.querySelectorAll<HTMLButtonElement>('[data-version]')
     const action = planner.querySelector<HTMLButtonElement>('.action')!
     const note = planner.querySelector<HTMLElement>('.note')!
     const original = note.textContent
-    let revised = false
+    let revised = planner.dataset.mode === 'try'
     let added = false
 
     function render() {
@@ -37,16 +51,16 @@
         const filled = added && (!revised || index === 0)
         shift.classList.toggle('filled', filled)
         shift.classList.toggle('extra', filled && index > 0)
-        shift.textContent = filled ? '9am–5pm' : revised ? 'Open' : 'Day off'
+        shift.textContent = filled ? '9am–5pm' : revised && index !== 1 ? 'Open' : 'Day off'
       })
       action.textContent = added ? 'Undo shift' : revised ? 'Add on May 7 only' : 'Add to weekly template'
       if (revised) {
         note.textContent = added
-          ? 'Only May 7 changed. Undo should restore that date and leave the weekly template alone.'
-          : 'Open dates now look available. Try the one-time action and check both later Fridays.'
+          ? 'Only May 7 changed. Undo restores the open date. May 14 stays protected.'
+          : 'May 14 is protected. Add the shift and check both later Fridays.'
       } else {
         note.textContent = added
-          ? 'All three Fridays changed. A clearer label alone would still leave you editing every week. Try Revised.'
+          ? 'All three Fridays changed. Try Revised to keep the weekly template intact.'
           : original
       }
     }
@@ -62,14 +76,14 @@
 </script>
 <style>
   .planner {
-    min-width:0; border-radius:1.3rem; padding:clamp(1rem, 2.6vw, 1.85rem);
+    min-width:0; border-radius:.95rem; padding:clamp(1rem, 2.6vw, 1.85rem);
     background:#151d2d; color:#d5dfec; border:1px solid #303a50;
     box-shadow:0 12px 30px -14px #06112944; font-size:.95rem; line-height:1.5;
     color-scheme:dark;
   }
   .head, [role='group'] { display:flex; align-items:center; }
   .head { justify-content:space-between; flex-wrap:wrap; gap:.75rem; margin-bottom:.85rem; }
-  .head strong { font-size:1.18rem; color:white; letter-spacing:-.025em; }
+  .head strong { display:flex; align-items:center; gap:.52rem; font-size:1.05rem; color:white; letter-spacing:-.025em; }
   [role='group'] { background:#0c1320; padding:.2rem; border-radius:.55rem; }
   button { font:inherit; font-size:.86rem; font-weight:600; padding:.48rem .7rem; border:0; border-radius:.4rem; cursor:pointer; color:#c1cada; background:none; }
   button:focus-visible { outline:3px solid #ffbb51; outline-offset:3px; }
@@ -81,7 +95,9 @@
   .dates strong { color:white; font-size:clamp(.95rem, 1.65vw,1.22rem); }
   .dates .shift { font-size:clamp(.75rem,1.5vw,.9rem); margin-top:.68rem; font-weight:570; }
   .dates .filled { color:#93eed6; }
+  .dates div:has(.extra) { border-color:#976b3c; background:#392e25; }
+  .dates div:has(.filled:not(.extra)) { border-color:#3a907e; background:#183738; }
   .dates .extra { color:#ffbd61; }
   .action { width:100%; min-height:2.85rem; font-size:.97rem; background:#93eed6; color:#102333; }
-  .note { min-height:4.5em; margin-top:1rem; color:#d5dfec; font-size:.91rem; }
+  .note { min-height:3em; margin-top:1rem; color:#d5dfec; font-size:.91rem; }
 </style>

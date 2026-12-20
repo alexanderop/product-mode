@@ -1,69 +1,87 @@
 ---
 import { Icon } from '@astrojs/starlight/components'
 import { version } from '../../../plugins/product-mode/plugin.json'
+import GuideTools from './GuideTools.astro'
 import Prompt from './Prompt.astro'
 import Schedule from './Schedule.astro'
+import { opening } from '../examples'
 
 const paths = [
-  ['magnifier', 'Review a confusing flow', 'Find the rule behind a misleading label in a shift planner.', 'first-review'],
-  ['pencil', 'Try two designs', 'Compare interactions in T3 Code, then revise one without losing undo.', 'guides/prototype'],
-  ['list-format', 'Check the business case', 'Calculate what a $400 tool has to save to pay for itself.', 'guides/investment'],
+  ['01', 'Business case', 'Is the tool worth $400 a month?', 'Change adoption to find the break-even point.', 'guides/investment'],
+  ['02', 'User research', 'Why are deliveries late?', 'Check a finding against two conflicting interviews.', 'playbooks/user-research'],
+  ['03', 'Prototyping', 'Which design is easier to undo?', 'Try two ways to edit the same shift in T3 Code.', 'guides/prototype'],
 ] as const
 ---
 <div class="intro">
   <div>
-    <p class="label"><span></span> Plugin guide &nbsp; / &nbsp; v{version}</p>
-    <h1 id="_top">What should<br/>we <em>build next?</em></h1>
-    <p class="summary">Start Product Mode in Codex, Claude Code or GitHub Copilot CLI. Describe what you want to decide. Product Mode chooses the playbooks and gets to work.</p>
+    <p class="label">Product Mode <span>v{version}</span></p>
+    <h1 id="_top">What should<br/>we build next?</h1>
+    <p class="summary">Start with one command. Describe the product decision and let Product Mode choose the playbooks.</p>
+    <Prompt skill="start" ask={opening} />
     <nav aria-label="Get started">
       <a class="install" href="./install/">Install the plugin <Icon name="right-arrow" /></a>
       <a href="./playbooks/start/">How Start works</a>
     </nav>
   </div>
-  <div>
+  <div class="stage">
+    <div class="caption"><span>Try the example</span> No install needed</div>
     <Schedule />
-    <a class="example" href="./first-review/">See the UX review behind this example <Icon name="right-arrow" /></a>
+    <a class="example" href="./first-review/">Follow the UX review <Icon name="right-arrow" /></a>
   </div>
 </div>
 <section>
-  <h2>One command to remember</h2>
-  <Prompt skill="start" ask="I only want to cover one Friday, but adding a shift changes every week. What could go wrong? Give me two ways to fix it. Text only." />
-  <p class="follow-up">Then ask “Let me try the second one.” You can keep going in the same chat. <a href="./choose/">Direct playbook commands</a> are optional.</p>
-  <h2>Try a walkthrough</h2>
+  <header>
+    <h2>Explore a decision</h2>
+    <a href="./choose/">All playbooks <Icon name="right-arrow" /></a>
+  </header>
   <div class="paths">
-    {paths.map(([icon, title, text, slug]) => (
+    {paths.map(([number, topic, title, text, slug]) => (
       <a href={`./${slug}/`}>
-        <Icon name={icon} size="1.45rem" />
-        <h3>{title} <Icon name="right-arrow" /></h3>
+        <p class="topic"><span>{number}</span> {topic} <Icon name="right-arrow" /></p>
+        <h3>{title}</h3>
         <p>{text}</p>
       </a>
     ))}
   </div>
+  <GuideTools />
 </section>
 <style>
   .intro, .paths { display:grid; gap: 1.25rem; }
-  .intro { padding-block: clamp(2rem, 5vw, 4.25rem); gap: 2.5rem; align-items:center; }
-  @media(min-width: 55rem) {
-    .intro { grid-template-columns: 1fr 1fr; gap: 5%; }
+  .intro { padding-block: clamp(2rem, 4vw, 3.75rem); gap: 2rem; align-items:center; }
+  .intro > div { min-width: 0; }
+  @media(min-width: 57rem) {
+    .intro { grid-template-columns: .96fr 1.04fr; gap: 6%; }
     .paths { grid-template-columns: repeat(3, 1fr); }
   }
-  .label { font: 600 .78rem var(--sl-font-mono); text-transform: uppercase; letter-spacing: .075em; display:flex; align-items:center; gap: .55rem; }
-  .label span { width: .68rem; height:.68rem; border-radius: 50%; background: #ffb955; }
-  h1 { font-size:clamp(2.65rem,6.3vw,4.75rem); line-height:1.04; letter-spacing:-.045em; word-spacing:.045em; color:var(--sl-color-white); margin:1.2rem 0; }
-  em { font-style:normal; color: var(--sl-color-text-accent); }
-  .example { display:flex; align-items:center; justify-content:center; gap:.45rem; color:var(--sl-color-text-accent); margin-top:.85rem; font-size:.92rem; }
-  .example:hover { text-decoration:underline; }
-  .summary { font-size:clamp(1rem, 1.6vw, 1.18rem); max-width: 44ch; }
-  nav { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1.5rem; margin-top:1.75rem; }
-  a { text-decoration:none; color:var(--sl-color-white); font-weight:620; }
-  nav a { min-height:2.8rem; display:inline-flex; gap:.55rem; align-items:center; }
-  nav a:hover { text-decoration:underline; text-underline-offset:.2em; }
-  .install { background:var(--sl-color-text-accent); color:var(--sl-color-black); padding:.75rem 1.15rem; border-radius:.6rem; }
-  h2 { color:var(--sl-color-white); font-size:1.65rem; margin-bottom:1rem; }
-  .follow-up { margin: .8rem 0 2.5rem; }
-  .follow-up a { color: var(--sl-color-text-accent); text-decoration: underline; }
-  .paths a { border:1px solid var(--sl-color-hairline); padding:1.35rem; border-radius:.95rem; color:var(--sl-color-text-accent); }
-  .paths a:hover { border-color:currentColor; }
-  h3 { display:flex; align-items:center; justify-content:space-between; margin:.8rem 0 .4rem; gap:.5rem; font-size:1.14rem; letter-spacing:-.025em; }
-  .paths p { font-size:.98rem; line-height:1.55; color:var(--sl-color-text); font-weight:400; }
+  .label,.topic,.caption { display:flex; align-items:center; gap: .7rem; font-size:.83rem; font-weight:600; }
+  .label span,.topic span { font: 500 .78rem var(--__sl-font-mono); color:var(--sl-color-gray-3); }
+  h1 { font-size:clamp(2.5rem,5vw,4.2rem); line-height:1.04; letter-spacing:-.055em; color:var(--sl-color-white); margin:.85rem 0 1.15rem; font-weight:680; }
+  .summary { font-size:clamp(1rem, 1.45vw, 1.12rem); max-width: 45ch; margin-bottom:1.5rem; }
+  .stage {
+    padding:clamp(1rem,2.5vw,2.25rem);
+    border-radius:1.25rem;
+    border:1px solid var(--sl-color-hairline);
+    background: radial-gradient(circle, color-mix(in srgb,var(--sl-color-accent) 20%,transparent) 1px, transparent 1px) 0 0/16px 16px,
+      linear-gradient(140deg, color-mix(in srgb,var(--sl-color-accent-low) 68%,var(--sl-color-bg)), var(--sl-color-bg-sidebar) 80%);
+  }
+  .caption { justify-content:space-between; margin-bottom:1.25rem; font-weight:400; }
+  .caption span { font-weight:650; color:var(--sl-color-white); }
+  .example { display:flex; align-items:center; justify-content:center; gap:.45rem; color:var(--sl-color-text-accent); margin-top:1.5rem; font-size:.94rem; }
+  nav, header { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1.5rem; }
+  nav { margin-top:1.45rem; font-size:.94rem; }
+  a { text-decoration:none; color:var(--sl-color-white); font-weight:610; }
+  nav a,header a { min-height:2.7rem; display:inline-flex; gap:.55rem; align-items:center; }
+  a:hover { text-decoration:underline; text-underline-offset:.2em; }
+  .install { background:var(--sl-color-text-accent); color:var(--sl-color-black); padding:.62rem 1.05rem; border-radius:.55rem; }
+  header { justify-content:space-between; margin-bottom:1.1rem; }
+  header a { font-size:.9rem; }
+  h2 { color:var(--sl-color-white); font-size:1.5rem; font-weight:635; }
+  .paths { margin-bottom:2rem; }
+  .paths a { border-top:1px solid var(--sl-color-hairline); padding:1.2rem 1.2rem 1.2rem 0; }
+  .paths a:hover { border-color:var(--sl-color-text-accent); text-decoration:none; }
+  .paths a:hover h3 { color:var(--sl-color-text-accent); }
+  .topic svg { margin-left:auto; }
+  h3 { margin:.85rem 0 .4rem; font-size:1.15rem; line-height:1.35; letter-spacing:-.025em; font-weight:635; }
+  .paths p:last-child { font-size:.94rem; line-height:1.55; color:var(--sl-color-text); font-weight:400; }
+  @media(max-width: 26rem) { .stage { padding:.85rem; } .caption { font-size:.77rem; } }
 </style>

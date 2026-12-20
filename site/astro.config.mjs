@@ -12,14 +12,28 @@ export default defineConfig({
       favicon: '/icon.png',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/alexanderop/product-mode' }],
       customCss: ['./src/styles/theme.css'],
-      components: { Hero: './src/components/Home.astro' },
+      components: { Hero: './src/components/Hero.astro', PageTitle: './src/components/GuideTitle.astro' },
       sidebar: [
         { label: 'Start here', items: ['install', 'playbooks/start', 'first-review', 'playbooks/help', 'choose'] },
-        { label: 'Guides', items: ['guides/investment', 'guides/prototype', 'guides/decision', 'guides/reflection'] },
-        { label: 'Playbooks', items: [
-          'understand', 'opportunities', 'discovery', 'market', 'user-research',
-          'ux-review', 'explore', 'iterate', 'panel', 'brief', 'outcomes', 'reflect',
-        ].map(name => 'playbooks/' + name) },
+        { label: 'Walkthroughs', items: ['guides/investment', 'guides/prototype', 'guides/decision', 'guides/reflection'] },
+        { label: 'Understand the problem', items: [
+          { slug: 'playbooks/understand', label: 'Map the current workflow' },
+          { slug: 'playbooks/opportunities', label: 'Prioritize improvements' },
+          { slug: 'playbooks/discovery', label: 'Weigh an investment' },
+          { slug: 'playbooks/market', label: 'Compare other products' },
+          { slug: 'playbooks/user-research', label: 'Investigate user feedback' },
+        ] },
+        { label: 'Design and test', items: [
+          { slug: 'playbooks/ux-review', label: 'Review a user flow' },
+          { slug: 'playbooks/explore', label: 'Compare two designs' },
+          { slug: 'playbooks/iterate', label: 'Revise a prototype' },
+          { slug: 'playbooks/panel', label: 'Challenge a decision' },
+        ] },
+        { label: 'Decide and launch', items: [
+          { slug: 'playbooks/brief', label: 'Write a product brief' },
+          { slug: 'playbooks/outcomes', label: 'Evaluate a pilot' },
+          { slug: 'playbooks/reflect', label: 'Turn feedback into rules' },
+        ] },
         { label: 'Reference', items: [
           'reference/principles', 'reference/stress', 'reference/memory', 'reference/troubleshooting', 'reference/compatibility', 'reference/evaluations',
         ] },

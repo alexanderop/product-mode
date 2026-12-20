@@ -1,0 +1,60 @@
+---
+interface Props { scenario: 'investment' | 'pilot' }
+const investment = Astro.props.scenario === 'investment'
+---
+<section class="lab not-content" data-scenario={Astro.props.scenario} aria-label={investment ? 'Business case calculator' : 'Rollout simulator'}>
+  <div class="row"><strong>{investment ? 'Monthly time value' : 'Interrupted counts'}</strong><span>Sample data</span></div>
+  <div class="metrics">
+    <div><span>{investment ? 'Time saved' : 'Before'}</span><b data-value>{investment ? '$300' : '40%'}</b></div>
+    <div><span>{investment ? 'License' : 'Pilot'}</span><b>{investment ? '$400' : '20%'}</b></div>
+    <div><span>{investment ? 'Difference' : 'Correction limit'}</span><b data-gap>{investment ? '−$100' : '2 in 100'}</b></div>
+  </div>
+  <label>
+    <span class="row">{investment ? 'Summaries used' : 'Wrong-item corrections'}<strong data-label>{investment ? '600 of 1,200' : '5 per 100'}</strong></span>
+    <input type="range" min="0" max={investment ? 1200 : 10} step={investment ? 10 : 1} value={investment ? 600 : 5} />
+  </label>
+  <div class="row scale" aria-hidden="true"><span>0</span><span>{investment ? '1,200' : '10'}</span></div>
+  <p role="status">{investment ? '50% adoption frees 10 hours. The time is worth less than the fee.' : 'Pause expansion. Corrections exceed the limit. Investigate the mistakes before adding another warehouse.'}</p>
+</section>
+<script>
+  for (const lab of document.querySelectorAll<HTMLElement>('.lab')) {
+    const input = lab.querySelector('input')!
+    const label = lab.querySelector<HTMLElement>('[data-label]')!
+    const result = lab.querySelector<HTMLElement>('[role=status]')!
+    function calculate() {
+      const n = input.valueAsNumber
+      if (lab.dataset.scenario === 'investment') {
+        const value = n * 30 / 60
+        const gap = value - 400
+        label.textContent = n.toLocaleString('en-US') + ' of 1,200'
+        lab.querySelector('[data-value]')!.textContent = '$' + value
+        lab.querySelector('[data-gap]')!.textContent = (gap < 0 ? '−' : gap > 0 ? '+' : '') + '$' + Math.abs(gap)
+        const decision = gap < 0 ? 'The time is worth less than the fee.'
+          : gap === 0 ? 'Break-even on time value alone. Any extra work puts you below the fee.'
+          : 'Time value exceeds the fee. Check whether it reduces actual spending.'
+        result.textContent = Number((n / 12).toFixed(1)) + '% adoption frees ' + Number((n / 60).toFixed(2)) + (n === 60 ? ' hour. ' : ' hours. ') + decision
+      } else {
+        label.textContent = n + ' per 100'
+        result.textContent = n > 2
+          ? 'Pause expansion. Corrections exceed the limit. Investigate the mistakes before adding another warehouse.'
+          : 'Within the limit. Compare the original warehouse separately before expanding. The new warehouse may explain the drop in interruptions.'
+      }
+      input.setAttribute('aria-valuetext', label.textContent)
+    }
+    input.addEventListener('input', calculate)
+    calculate()
+  }
+</script>
+<style>
+  .lab { border:1px solid var(--sl-color-hairline); padding:clamp(.95rem, 3vw, 1.5rem); background:var(--sl-color-bg-sidebar); border-radius:1rem; margin-block:1.5rem; font-variant-numeric:tabular-nums; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.3rem; }
+  .row > span, .metrics span { font-size:.84rem; }
+  .metrics { display:grid; grid-template-columns:repeat(3,1fr); margin:1.3rem 0; gap:.65rem; }
+  .metrics > div { display:flex; flex-direction:column; justify-content:space-between; }
+  b { font-size:clamp(1.05rem,3.8vw,1.65rem); letter-spacing:-.03em; font-weight:600; color:var(--sl-color-white); }
+  strong { font-weight:625; }
+  label { display:block; font-size:.9rem; }
+  input { display:block; width:100%; margin:.5rem 0 0; accent-color:var(--sl-color-accent); cursor:pointer; height:1.5rem; }
+  .scale { color:var(--sl-color-gray-2); }
+  p { margin-top:1.1rem; border-top:1px solid var(--sl-color-hairline); padding-top:1rem; font-size:.96rem; }
+</style>

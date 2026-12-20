@@ -3,26 +3,31 @@ title: UX review
 description: Where does this flow break down?
 ---
 import T3Capture from '../../../components/T3Capture.astro'
+import Schedule from '../../../components/Schedule.astro'
 import Prompt from '../../../components/Prompt.astro'
 
 **Where does this flow break down?** Describe the person, the goal and what happens next. A screenshot helps with layout. A short sequence helps with navigation and recovery.
 
-## Try this
+## Ask Product Mode
 
-<Prompt skill="ux-review" ask="A courier sees three stops and taps one to mark it delivered. The list sorts again after each delivery. Review this on a phone. Stress the Design with 20 stops. Suggest one check. Review only." />
+<Prompt skill="start" ask="A café manager wants to cover May 7 only. Every blank Friday says Day off. The only way to add a shift is to edit the weekly template. Review the risk and give me one task to test. No redesign." />
 
-## What to look for
+## Check the effect of saving
 
-At three stops a courier may see the whole list. At twenty, reordering can move the next stop out of view. Try completing stop twelve, identifying the next address and undoing a mistaken completion.
+Add a shift in **Original** and check May 14 and May 21. Switch to **Revised** and repeat. This sample lets you test the concern raised by the review.
 
-A risk identified from a description is a prediction. Ask which problems the agent reproduced and which require a real walkthrough. Try the [interactive exercise](../../first-review/).
+<Schedule />
+
+Renaming the action would still leave the manager editing every week. A one-time shift needs a way to change just one date. Ask which problems the agent reproduced and which remain predictions.
 
 ## Check the recovery path
 
-Here is a T3 Code prototype of a different task. A café manager tries to assign a shift on a protected day. What would they try next?
+What happens if the manager tries to assign a shift on a protected day?
 
 <T3Capture state="protected">The message explains why May 14 is unavailable. Test whether a manager can return to May 7 without changing protected leave.</T3Capture>
 
-[Try the example](../../examples/friday-shifts.html) · [See the full walkthrough](../../guides/prototype/)
+[Try the protected day](../../examples/friday-shifts.html) · [Follow the full review](../../first-review/)
+
+<p class="shortcut">Optional shortcut · <code>$product-mode:ux-review</code> in Codex or <code>/product-mode:ux-review</code> in Claude Code and GitHub Copilot CLI.</p>
 
 [Continue with Explore](../explore/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/ux-review/SKILL.md)

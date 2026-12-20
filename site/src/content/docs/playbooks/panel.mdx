@@ -6,14 +6,16 @@ import Prompt from '../../../components/Prompt.astro'
 
 **How would different reviewers challenge this?** Compare perspectives on a contested choice. Give each perspective the same facts, constraints and decision. Name the strongest objection you want to hear.
 
-## Try this
+## Ask Product Mode
 
-<Prompt skill="panel" ask="Should staff adjust stock immediately or wait for approval? Errors can be reversed for 10 minutes, but undo is in a submenu. Review from operations and accessibility perspectives as one assistant. What would settle the disagreement?" />
+<Prompt skill="start" ask="Should staff adjust stock immediately or wait for approval? Errors can be reversed for 10 minutes, but undo is in a submenu. Review from operations and accessibility perspectives as one assistant. What would settle the disagreement?" />
 
-## What to look for
+## Check the answer
 
 Immediate correction saves waiting. A reversal that people cannot find offers weak protection. Observe someone detecting and reversing a wrong adjustment under time pressure before broadening access.
 
 One assistant considering multiple perspectives is the default here. For independent judgments, explicitly ask for separate reviewers and specify any provider restrictions. The host must allow delegation. If independence is essential, ask the agent to stop when unavailable. Reviewers cannot stand in for users.
+
+<p class="shortcut">Optional shortcut · <code>$product-mode:panel</code> in Codex or <code>/product-mode:panel</code> in Claude Code and GitHub Copilot CLI.</p>
 
 [Continue with Brief](../brief/) · [Read the skill on GitHub](https://github.com/alexanderop/product-mode/blob/main/plugins/product-mode/skills/panel/SKILL.md)
